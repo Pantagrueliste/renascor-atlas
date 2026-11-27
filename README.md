@@ -53,8 +53,8 @@ rule, stable keys, range dates: see `docs/CONTRACT.md` section 13. Rebuild on Hy
 Authority ids are now gated (class, names in ten languages, `@cert`, chronology, homonyms; `docs/CONTRACT.md` section 14): an id that fails is
 `suggested` or `rejected` and listed in `gate_log.tsv`. Counts are the atlas counts (no commentary, footnotes, repositories, characters ...).
 Register points of countries are dropped (areas get a coarse point), conflicts are arbitrated by names and flagged over 100 km, the geocoder has
-barriers (classes, deictics, exonym table, regional prior, register type). Each collection module states its licence and
-tier (`LICENCE`/`TIER` constants), stamped on every row.
+barriers (classes, deictics, exonym table, regional prior, register type). Licences have one authority table, `data/licences.tsv`
+(`tests/test_licences.py` keeps the modules in line).
 
     .venv/bin/python -I -m ratlas reconcile ids --v1 RQ/derived/atlas/v2 --dest RQ/derived/atlas/reconcile_v2      # Mac
     .venv/bin/python -I -m ratlas reconcile authority fetch --ids .../reconcile_v2/ids.tsv --old-rdir .../reconcile --dest .../reconcile_v2   # Mac, network, nice
@@ -127,7 +127,8 @@ tables run on Hypatia (`RATLAS_AUDIT_V2=1`, zero failures required; reviewed exc
   harvested files and never execute anything from the harvest.
 * London Lives is counting-only (excluded everywhere: `common.FORBIDDEN_PATH_TOKENS`); Medici Archive Project:
   do not touch.
-* Every row carries the collection's licence and tier (T1/T2/T3). Context snippets are stored only for T1/T2.
+* Every row carries the collection's licence and tier (T1/T2/T3). T3 and ND collections are extracted for
+  internal work but flagged. Context snippets only for T1/T2.
 * Nothing is committed, pushed or published without an explicit decision. Network only where a stage allows it
   (User-Agent `Renascor-Atlas/0.1 (research; https://pantagrueliste.github.io/renascor)`, robots.txt, rate limits).
 
@@ -163,18 +164,3 @@ duplicate polity points merged, individual corrections. Details: `docs/CONTRACT.
     sbatch slurm/v23.sbatch trace "Leidam" "Löbau (Lubawa)"   # development: the paths a name takes through the geocoder (Slurm only)
     scripts/publish_v23.sh                               # Mac: rsync to RQ/derived/atlas/v2.3
     .venv/bin/python -I scripts/v23_numbers.py           # Mac: v2.2 against v2.3
-
-## Homonym audit (2026-10-23)
-
-Bullinger's register gives Sodom the coordinates of Sodom, West Virginia, and the atlas trusted register and identifier coordinates as the editors' own: the same
-mechanism put Emmaus in Pennsylvania, Troja in Prague, the Vesuvius on Svalbard (a wrong QID of the edition) and, through our name-based geocoder, Ladon in the Loiret.
-`src/ratlas/curation.py` (tests: `tests/test_curation.py`) applies, at the end of `reconcile build2` and in the globe page build, three pieces of data:
-`data/curation/homonym_fixes.json` (every place read in context: `move`, `unplace`, `not_a_place`, or `keep` for a real homonym), `data/curation/ancient_names.tsv`
-(biblical, classical and mythical names and the region their point must lie in) and two guard rules (`ancient`, `far_homonym`) plus the `propagated` rule (a copy of a
-corrected point goes too). A moved place stays in the Strict reading only when an identifier of the edition itself confirms the new point; otherwise its source is
-`curated` (globe code `k`, Augmented only). The model layer has its own entries in `data/model_layer_overrides.json` (new action `split`: the mentions of some
-collections leave a point that mixed two homonyms). Every build writes `homonym_check.tsv` (rule hits and per-edition outliers that no entry decides yet):
-
-    .venv/bin/python -I -m ratlas curation check --atlas RQ/derived/atlas/v2.4 --model <model_layer_v2.json> --samename RQ/derived/atlas/reconcile_v2/gn_samename.parquet
-
-Report: `RQ/derived/atlas/v2.4/audit_homonymes.md`.

@@ -701,7 +701,7 @@ def stage_merge(S: State, keys_of, step_name='9b merge of duplicate points'):
                 why = 'exonym/key'
             elif same_name(mf[i], mf[j], skel[i], skel[j]):
                 why = 'same-name'
-            if why and not (S.G_set.get(gi[i], {}).get('no_merge') or S.G_set.get(gi[j], {}).get('no_merge')):      # v29: a point set apart by forms_move stays apart
+            if why:
                 cand_pairs.append((gi[i], gi[j], why, float(d[q])))
     # v3: a point of the new sets alone never bridges two points of the earlier layer. Old-old pairs and new-new pairs are united as before; each cluster of new points joins
     # at most ONE old point (the best proof, then the biggest, then the nearest).
@@ -799,11 +799,11 @@ def regroup(S: State, uid, ref_uid, tag):
 
 
 def stage_sweep(S: State, entries):
-    """Applies the sweep verdicts in this order: bad forms out, forms sent to another point (``forms_into``) or to a point of their own (``forms_move``), drop / unplace, splits by collection, merges, moves,
+    """Applies the sweep verdicts in this order: bad forms out, forms sent to another point, drop / unplace, splits by collection, merges, moves,
     relabels. ``split`` (audit of the homonyms, 23 Oct): the mentions of the documents of ``collections`` leave the point and stay unplaced."""
     U = S.U
     n = S.unit_n().reindex(U.index).fillna(0).astype(int)
-    rec = {'clean': [], 'drop': [], 'unplace': [], 'split': [], 'merge': [], 'move': [], 'relabel': [], 'forms_into': [], 'forms_move': [], 'missing': []}
+    rec = {'clean': [], 'drop': [], 'unplace': [], 'split': [], 'merge': [], 'move': [], 'relabel': [], 'forms_into': [], 'missing': []}
 
     def grp_of(anchor):
         return U.at[_anchor_uid(S, anchor), 'grp']
@@ -841,31 +841,6 @@ def stage_sweep(S: State, entries):
             for f in fi['forms']:
                 if f not in moved:
                     rec['missing'].append(f"{pt_name(e)}: forme {f!r} introuvable")
-    for e in entries:                                   # 2b. forms that become a point of their own (v29: Blackheath grouped into Blackwall, 5 km apart)
-        if e['action'] != 'forms_move':
-            continue
-        g = grp_of(e['anchor'])
-        want = {fold(f) for f in e['forms']}
-        label, r = e['label'], (e.get('radius_km') if e['kind'] == 'a' else None)
-        new_g = f"sweep2:forms_move:{label}"
-        moved = {}
-        for uid in _units_of(S, g):
-            if fold(U.at[uid, 'form']) in want:
-                moved[U.at[uid, 'form']] = int(n[uid])
-                U.at[uid, 'grp'] = new_g
-                U.at[uid, 'lat'], U.at[uid, 'lon'], U.at[uid, 'kind'] = float(e['lat']), float(e['lon']), e['kind']
-                U.at[uid, 'rad'] = float(r or 0)
-                U.at[uid, 'src'], U.at[uid, 'conf'] = SWEEP_SRC, 'high'
-                U.at[uid, 'cand'], U.at[uid, 'qid'] = 'sweep2:' + label, None
-                U.at[uid, 'cname'], U.at[uid, 'mfold'] = label, fold(label)
-                U.at[uid, 'pkey'] = pkey_of(None, 'sweep2:' + label, float(e['lat']), float(e['lon']))
-                _tag(S, uid, 'sweep2:forms_move')
-        if moved:
-            S.G_set[new_g] = {'lat': float(e['lat']), 'lon': float(e['lon']), 'kind': e['kind'], 'r': r, 'r_exact': True, 'sweep': True, 'name': label, 'no_merge': True}
-        rec['forms_move'].append({'point': pt_name(e), 'forms': moved, 'mentions': sum(moved.values()), 'to': (e['lat'], e['lon'], e['kind'], r), 'label': label})
-        for f in e['forms']:
-            if f not in moved:
-                rec['missing'].append(f"{pt_name(e)}: forme {f!r} introuvable")
     for e in entries:                                   # 3. not a place / too uncertain: no point
         if e['action'] in ('drop', 'unplace'):
             us = _units_of(S, grp_of(e['anchor']))
@@ -920,8 +895,6 @@ def stage_sweep(S: State, entries):
         st.update({'lat': float(e['lat']), 'lon': float(e['lon']), 'kind': e['kind'], 'r': r, 'r_exact': True, 'sweep': True})
         if e.get('label'):
             st['name'] = e['label']
-        if e.get('no_merge'):                           # v29: the point stays apart from the neighbours that the second merge would join it to
-            st['no_merge'] = True
         rec['move'].append({'point': pt_name(e), 'mentions': sum(int(n[u]) for u in us), 'from': old, 'to': (e['lat'], e['lon'], e['kind'], r), 'label': e.get('label')})
     for e in entries:                                   # 6. display names (and kind)
         if e['action'] != 'relabel':

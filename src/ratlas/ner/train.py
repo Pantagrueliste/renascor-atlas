@@ -84,6 +84,8 @@ def load_set(specs: list[tuple[str, str, int]], seed: int, tag: str):
 
 
 def encode_cached(tok, tok_name, recs, files, extra, cache_dir):
+    if getattr(tok, 'folds_long_s', False):
+        extra = f'{extra}|fold_long_s'
     key = nd.cache_key(nd.vocab_hash(tok), tok.vocab_size, files, extra)
     path = Path(cache_dir) / f'enc_{key}.npz' if cache_dir else None
     if path and path.exists():
@@ -172,6 +174,16 @@ def load_tokenizer(path: str, trust_remote_code: bool):
         tok = PreTrainedTokenizerFast(tokenizer_file=str(d / 'tokenizer.json'), **special)
     if not getattr(tok, 'is_fast', False):
         raise SystemExit(f'{path}: no fast tokenizer (offsets are needed)')
+    return tok
+
+
+def fold_long_s(tok):
+    """Long s -> s before tokenisation, one character for one, so offsets do not move. The cache key cannot see normalizers: encode_cached adds a marker."""
+    from tokenizers import normalizers
+    bt = tok.backend_tokenizer
+    rep = normalizers.Replace('\u017f', 's')
+    bt.normalizer = normalizers.Sequence([rep, bt.normalizer]) if bt.normalizer is not None else rep
+    tok.folds_long_s = True
     return tok
 
 
@@ -326,6 +338,9 @@ def main(argv=None) -> int:
     ap.add_argument('--limit-dev', type=int, default=0, help='smoke test: first N dev records only')
     ap.add_argument('--skip-final-eval', action='store_true', help='smoke probe: no final evaluation (perf.json only)')
     ap.add_argument('--ckpt-every-min', type=float, default=25, help='minutes between checkpoints outside the dev evaluations')
+    ap.add_argument('--final-dev-only', action='store_true', help='final evaluation on the dev set only (the sets of --test / --eval are skipped); the run ends normally, with metrics.json and done.json')
+    ap.add_argument('--keep-last', action='store_true', help='keep the latest state at every dev evaluation: no best-dev choice, no early stopping (monolingual runs: the dev of one language is too small)')
+    ap.add_argument('--fold-long-s', action='store_true', help='long s becomes s in the tokenizer normalizer (as XLM-R and mDeBERTa already do); saved with the tokenizer')
     args = ap.parse_args(argv)
 
     import torch
@@ -369,6 +384,8 @@ def main(argv=None) -> int:
     cfg_path = out_dir / 'config.json'
     cfg_path.write_text(json.dumps({k: v for k, v in vars(args).items()}, indent=1))
     tok = load_tokenizer(args.model, args.trust_remote_code)
+    if args.fold_long_s:
+        fold_long_s(tok)
     prefix, suffix = wrapping(tok, args.force_bos)
     pad = pad_id_of(tok)
     limit = args.max_len - len(prefix) - len(suffix)
@@ -445,7 +462,7 @@ def main(argv=None) -> int:
         os.replace(tmp, model_dir / 'model.pt')
         tok.save_pretrained(model_dir / 'tokenizer')
         (model_dir / 'config.json').write_text(json.dumps({'model': args.model, 'encoder_path': args.model, 'trust_remote_code': args.trust_remote_code,
-                                                           'max_len': args.max_len, 'force_bos': args.force_bos, 'head_norm': args.head_norm, 'labels': {'LOC': ['O', 'B', 'I'], 'PER': ['O', 'B', 'I']},
+                                                           'max_len': args.max_len, 'force_bos': args.force_bos, 'head_norm': args.head_norm, 'fold_long_s': args.fold_long_s, 'labels': {'LOC': ['O', 'B', 'I'], 'PER': ['O', 'B', 'I']},
                                                            'run': args.name, 'step': state['step'], 'dev_loc_f1': state['best_f1']}, indent=1))
 
     perf = {'model': args.model, 'params': n_params, 'grad_accum': args.grad_accum, 'grad_ckpt': args.grad_ckpt, 'batch': args.batch,
@@ -551,7 +568,7 @@ def main(argv=None) -> int:
                 state['history'].append({'step': state['step'], 'epoch': round(state['step'] / steps_per_epoch, 2), 'dev_loc_f1': f1, 'dev_per_f1': pf1,
                                          'loss': round(state['train_loss_ema'], 4)})
                 log(f'[dev] step {state["step"]} LOC F1 {f1} PER F1 {pf1}')
-                if f1 > state['best_f1']:
+                if f1 > state['best_f1'] or args.keep_last:
                     state['best_f1'], state['bad'] = f1, 0
                     save_best()
                 else:
@@ -592,7 +609,7 @@ def main(argv=None) -> int:
 
     # ------------------------------------------------------------------ final evaluation with the best model
     model.load_state_dict(torch.load(model_dir / 'model.pt', map_location=device))
-    sets = dict(eval_sets)
+    sets = {} if args.final_dev_only else dict(eval_sets)
     sets = {'dev': [args.dev], **sets}
     res = evaluate_sets(model, tok, sets, args, device, out_dir, save_preds)
     metrics = {'run': args.name, 'model': args.model, 'seed': args.seed, 'lr': args.lr, 'epochs': args.epochs, 'mix': mix, 'history': state['history'],

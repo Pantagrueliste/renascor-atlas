@@ -11,8 +11,6 @@ the sweep verdicts (data/model_layer_overrides.json, 109 + 62 entries) and the m
 
   * documents: Nakala out (decision 11), documents that are duplicates of the layer or of another new document out (dedup_all), no document id twice;
   * ``verdict forms``: a v3 form that the v2 layer holds in a point decided by the sweep joins that point before the verdicts are applied;
-  * titles (v29, ``--titles``): the mentions inside a royal / noble title (and an ecclesiastical one with ``--drop-ecclesiastical`` or ratlas.titles.ECCLESIASTICAL_REMOVED) are taken out of the
-    document counts of their form before anything else is computed (data/curation/title_excluded_model.tsv.gz, ratlas.titles);
   * guard rules of ratlas.curation on the model points: ``ancient`` (a name of ancient_names.tsv outside its region) and ``far_homonym`` (a point on another continent
     that the collection rarely visits, when the same name is placed in the Old World by other collections), applied to the units of the new sets (``--rules all`` also to v2).
 
@@ -35,7 +33,6 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / 'src'))
 import ner2_layer_fix as FX  # noqa: E402
 from ratlas import curation as CUR  # noqa: E402
-from ratlas import titles as TIT  # noqa: E402
 
 EXCLUDED_COLLECTIONS = {'Nakala', 'LondonLives', 'London_Lives', 'MAP'}
 DUP_COVER = 0.5
@@ -115,21 +112,6 @@ def make_v3_units(F3: pd.DataFrame, first_uid: int):
     U3.index = U3.index + first_uid
     U3['grp0'] = U3['grp']
     return U3
-
-
-RUN_SRC = {'v1': 'ml', 'es': 'mles', 'v3': 'ml3'}
-
-
-def subtract_titles(D: pd.DataFrame, U: pd.DataFrame, excl: pd.DataFrame):
-    """Takes the mentions inside a title out of ``D`` (uid, doc_id, n): ``excl`` = ratlas.titles.load_model_exclusions. Returns (D without them, report)."""
-    ex = {(r.src, r.doc_id, r.lang, r.key): int(r.n_excluded) for r in excl.itertuples()}
-    key_of = {u: (RUN_SRC[r], lg, k) for u, r, lg, k in zip(U.index, U['run'], U['lang'], U['key'])}
-    cat = [ex.get((key_of[u][0], d, key_of[u][1], key_of[u][2]), 0) if u in key_of else 0 for u, d in zip(D['uid'], D['doc_id'])]
-    D = D.copy()
-    cat = np.array(cat)
-    removed = int(np.minimum(cat, D['n'].to_numpy()).sum())
-    D['n'] = D['n'] - np.minimum(cat, D['n'].to_numpy())
-    return D[D['n'] > 0].reset_index(drop=True), {'lines_matched': int((cat > 0).sum()), 'mentions_removed': removed}
 
 
 def _pick(run, only_run, skip_run):
@@ -249,9 +231,6 @@ def main():
     ap.add_argument('--no-v3', action='store_true')
     ap.add_argument('--rules', default='all', choices=['new', 'all', 'none'])
     ap.add_argument('--tag', default='v3')
-    ap.add_argument('--titles', action='store_true', help='remove the mentions inside a title (data/curation/title_excluded_model.tsv.gz)')
-    ap.add_argument('--keep-ecclesiastical', action='store_true', help='with --titles: leave the ecclesiastical titles (bishop of ...) in, so that their places stay')
-    ap.add_argument('--drop-ecclesiastical', action='store_true', help='with --titles: take the ecclesiastical titles out too (default: ratlas.titles.ECCLESIASTICAL_REMOVED)')
     a = ap.parse_args()
     W, V3, OUT = Path(a.work), Path(a.v3), Path(a.out_dir)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -297,17 +276,6 @@ def main():
         ctx = pd.concat([ctx, ctx3], ignore_index=True)
         pper = pd.concat([pper, pp3], ignore_index=True)
         titles = {**titles, **titles3}
-    if a.titles:
-        ecc = False if a.keep_ecclesiastical else True if a.drop_ecclesiastical else TIT.ECCLESIASTICAL_REMOVED
-        excl = TIT.load_model_exclusions(ecclesiastical=ecc)
-        D, r1 = subtract_titles(D, U, excl)
-        if D3 is not None:
-            D3, r3 = subtract_titles(D3, U, excl)
-        else:
-            r3 = {'lines_matched': 0, 'mentions_removed': 0}
-        log_v3['titles'] = {'ecclesiastical_removed': ecc, 'lines_in_table': len(excl), 'v1_es': r1, 'v3': r3,
-                            'mentions_removed': r1['mentions_removed'] + r3['mentions_removed']}
-        _t(f"titles: {log_v3['titles']['mentions_removed']} mentions out ({r1['lines_matched']} + {r3['lines_matched']} lines of {len(excl)})")
     S = FX.State(U, D, docs)
     GM = FX.load_module(HERE / 'ner2_layer_geo_match.py', 'ner2_layer_geo_match_mod')
     track = []

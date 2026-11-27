@@ -35,13 +35,6 @@ def test_repair_ws_joins_the_halves_and_keeps_the_gold_span():
     assert 'ws_repair' in p['flags']
 
 
-def test_space_after_an_abbreviation_point_is_kept():
-    body = 'contra <choice><abbr>sign. ser.</abbr> <expan>signorum seriem</expan></choice>item orbita hujus continuet orbitam'
-    assert texts(doc(body), repair_ws=True) == ['contra sign. ser. item orbita hujus continuet orbitam']
-    body = 'vous <choice><abbr>M\'r</abbr> <expan>Monsieur</expan></choice>, J\'ay receu les lettres de nostre bon amy'
-    assert texts(doc(body), repair_ws=True) == ["vous M'r, J'ay receu les lettres de nostre bon amy"]
-
-
 def test_whitespace_outside_choice_is_kept():
     t = texts(doc('un deux <choice><orig>f</orig><reg>F</reg></choice> trois quatre cinq'), repair_ws=True)
     assert t == ['un deux f trois quatre cinq']

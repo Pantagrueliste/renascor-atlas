@@ -98,9 +98,3 @@ Largest types by mention: city 211,614; country 78,014; town 52,962; settlement 
 7. `shire` vs `county`: a separate type for the British Isles (353 mentions) keeps "county" for Grafschaft; `county` of Flanders (359+) and `Thurgau` as landgraviate show the cost of any such choice.
 8. Wikidata subclass walking is not available locally (direct P31 only); if a full class hierarchy is added to the tables, `wd_label_type` can be replaced by an ancestor lookup, `data/placetypes.tsv` stays the override.
 9. `status = reviewed` means the build agent read the row against the counts (with the labels and the names of the places behind it); it is not yet a read by the project owner. Read `data/placetypes.tsv` (sorted by mentions) before the types appear on the page.
-10. **To do (owner request 2026-10-21, not started): one historical entity per polity.** The same country is shown under several names and points,
-    some of them anachronistic. Russia in v2.4: "Muscovy" (rows 161 and 662, exonym table, 428 + 77 mentions), "Russiae" (264, Latin name, 261),
-    "Russia" (1600, Wikidata, 22; 5487, 3), "Russy" (1742, 20) and "Russian Federation" (10710, 1). Wanted: one point per historical polity with a
-    period-appropriate English name (e.g. Muscovy / Tsardom of Russia, not Russian Federation), all spellings attached as variants, and modern states
-    (Q-ids of present-day countries) never used as the display name for 1450-1700. Same sweep needed for the other countries (Prussia / Duchy /
-    Kingdom of Prussia, Holy Roman Empire vs Germany, Poland-Lithuania, Ottoman Empire vs Turkey, Netherlands, Italy...).

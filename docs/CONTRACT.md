@@ -146,9 +146,7 @@ Use `common.year_from_filename(name, lo, hi)` for a filename year.
 ## 7. Licence handling
 
 * `LICENCE` and `TIER` are on every row. T3 (and ND licences, e.g. CC-BY-NC-ND) are extracted for internal work
-  but remain flagged by their tier; no `context` for T3 (enforced). T3 rows are published per the owner decision
-  of 2026-11-04 (catalogued facts with full source citation, non-profit research; see the `decision` column of
-  `data/licences.tsv`) — the tier still controls context storage, not publication.
+  but remain flagged by their tier; no `context` for T3 (enforced).
 * Context snippets <= 120 chars only for T1/T2 (`ctx.want_context`). Do not store longer text or full sentences.
 * If the licence in the TEI headers is stricter than LICENSE_TIERS, use the stricter and mention it in the report.
 * A collection with mixed licences per file: split by file in `adjust` (set `m.licence`; keep the module `TIER` the
@@ -356,10 +354,7 @@ ND flag, open audit point, the owner's decision where one exists, and the audit'
 constants (the writer stamps every row with them) and `tests/test_licences.py` fails when a module and the table disagree: change a licence
 in the table and in the module together, and re-read the table before any release. Open points are owner decisions (nothing was changed here):
 ND editions (bullinger, gongora_epistolario, obvil_critique, polemicagongorina_obvil, freem_other rows), kaiserin / magdeburger / elan_crenum /
-paesi_novamente tier question, bdpn CC0 scope. T3 rows are published per the owner decision of 2026-11-04 (catalogued
-facts with full source citation, non-profit research; no context stored for T3, as before). emmo_folger was reclassified
-to T1 (CC BY-SA 4.0, stated in its TEI headers) on the same date; written permission for regensburger_wappen_portraetbuecher
-was requested from the project by email on 2026-11-04.
+paesi_novamente / emmo_folger tier questions, bdpn CC0 scope. T3 rows (14 editions) must be dropped or aggregated at release.
 
 
 ## 15. Manual review (2026-10-17: the audit's doubtful cases, read by hand)
@@ -623,7 +618,7 @@ the exonym table (v2.2) and by the Latin path (v2.3: the guard `LATIN_HOMONYM_CT
 exonym table; `latin_homonyms.FAMILIES` lists the Latin names that belong to several places (Lugdunum = Lyon or Leiden; Traiectum = Utrecht, Maastricht or Frankfurt (Oder); Augusta = Augsburg, Turin
 or Trier; Hadria = the Adriatic Sea or the town of Adria) with, for each candidate, a **cue** (a regular expression on the passage: `Batavorum`, `Rhodani`, `ad Mosam`) and whether it **needs** a cue.
 `Geocoder.resolve` asks the family first (`Geocoder.latin_homonym`, `latin_homonyms.decide`): a candidate named by the passages of the place's mentions is placed (medium; share of passages
-`CUE_SHARE_MIN` or support of the documents' places `DOC_CTX_MIN`; a candidate that needs a cue (Lyon, Turin ...) needs `CUE_NEEDS_SHARE` = 80 % of the passages, or `CUE_SHARE_STRONG` = 50 % with the documents' support: the 'Augusta' of the Dutch letters is Turin in 11 passages, Augsburg in 9, so nothing); with no cue the documents' places decide (`DOC_CTX_MIN`, margin `DOC_CTX_MARGIN`) but only for a candidate that does not need
+`CUE_SHARE_MIN` or support of the documents' places `DOC_CTX_MIN`); with no cue the documents' places decide (`DOC_CTX_MIN`, margin `DOC_CTX_MARGIN`) but only for a candidate that does not need
 a cue (Leiden, Utrecht, Augsburg, the sea; **not** Lyon, Maastricht, Turin ...); cues for two candidates, or no support: unplaced (`why` = `latin_homonym_<reason>`). The decision is per local place
 (a surface form in an edition): a form that is Leiden in some letters and Lyon in others is not placed. The passages come from `mention_aux` (`reconcile_geocode.load_mention_aux`, read from
 `--mentions`). `Lugduni Batavorum`, `Lugduni Bat.`, `Lugduno Batavorum` are explicit forms of the exonym table (Leiden).
@@ -668,10 +663,3 @@ a cue (Leiden, Utrecht, Augsburg, the sea; **not** Lyon, Maastricht, Turin ...);
 
 `tests/test_v24.py` (one test per fix), `tests/test_placetypes.py`, `tests/test_name_variants.py`, and changes to `tests/test_v23_geocode.py` (the three v2.3 tests that encoded the behaviours
 v2.4 changes: the Orbis alone, Lugduno in a Dutch cloud, the hold-out of the Latin path).
-
-### 20.6 Result of the build of 2026-10-20
-
-In-period place mentions placed 474,076 (82.85 %) -> 473,599 (82.76 %); globe points 14,798 -> 14,795; local places placed 28,629 -> 28,523 (the Hearth Tax has 7,421 local places instead of 7,142: the headings are scoped
-to the county of their file); the nine audit checks pass (check 4: 11 reviewed exceptions, 3 of them the county-scoped keys of Hearth Tax headings that were already allowed under the old keys); `audit editions`: 207 files,
-25 flagged, 262 places flagged (v2.3: 264); suite: 749 passed, 12 skipped on the Mac, exit code 0 on Hypatia with the real-data tests; `extra.json`: 14,795 rows, 54 types, 0 term of 20+ mentions without a reviewed
-row. The numbers per edition and per case: `RQ/derived/atlas/v2.4/rapport_v2_4.md`, `v23_v24_numbers.json` (`scripts/v24_numbers.py`).

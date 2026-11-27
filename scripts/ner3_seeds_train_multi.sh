@@ -9,7 +9,7 @@ set -uo pipefail
 D="$HOME/renascor-atlas-data/ner"
 export TV="${TV_DIR:-$D/train_seeds}" RUNS="$(readlink -f "$1")"
 export JD="$TV/jobs/$SLURM_JOB_ID"
-mkdir -p "$JD/claims" "$TV/runs" "$TV/models" "$TV/run_logs" "$TV/logs" "$TV/eval"/{pred_dev3,pred_testv2,pred_bench,logs}
+mkdir -p "$JD/claims" "$TV/runs" "$TV/models" "$TV/run_logs" "$TV/logs" "$TV/eval"/{pred_dev3,pred_testv2,pred_bench,pred_bench_dev,pred_bench_dev_lc,logs}
 export JOB_END=$(date -d "$(squeue -h -j "$SLURM_JOB_ID" -o %e | head -1)" +%s)
 cp "$RUNS" "$JD/runs.tsv"
 HET=""

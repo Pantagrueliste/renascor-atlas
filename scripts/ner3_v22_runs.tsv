@@ -1,0 +1,20 @@
+# RenNER v2.2, first wave (rule: RQ/derived/atlas/ner/v2/renner/train_v22_bases/regle_choix.md). Read by scripts/ner3_seeds_train_task.sh with
+# TV_DIR=~/renascor-atlas-data/ner/train_mono R6_MIXES=scripts/ner_mixes_mono.sh R6_PRED="dev3 bench_dev bench_dev_lc". Columns: name|MIX|model|lr|minstart|gpu|extra|extra_small|seed
+v22_rembert|MIX_SFULL_LC25|google/rembert|2e-5|30|any|--fold-long-s --final-dev-only|--fold-long-s --final-dev-only|1
+v22_mmbert|MIX_SFULL_LC25|jhu-clsp/mmBERT-base|3e-5|30|any|--fold-long-s --final-dev-only|--fold-long-s --final-dev-only|1
+v22_la_xlmrl|MIX_MONO_LA|FacebookAI/xlm-roberta-large|2e-5|30|any|--keep-last --final-dev-only|--keep-last --final-dev-only|1
+v22_la_mediberta|MIX_MONO_LA|mschonhardt/MediBerta|2e-5|30|any|--keep-last --final-dev-only|--keep-last --final-dev-only|1
+v22_la_mdeberta|MIX_MONO_LA|microsoft/mdeberta-v3-base|3e-5|30|any|--keep-last --final-dev-only|--keep-last --final-dev-only|1
+v22_la_latinbert|MIX_MONO_LA|latincy/latin-bert|3e-5|30|any|--keep-last --fold-long-s --final-dev-only|--keep-last --fold-long-s --final-dev-only|1
+v22_la_laberta|MIX_MONO_LA|bowphs/LaBerta|3e-5|30|any|--keep-last --fold-long-s --final-dev-only|--keep-last --fold-long-s --final-dev-only|1
+v22_la_comma|MIX_MONO_LA|comma-project/modernbert|3e-5|30|any|--keep-last --fold-long-s --final-dev-only|--keep-last --fold-long-s --final-dev-only|1
+v22_fr_mdeberta|MIX_MONO_FR|microsoft/mdeberta-v3-base|3e-5|30|any|--keep-last --final-dev-only|--keep-last --final-dev-only|1
+v22_fr_dalembert|MIX_MONO_FR|pjox/dalembert|3e-5|30|any|--keep-last --fold-long-s --final-dev-only|--keep-last --fold-long-s --final-dev-only|1
+v22_fr_camembertav2|MIX_MONO_FR|almanach/camembertav2-base|3e-5|30|any|--keep-last --fold-long-s --final-dev-only|--keep-last --fold-long-s --final-dev-only|1
+v22_es_bne|MIX_MONO_ES|illuin/roberta-large-bne|2e-5|30|any|--keep-last --fold-long-s --final-dev-only|--keep-last --fold-long-s --final-dev-only|1
+v22_es_rigoberta|MIX_MONO_ES|IIC/RigoBERTa-2.0|2e-5|30|any|--keep-last --final-dev-only|--keep-last --final-dev-only|1
+v22_es_mdeberta|MIX_MONO_ES|microsoft/mdeberta-v3-base|3e-5|30|any|--keep-last --final-dev-only|--keep-last --final-dev-only|1
+v22_es_mrbert|MIX_MONO_ES|BSC-LT/MrBERT-es|3e-5|30|any|--keep-last --fold-long-s --final-dev-only|--keep-last --fold-long-s --final-dev-only|1
+v22_it_mdeberta|MIX_MONO_IT|microsoft/mdeberta-v3-base|3e-5|30|any|--keep-last --final-dev-only|--keep-last --final-dev-only|1
+v22_it_dbmdz|MIX_MONO_IT|dbmdz/bert-base-italian-xxl-cased|3e-5|30|any|--keep-last --fold-long-s --final-dev-only|--keep-last --fold-long-s --final-dev-only|1
+v22_it_modernbert|MIX_MONO_IT|DeepMount00/Italian-ModernBERT-base|3e-5|30|any|--keep-last --fold-long-s --final-dev-only|--keep-last --fold-long-s --final-dev-only|1

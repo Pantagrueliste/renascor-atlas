@@ -25,11 +25,13 @@ EVALS="$TRAIN_EVAL_ARGS --save-preds test"
 EV="$TV/eval"
 predict() {   # run name
   local M="$1" job IN OUT t0
-  for job in dev3 testv2 bench; do
+  for job in ${R6_PRED:-dev3 testv2 bench}; do
     case "$job" in
       dev3)   IN="$D/v3/dev3/passages.jsonl"; OUT="$EV/pred_dev3/$M.jsonl.gz" ;;
       testv2) IN="$D/v2/test2/test_v2_loc.jsonl"; OUT="$EV/pred_testv2/$M.jsonl.gz" ;;
       bench)  IN="$D/v2/editor_bench/bench.jsonl"; OUT="$EV/pred_bench/$M.jsonl.gz" ;;
+      bench_dev)    IN="$D/train_v21/bench_dev/bench_dev.jsonl"; OUT="$EV/pred_bench_dev/$M.jsonl.gz" ;;
+      bench_dev_lc) IN="$D/train_v21/bench_dev/bench_dev_lc.jsonl"; OUT="$EV/pred_bench_dev_lc/$M.jsonl.gz" ;;
     esac
     [ -s "$OUT" ] && continue
     t0=$(date +%s)
@@ -46,6 +48,7 @@ while IFS='|' read -r name mixv model lr minstart gpu extra extra_small seed; do
   [ -f "$TV/runs/$name/done.json" ] && continue
   [ "$gpu" = a100 ] && [ "$BIG" = 0 ] && continue
   [ "$BIG" = 0 ] && [ -n "$extra_small" ] && extra="$extra_small"
+  dv="DEV_$mixv"; rdev="${!dv:-$DEV}"   # per-run early-stopping dev (monolingual runs: scripts/ner_mixes_mono.sh)
   mkdir "$JD/claims/$name" 2>/dev/null || continue
   left=$(( (JOB_END - $(date +%s)) / 60 - MARGIN ))
   if [ "$left" -lt "$minstart" ]; then
@@ -56,13 +59,15 @@ while IFS='|' read -r name mixv model lr minstart gpu extra extra_small seed; do
   echo "[task $s] $(date "+%F %T") start $name seed $seed ($left min)" >> "$LOG"
   echo "===== job $SLURM_JOB_ID task $s $(hostname) gpu $CUDA_VISIBLE_DEVICES $(date '+%F %T') limit $left min seed $seed args: $extra" >> "$TV/run_logs/$name.log"
   # the training limit leaves ~20 min for the predictions
-  nice -n 5 python -m ratlas.ner.train --name "$name" --model "$model" --lr "$lr" $extra ${!mixv} --dev "$DEV" $EVALS \
+  nice -n 5 python -m ratlas.ner.train --name "$name" --model "$model" --lr "$lr" $extra ${!mixv} --dev "$rdev" $EVALS \
       --out "$TV/runs" --models "$TV/models" --cache "$ND/cache" --max-len 256 --seed "$seed" --time-limit-min "$(( left - 20 ))" < /dev/null >> "$TV/run_logs/$name.log" 2>&1
   rc=$?
   echo "[task $s] $(date "+%F %T") $name exit $rc" >> "$LOG"
   echo "$rc" > "$JD/claims/$name/exit"
   [ -f "$TV/runs/$name/done.json" ] && predict "$name"
   [ "$rc" = 3 ] && break     # time limit: the job is ending
+  # a crash (bad GPU...): give the run back and stop this task, so that one failing GPU cannot burn through the whole list
+  if [ "$rc" != 0 ]; then echo "[task $s] $(date "+%F %T") $name failed rc=$rc: run released, task stopped" >> "$LOG"; rm -rf "$JD/claims/$name"; break; fi
 done < "$JD/runs.tsv"
 echo "[task $s] $(date "+%F %T") no run left" >> "$LOG"
 exit 0

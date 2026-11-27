@@ -1,0 +1,3 @@
+# RenNER v2.4: XLM-R XL seed variance (LR fixed at 1e-5, A100 only). Columns: name|MIX|model|lr|minstart|gpu|extra|extra_small|seed
+v24_xlmr_xl_s2|MIX_SFULL_LC25|facebook/xlm-roberta-xl|1e-5|240|a100|--head-norm --fold-long-s --grad-ckpt --final-dev-only|--head-norm --fold-long-s --grad-ckpt --final-dev-only|2
+v24_xlmr_xl_s3|MIX_SFULL_LC25|facebook/xlm-roberta-xl|1e-5|240|a100|--head-norm --fold-long-s --grad-ckpt --final-dev-only|--head-norm --fold-long-s --grad-ckpt --final-dev-only|3

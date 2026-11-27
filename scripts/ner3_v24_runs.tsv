@@ -1,0 +1,15 @@
+# RenNER v2.4: seed x LR sweep on the two production candidates (rembert, mmBERT-base), same mix/recipe as v22 (MIX_SFULL_LC25).
+# Read by scripts/ner3_seeds_train_task.sh with TV_DIR=~/renascor-atlas-data/ner/train_mono R6_MIXES=scripts/ner_mixes_mono.sh R6_PRED="dev3 bench_dev bench_dev_lc".
+# Columns: name|MIX|model|lr|minstart|gpu|extra|extra_small|seed
+v24_rembert_s1_lr2|MIX_SFULL_LC25|google/rembert|2e-5|360|any|--fold-long-s --final-dev-only|--fold-long-s --final-dev-only|1
+v24_rembert_s2_lr2|MIX_SFULL_LC25|google/rembert|2e-5|360|any|--fold-long-s --final-dev-only|--fold-long-s --final-dev-only|2
+v24_rembert_s3_lr2|MIX_SFULL_LC25|google/rembert|2e-5|360|any|--fold-long-s --final-dev-only|--fold-long-s --final-dev-only|3
+v24_rembert_s1_lr3|MIX_SFULL_LC25|google/rembert|3e-5|360|any|--fold-long-s --final-dev-only|--fold-long-s --final-dev-only|1
+v24_rembert_s2_lr3|MIX_SFULL_LC25|google/rembert|3e-5|360|any|--fold-long-s --final-dev-only|--fold-long-s --final-dev-only|2
+v24_rembert_s3_lr3|MIX_SFULL_LC25|google/rembert|3e-5|360|any|--fold-long-s --final-dev-only|--fold-long-s --final-dev-only|3
+v24_mmbert_s1_lr2|MIX_SFULL_LC25|jhu-clsp/mmBERT-base|2e-5|150|any|--fold-long-s --final-dev-only|--fold-long-s --final-dev-only|1
+v24_mmbert_s2_lr2|MIX_SFULL_LC25|jhu-clsp/mmBERT-base|2e-5|150|any|--fold-long-s --final-dev-only|--fold-long-s --final-dev-only|2
+v24_mmbert_s3_lr2|MIX_SFULL_LC25|jhu-clsp/mmBERT-base|2e-5|150|any|--fold-long-s --final-dev-only|--fold-long-s --final-dev-only|3
+v24_mmbert_s1_lr3|MIX_SFULL_LC25|jhu-clsp/mmBERT-base|3e-5|150|any|--fold-long-s --final-dev-only|--fold-long-s --final-dev-only|1
+v24_mmbert_s2_lr3|MIX_SFULL_LC25|jhu-clsp/mmBERT-base|3e-5|150|any|--fold-long-s --final-dev-only|--fold-long-s --final-dev-only|2
+v24_mmbert_s3_lr3|MIX_SFULL_LC25|jhu-clsp/mmBERT-base|3e-5|150|any|--fold-long-s --final-dev-only|--fold-long-s --final-dev-only|3

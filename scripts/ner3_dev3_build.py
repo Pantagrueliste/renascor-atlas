@@ -395,7 +395,7 @@ def draw2(d, rng: random.Random, lang: str, mode: str, lo=120, hi=200, tries=80,
     return None
 
 
-OCR_JUNK = re.compile(r'Digitized by|Google|\u00a7\s*\d+\.\s*\d+')
+OCR_JUNK = re.compile(r'Digitized by|Google|\bGoogle\b|\bIBID\b|\u00a7\s*\d+\.\s*\d+')
 
 
 def period_bin(y: int) -> int:
@@ -433,8 +433,7 @@ def main():
     allp = [
         B.load_eebo(root, 'latineebo/xml', 'la', 'la_eebo', 'EEBO-TCP-Latin', 'https://quod.lib.umich.edu/e/eebo', B.lic('public domain', 'EEBO-TCP Latin'), ex),
         B.load_latin_ws(root), load_noscemus(root), la_sal,
-        B.load_estilometria(root), B.load_sga(root), load_wsn(root), es_sal,   # IMPACT-es (load_impactes) left out: ground truth loses 'st'/'ss' ligatures, too many broken words
-       
+        B.load_estilometria(root), B.load_sga(root), load_impactes(root), load_wsn(root), es_sal,
         B.load_ws_it(root, ex), B.load_liberliber(root), load_bibit2(root, ex),
     ]
     pools: dict[str, list] = defaultdict(list)
@@ -462,22 +461,28 @@ def main():
             pools[k] = pools[k][:a.limit_docs]
     print({k: (len(v), n_all.get(k)) for k, v in pools.items()}, file=sys.stderr)
 
-    # OOV lexicon of CLEAN Latin (typeset EEBO, Wikisource, Salamanca keyed text; not NOSCEMUS): OCR debris shows as unknown words
-    from ratlas.ner.ner2_passages import ALPHA
-    lex_clean = Counter()
-    for p in ('la_eebo', 'la_ws', 'la_sal'):
-        for d in pools.get(p, []):
-            lex_clean.update(fold(w) for w in re.findall(rf'[{ALPHA}]+', d.text[:500000]))
+    # OOV lexicons (OCR / HTR debris) for pools that set max_oov
+    lex = {}
+    for lang, pl in (('la', ('la_eebo', 'la_ws', 'la_nos', 'la_sal')), ('es', ('es_est', 'es_sga', 'es_imp', 'es_wsn', 'es_sal'))):
+        docs = [d for p in pl for d in pools.get(p, [])]
+        from collections import Counter as C
+        from ratlas.ner.ner2_passages import ALPHA
+        c = C()
+        for d in docs:
+            t = d.text[: 120000]
+            c.update(fold(w) for w in re.findall(rf'[{ALPHA}]+', t))
+        lex[lang] = c
 
-    def oov(seg, lang=None):
+    def oov(seg, lang):
+        from ratlas.ner.ner2_passages import ALPHA
         ws = [fold(w) for w in re.findall(rf'[{ALPHA}]+', seg)]
         ws = [w for w in ws if len(w) >= 4]
-        return sum(lex_clean[w] < 2 for w in ws) / max(1, len(ws))
+        return sum(lex[lang][w] < 3 for w in ws) / max(1, len(ws))
 
     # candidate quota per pool = share of the final 120, times the oversampling factor
     final_quota = {
         'la': {'la_nos': 45, 'la_eebo': 30, 'la_ws': 20, 'la_sal': 25},
-        'es': {'es_est': 44, 'es_sal': 36, 'es_wsn': 22, 'es_sga': 18},
+        'es': {'es_est': 36, 'es_imp': 22, 'es_sal': 30, 'es_wsn': 18, 'es_sga': 14},
         'it': {'it_ws': 28, 'it_ll': 36, 'it_bibit': 56},
     }
     over = a.per_lang / 120
@@ -486,7 +491,7 @@ def main():
     sel: list[dict] = []
     stats = defaultdict(Counter)
     author_cap = 24
-    work_cap = 6
+    work_cap = 5
     genre_cap = int(0.36 * a.per_lang)
 
     for lang, qs in final_quota.items():
@@ -505,15 +510,16 @@ def main():
             for d in pools.get(pool, []):
                 if wanted_bin is not None and period_bin(d.year) != wanted_bin:
                     continue
-                if d.extra.get('fails', 0) >= 8 or per_doc[d.doc] >= level or per_work[d.extra['work']] >= (8 if lang == 'es' else work_cap) or per_author[d.author] >= author_cap:
+                if d.extra.get('fails', 0) >= 8 or per_doc[d.doc] >= level or per_work[d.extra['work']] >= work_cap or per_author[d.author] >= author_cap:
                     continue
                 genre, gsrc = (d.extra['genre'], 'source_category') if d.extra.get('genre') else guess_genre(d.title, d.pool, d.author)
                 if per_genre[genre] >= genre_cap:
                     continue
                 chk = None
-                if lang == 'la':
-                    lim = 0.10 if d.pool == 'la_nos' else 0.14
-                    chk = (lambda seg, _l=lim: oov(seg) <= _l and not OCR_JUNK.search(seg) and seg.count('¶') <= 1)
+                if d.max_oov is not None and lang in lex:
+                    chk = (lambda seg, _m=d.max_oov, _l=lang: oov(seg, _l) <= _m and not OCR_JUNK.search(seg))
+                elif lang in lex and d.pool in ('la_eebo', 'la_ws', 'es_est', 'es_sga', 'es_wsn', 'es_sal', 'la_sal'):
+                    chk = (lambda seg, _l=lang: oov(seg, _l) <= 0.30)
                 got = draw2(d, rng, lang, d.extra['verse'], min_stop=d.min_stop, extra_check=chk, avoid=offs[d.doc], tries=60)
                 if not got:
                     stats[pool]['no_passage'] += 1
@@ -551,7 +557,7 @@ def main():
 
         total = 0
         for over_quota in (False, True):
-            for level in (1, 2, 3, 4, 5, 6, 7, 8):
+            for level in (1, 2, 3, 4, 5):
                 while total < N:
                     # the period bin furthest below its share goes first; within it the pool furthest below its quota
                     bins = sorted(range(4), key=lambda b: (per_bin[b] / max(1, bin_share[b] * N)))

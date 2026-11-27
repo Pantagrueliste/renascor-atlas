@@ -374,7 +374,7 @@ NAME_SOURCES = ('name_propagation', 'name_geonames', 'name_exonym', 'name_latin'
 GC_COLS = ['gc_source', 'gc_conf', 'gc_lat', 'gc_lon', 'gc_radius_km', 'gc_cand', 'gc_cand_name', 'gc_key', 'gc_tier', 'gc_p',
            'gc_evidence', 'gc_pass', 'gc_via', 'gc_agree', 'gc_conflict_km', 'gc_reason', 'gc_tgn', 'gc_qid']
 SRC_CODE = {'register': 'r', 'wikidata': 'w', 'geonames': 'g', 'name_propagation': 'p', 'name_geonames': 'n', 'name_exonym': 'e', 'name_latin': 'l', 'tgn': 't',
-            'casebooks_directory': 'c', 'curated': 'k'}
+            'casebooks_directory': 'c'}
 
 
 def apply_geocode(pl: pd.DataFrame, path: Optional[Path], verify: Optional[Path] = None) -> pd.DataFrame:
@@ -930,7 +930,7 @@ def write_globe(pg: pd.DataFrame, coll: pd.DataFrame, path: Path, rep: dict, max
         'period': [1450, 1700], 'quarters': [1450 + 25 * i for i in range(10)],
         'fields': {'n': 'in-period mentions', 'q': 'mentions per quarter-century by document year (sum can be below n: '
                     'documents dated across a boundary or before 1450)', 'c': 'collections', 'cols': 'top 3 collections',
-                   't': 'worst licence tier among all contributing collections (1=T1, 2=T2, 3=T3: no context stored; published per owner decision of 2026-11-04)',
+                   't': 'worst licence tier among all contributing collections (1=T1, 2=T2, 3=T3: internal use only)',
                    's': 'coordinate source: r=register, w=wikidata, g=geonames id, p=name propagation (the same name is placed '
                         'elsewhere in the atlas), n=GeoNames name match; p and n are high / medium confidence only',
                    'm': 'number of authority / edition places merged into this point (same name within %d km); absent = 1'

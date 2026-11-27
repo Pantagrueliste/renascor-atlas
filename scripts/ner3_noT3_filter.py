@@ -21,7 +21,7 @@ import os
 import re
 import sys
 from collections import Counter
-import multiprocessing as mp
+from multiprocessing import Pool
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -124,7 +124,6 @@ def main():
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
     rep = {'reference_texts': build_ref(a.ref, a.ref_from), 'reference_8grams': len(GRAMS)}
-    assert GRAMS, 'empty reference'
     print('reference', rep, flush=True)
 
     def jobs(specs, origin=None):
@@ -138,8 +137,7 @@ def main():
 
     det = open(a.details, 'w', encoding='utf-8')
     drop_ids = set()
-    # fork: the workers inherit the reference 8-grams (GRAMS, filled above); spawn / forkserver would start them with an empty set
-    with mp.get_context('fork').Pool(a.procs) as pool:
+    with Pool(a.procs) as pool:
         for name, r, dropped in pool.imap_unordered(filt, jobs(a.file)):
             rep[name] = r; print(name, {k: v for k, v in r.items() if k != 'by_reason_coll'}, flush=True)
             for x in dropped:

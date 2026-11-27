@@ -83,16 +83,12 @@ def main():
     ap.add_argument('--boot', type=int, default=1000)
     ap.add_argument('--out', required=True)
     ap.add_argument('--md')
-    ap.add_argument('--keep', help='file of record ids: score these records only (e.g. the records without 8-gram overlap with the training data)')
     a = ap.parse_args()
     recs = []
     for g in a.gold:
         for line in open(g, encoding='utf-8'):
             if line.strip():
                 recs.append(json.loads(line))
-    if a.keep:
-        keep = {x.strip() for x in open(a.keep, encoding='utf-8') if x.strip()}
-        recs = [r for r in recs if r['id'] in keep]
     groups = defaultdict(list)
     for i, r in enumerate(recs):
         groups[f"{r['source']}/{r['subset']}"].append(i)

@@ -68,8 +68,7 @@ OTHER_NOTE = {'moun', 'rive', 'stre', 'weg', 'acker', 'flurname', 'burg', 'mühl
 AREA_RADIUS = {'country': 350.0, 'region': 150.0}
 # v2.1: a place can also be placed by the Casebooks directory (the Forman / Napier patients' parishes; curated map PLACE id -> directory entry)
 DIRECT_SOURCES = ('casebooks_directory',)
-# v2.5: 'curated' = a point set by hand after the homonym audit (ratlas.curation): ours, not the editors', so it is a free source too
-FREE_SOURCES = NAME_SOURCES + DIRECT_SOURCES + ('curated',)        # coordinates that no register or authority gives: lowest priority, never override one
+FREE_SOURCES = NAME_SOURCES + DIRECT_SOURCES        # coordinates that no register or authority gives: lowest priority, never override one
 CB_COLS = ['cb_place_id', 'cb_entry', 'cb_county', 'cb_parish', 'cb_match', 'cb_geo_conf', 'cb_geo_method', 'cb_lat', 'cb_lon', 'cb_radius_km',
            'cb_used', 'cb_gc_km']
 CB_NAME_CONFLICT_KM = 25.0                          # a name-based point this far from the matched directory entry is not kept when the entry's own point is not used
@@ -386,14 +385,6 @@ def build(v2: Path, rdir: Path, dest: Path, namecheck: Optional[Path] = None, ge
     rep.update(report_numbers(pl, pe, place_global, ap, lg))
     globe = write_globe(place_global, coll, dest / 'globe_places.json', rep, pl)
     rep['globe'] = globe
-    # v2.5: the homonym check of every build (ratlas.curation): rule hits not decided by an entry, and per-edition outliers with a nearer
-    # same-name place; read by a person, listed in homonym_check.tsv
-    from . import curation as CUR
-    sn = rdir / 'gn_samename.parquet'
-    chk = CUR.check(CUR.norm_frame(pd.read_parquet(dest / 'places_local_geo.parquet')), samename=pd.read_parquet(sn) if sn.exists() else None)
-    chk.to_csv(dest / 'homonym_check.tsv', sep='\t', index=False)
-    rep['homonym_check'] = {f'{c}:{"covered" if v else "open"}': int(n) for (c, v), n in chk.groupby(['check', 'covered']).size().items()}
-    _t(f'homonym check: {rep["homonym_check"]}')
     (dest / 'reconcile_report.json').write_text(json.dumps(rep, indent=1, ensure_ascii=False, default=_js), 'utf-8')
     _t(f'done in {time.time() - t0:.0f}s')
     return rep
@@ -721,9 +712,6 @@ def _places(pl, cp, gp, votes, auth: RG.AuthData, rdir, namecheck, geocode, veri
     pl = attach_exonym_qids(pl, auth, rep)
     pl = apply_continents(pl, rep)
     pl = apply_kind_overrides(pl, rdir, rep)
-    # v2.5: the homonym audit (data/curation/homonym_fixes.json) and its two guard rules, last: they override every source above
-    from . import curation as CUR
-    pl = CUR.apply_reconcile(pl.reset_index(drop=True), rep, log=_t)
     return pl.reset_index(drop=True)
 
 
@@ -776,8 +764,7 @@ def _place_globals(pl: pd.DataFrame, dest: Path, auth: RG.AuthData):
                          'coord_conflict_km', 'coord_conflict', 'flag_100km', 'arbitration', 'namecheck_reg_km', 'namecheck_auth_km',
                          'auth_rejected', 'identity_dropped', 'reg_rejected', 'global_id', 'basis', 'scope', 'coord_conf',
                          'coord_radius_km', 'wd_label', 'gn_fcode', 'gn_pop', 'gn_country', 'tgn_lat', 'tgn_lon', 'tgn_type'] + GC_COLS
-                        + ['verify_rule'] + CB_COLS + ['qid_exo', 'reg_area_replaced', 'kind5_override']
-                        + [c for c in ('curation', 'curation_why') if c in pl]].rename(
+                        + ['verify_rule'] + CB_COLS + ['qid_exo', 'reg_area_replaced', 'kind5_override']].rename(
         columns={'lat': 'register_lat', 'lon': 'register_lon', 'coord_source': 'register_coord_source',
                  'has_coords': 'register_has_coords', 'coord_source_geo': 'coord_source', 'geo_lat': 'lat', 'geo_lon': 'lon',
                  'id_geonames': 'geonames_id', 'id_tgn': 'tgn_id', 'id_gnd': 'gnd_id'})
@@ -1305,7 +1292,7 @@ def write_globe(pg: pd.DataFrame, coll: pd.DataFrame, path: Path, rep: dict, pl:
                    'cols': 'top 3 collections', 'k': 'kind of place (v2.2, five-way): c = city, town, village, city quarter; a = country, region, territory; '
                                                    'n = river, lake, sea, island, mountain, valley, pass, cape, forest; b = building, castle, monastery, street, square, gate, bridge, site; '
                                                    'u = other. From the Wikidata classes of the accepted item, the GeoNames feature code, the TGN place type and the register type',
-                   'r': 'for areas: radius in km of the coarse point', 't': 'worst licence tier among all contributing collections (1=T1, 2=T2, 3=T3: no context stored; published per owner decision of 2026-11-04)',
+                   'r': 'for areas: radius in km of the coarse point', 't': 'worst licence tier among all contributing collections (1=T1, 2=T2, 3=T3: internal use only)',
                    's': 'coordinate source: r=register, w=wikidata, g=geonames id, t=Getty TGN id, c=Casebooks directory, p=name propagation, '
                         'n=GeoNames / TGN name match, e=curated table of Latin / old exonyms and historical polities, l=Latin name de-inflected and found in a lexicon (Wikidata Latin labels, '
                         'Orbis Latinus, exonym tables, Latin editions); c, p, n, e and l are high / medium confidence only; p, n, e and l are located by name',

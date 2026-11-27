@@ -63,6 +63,10 @@ def main():
     md = Path(a.model_dir)
     cfg = json.loads((md / 'config.json').read_text())
     tok = load_tokenizer(str(md / 'tokenizer'), cfg.get('trust_remote_code', False))
+    if cfg.get('fold_long_s'):      # some tokenizers lose their saved normalizer on reload (LlamaTokenizerFast with add_prefix_space: rebuilt from the slow one)
+        from ratlas.ner.train import fold_long_s
+        fold_long_s(tok)
+        assert tok.tokenize('Hiſtoria') == tok.tokenize('Historia')
     model = build_model(cfg['encoder_path'], cfg.get('trust_remote_code', False), head_norm=cfg.get('head_norm', False)).to(dev)
     model.load_state_dict(torch.load(md / 'model.pt', map_location=dev))
     model.eval()

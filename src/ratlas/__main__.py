@@ -34,8 +34,6 @@ def main(argv=None) -> int:
     p = sub.add_parser('audit', help='audit v2: the nine blocking checks on the v2 tables (ratlas.audit_v2)')
     p.add_argument('step', choices=['v2', 'editions'])
     p.add_argument('rest', nargs=argparse.REMAINDER)
-    p = sub.add_parser('curation', help='homonym audit: check (rules and outliers of a build) | plan (what the fixes and rules change) (ratlas.curation)')
-    p.add_argument('rest', nargs=argparse.REMAINDER)
     p = sub.add_parser('inspect', help='what the scan says about a coll / path prefix (files, dups, tag counts, samples)')
     p.add_argument('selector')
     a = ap.parse_args(argv)
@@ -56,9 +54,6 @@ def main(argv=None) -> int:
     if a.cmd == 'merge':
         from .merge import main as merge_main
         return merge_main(sys.argv[2:])
-    if a.cmd == 'curation':
-        from .curation import main as cur_main
-        return cur_main(a.rest)
     if a.cmd == 'reconcile':
         import importlib
         mod = importlib.import_module({'ids': '.reconcile_ids', 'fetch': '.reconcile_fetch', 'authority': '.authority_fetch', 'gnscan': '.reconcile_gnscan', 'geonames': '.reconcile_geonames', 'namecheck': '.reconcile_namecheck', 'build': '.reconcile_build', 'build2': '.reconcile_v2', 'geocode': '.reconcile_geocode', 'verify': '.verify_geocode'}[a.step], 'ratlas')

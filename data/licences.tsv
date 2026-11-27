@@ -1,0 +1,79 @@
+slug	renascor_ids	licence	tier	context_stored	no_derivatives	open_point	decision	audit_note	audit_fix
+abacus	abacus-baroque	LicenseRef-unclear	T3	no	no	yes	owner/extraction decision of 2026-10-17: kept T3 (no context, filtered at release)		
+bdpn	bdpn-novohispano	CC0-1.0	T1	yes	no	yes	owner decision of 2026-10-16: keep BDPN; written confirmation of the CC0 scope still to be sought by the owner (no contact made)	Two licence readings disagree. The module and LICENSE_TIERS use CC0 (T1) from the GitHub repository LICENSE. The Renascor catalogue entry says CC-BY-NC-4.0 for the website. The repo README describes only the controlled catalogues ('Catalogos de controlados'), so CC0 may not cover the transcribed documents.	Treat the document-derived rows as T2 (NC) until BDPN/UNAM confirms in writing that the CC0 grant covers the TEI texts, or keep CC0 only for the catalogue-derived entities.
+betamasaheft_geez	betamasaheft-geez	CC-BY-NC-SA-4.0	T2	yes	no	no			
+biblioteca_italiana	biblioteca-italiana	LicenseRef-BibIt-AttributionNonCommercial	T2	yes	no	no			
+bullinger	bullinger-digital	CC-BY-NC-ND-3.0-CH	T2	yes	yes	yes		The texts are CC BY-NC-ND 3.0 CH, tier T2. context snippets of up to 120 characters are stored for 87.6% of the mentions. Whether short quotations count as 'derivatives' under ND is not settled in the contract.	Decide explicitly: either keep T2 with context, or treat ND like T3 (no context) for any public release.
+camena_cera	camena	CC-BY-SA-4.0	T1	yes	no	yes		Licence statements differ: the GitHub LICENSE.md is CC BY-SA 4.0 (used by the module and LICENSE_TIERS, T1), the CAMENA site states by-sa 3.0 and the Renascor entry says 'Mixed'. ShareAlike applies to a published derived table.	Record both versions and publish the Atlas rows from this edition under CC BY-SA (3.0-compatible 4.0 statement), with attribution to CAMENA and Jovanovic's republication.
+camena_historicapolitica	camena	CC-BY-SA-4.0	T1	yes	no	no			
+camena_poemata	camena	CC-BY-SA-4.0	T1	yes	no	no			
+camena_thesaurus	camena	CC-BY-SA-4.0	T1	yes	no	yes		The module uses CC-BY-SA-4.0 (repository LICENSE.md and LICENSE_TIERS) but the Renascor catalogue entry and the CAMENA site say CC-BY-SA-3.0.	Record both (repository 4.0, site 3.0) and cite the repository licence; both are ShareAlike, so the tier stays T1.
+casebooks	casebooks	CC-BY-NC-SA-4.0	T2	yes	no	no			
+cavriana	cavriana-correspondence	CC-BY-4.0	T1	yes	no	no			
+celt	celt	LicenseRef-CELT-custom	T3	no	no	no			
+cidtc	cidtc	LicenseRef-AllRightsReserved	T3	no	no	yes	owner decision of 2026-10-16: left as is, no request to the editors		
+ckcc_epistolarium	ckcc-epistolarium	CC-BY-4.0	T1	yes	no	no			
+controversia_confessio	controversia-confessio	CC-BY-4.0 AND CC-BY-SA-4.0	T1	yes	no	no			
+corpus17_french	corpus17-french	CC-BY-SA-2.0	T1	yes	no	yes		The licence is stated three ways. The module uses CC-BY-SA-2.0 (README link), the TEI headers say CC BY 4.0, and the Renascor entry says 'Mixed', 'no explicit licence', and describes 120 texts while 15 are held.	Keep the stricter SA-2.0 until the owners confirm; correct the entry notes.
+corpus_corporum	corpus-corporum	LicenseRef-CorpusCorporum	T2	yes	no	yes		The catalogue entry says licences differ by text ('Mixed'). The module applies LicenseRef-CorpusCorporum T2 to all 952 files, with context for 100% of mentions.	Check the mlat.uzh.ch terms per text for the 159 files that carry tags, or drop context for them.
+cosuiza	cosuiza	LicenseRef-Custom	T3	no	no	no			
+croala	croala	CC-BY-4.0	T1	yes	no	no			
+dasypodius_dictionarium_latinogermanicum	dasypodius-dictionarium-latinogermanicum	CC-BY-SA-3.0	T1	yes	no	no			
+devonshire_ms	devonshire-manuscript	LicenseRef-Mixed	T3	no	no	no			
+dibilit_german	dibilit-german	CC-BY-SA-4.0	T1	yes	no	no			
+dipko_schwarzenhorn_1649	dipko-schwarzenhorn-1649	CC-BY-4.0	T1	yes	no	yes		The files come from gams.uni-graz.at, whose robots.txt disallows scripted access. The 13 Oct harvest used the agent 'Renascor-harvest/0.1'. LICENSE_TIERS lists this as an open point, and the licence (CC BY 4.0) was not re-verified.	Ask the project (Univ. Salzburg/Graz) for permission or a bulk dump before any release. Until then keep it internal.
+disco_sonnets	disco-spanishsonnets	CC-BY-4.0	T1	yes	no	no			
+dracor_eng	dracor	CC-BY-NC-3.0	T2	yes	no	no			
+dracor_ita	dracor;biblioteca-italiana	LicenseRef-BibliotecaItaliana-NonCommercial	T2	yes	no	no			
+dta_1600	dta	CC-BY-SA-4.0	T2	yes	no	no			
+elan_crenum	elan-crenum	LicenseRef-CC-BY-unversioned	T1	yes	no	yes		The edition is treated as T1 (context snippets stored) with licence 'LicenseRef-CC-BY-unversioned', yet the files carry no licence statement (the header is an xi:include that is not in the harvest) and the Renascor entry says 'Mixed' and tells users to consult the source terms.	Downgrade to T2/T3 (no context) until the legal notice is read and the licence is confirmed.
+elan_fnvr	elan-fnvr	CC-BY-NC-SA-4.0	T2	yes	no	yes		The module says CC-BY-NC-SA-4.0 and T2 (the TEI header says so), but LICENSE_TIERS lists ELAN_fnvr as LicenseRef-CC-BY-unversioned T1. Not verified at the source.	Align LICENSE_TIERS with the stricter licence; ask the maintainers about the TODO in the header.
+elan_polygrenaille	elan-polygrenaille	CC-BY-NC-SA-4.0	T2	yes	no	no			
+emmo_folger	emmo-folger	LicenseRef-unclear	T3	no	no	yes		Licence conflict. LICENSE_TIERS (reviewed 2026-08-13) says unclear/T3 (no licence found). The Renascor catalogue entry (added 2026-10-07) quotes the Terms of Use on every transcription page ('licensed under a Creative Commons Attribution-ShareAlike 4.0 International License') and the TEI headers say CC BY-SA 4.0. The edition is run at T3 (no context stored) on stale evidence.	Re-review the tier. If confirmed, switch to T1 CC-BY-SA-4.0 (transcriptions only, not images) and allow context snippets.
+epistemon_bvh	epistemon	CC-BY-NC-SA-4.0	T2	yes	no	no			
+ethica_complementoria	ethicacomplementoria	CC-BY-NC-3.0-DE	T2	yes	no	no			
+ferdinand_i	ferdinand-i-familienkorrespondenz	CC-BY-3.0	T1	yes	no	no			
+freem_bvh	freem;epistemon	CC-BY-NC-SA-4.0	T2	yes	no	no			
+freem_other	freem	LicenseRef-Mixed	T2	yes	no	yes		The Descartes volumes carry CC-BY-NC-ND-3.0-FR in the harmonised header (rows tagged accordingly) while the Renascor entry says CC-BY-NC-4.0 and the module LicenseRef-Mixed, T2. ND plus 'context' snippets (kept for T2) needs a decision before publication. The IG play is 1758 (89 mentions out of period) and the Descartes letters (1619-1650) are dated by their 1666/1667 reissue.	Treat ND rows as T3 for context purposes, or drop context for them; add the letter date range (1619-1649) for Descartes as doc_year_from/to.
+fruchtbringende_briefe	fruchtbringende-gesellschaft-briefe-1617-1626	CC-BY-SA-3.0-DE	T1	yes	no	no			
+germanc	germanc	CC-BY-NC-SA-3.0	T2	yes	no	no			
+gongora_epistolario	gongoraobra-obvil	CC-BY-NC-ND-3.0-FR	T2	yes	yes	yes		The text is CC-BY-NC-ND-3.0-FR. The ND clause may restrict derived tables.	Decide before the public release whether the name lists count as an adaptation; keep T2 and the licence string on every row.
+gongora_soledades	gongora-soledades	CC-BY-4.0 AND CC-BY-NC-3.0	T2	yes	no	no			
+grand_tour	grand-tour-digital-tei-dataset-of-early-modern-travel-testimonies-grand-tour-tei	CC-BY-SA-4.0	T1	yes	no	no			
+guicciardini_si	guicciardini-storia-italia	CC-BY-NC-SA-4.0	T2	yes	no	no			
+h15corpus	h15corpus	LicenseRef-unclear	T3	no	no	no			
+hainhofer_reisen	philipp-hainhofer-reiseberichte-sammlungsbeschreibungen-1594-1636-annotated-digital-edition	CC-BY-SA-4.0	T1	yes	no	no			
+hainhofer_stammbuch	hainhofer-grosses-stammbuch	CC-BY-SA-3.0-DE	T1	yes	no	no			
+hearth_tax	hearth-tax-digital	CC-BY-NC-4.0	T2	yes	no	no			
+kaiserin_eleonora_magdalena	kaiserin-eleonora-magdalena-korrespondenz	CC-BY-4.0	T1	yes	no	yes		All TEI headers carry <licence><p>copyright</p></licence>. The site imprint says CC BY 4.0 'unless marked otherwise'. The module takes CC-BY-4.0 T1 and stores context for 100% of the mentions. The files are work in progress.	Confirm with the ÖAW project. Until then treat as T2 (no context) or T3, because the file-level statement is the stricter.
+karlstadt_kritische_gesamtausgabe	karlstadt-kritische-gesamtausgabe	LicenseRef-Custom	T3	no	no	no			
+koenigsfelden	koenigsfelden-urkunden-akten	CC-BY-4.0	T1	yes	no	no			
+leibniz_reihe_viii	leibniz-reihe-viii	CC-BY-NC-4.0	T2	yes	no	no			
+letradas	letradas	LicenseRef-AllRightsReserved	T3	no	no	yes		The edition is T3 (all rights reserved, '(c) 2026 Letradas') and 59% of its mentions (441) are out of period. Names of senders and addressees are published in the Atlas tables unless T3 is filtered at release. Devonshire MS is the other T3 edition here.	Confirm that the release step drops or aggregates T3 rows, or ask the Letradas and Devonshire maintainers for permission.
+lettres_calvin	lettres-calvin	CC-BY-SA-4.0	T1	yes	no	no			
+luene_nonnenbriefe	luene-nonnenbriefe	CC-BY-SA-3.0	T1	yes	no	no			
+magdeburger_zenturien_methode_hab	magdeburger-zenturien-methode-hab	CC-BY-SA-3.0-DE	T1	yes	no	yes		The TEI headers state availability status='restricted' (HAB copyright information) while the catalogue entry and the module use CC-BY-SA-3.0-DE, T1 (context snippets kept). The entry's licence URL is a HAB page (diglib.hab.de/rights/cc_by-sa.html).	Confirm the HAB rights page applies to the TEI texts before publishing context snippets; otherwise move the edition to T2/T3.
+map_of_early_modern_london	map-of-early-modern-london	CC-BY-SA-4.0	T1	yes	no	no			
+obvil_critique	obvil-french	CC-BY-NC-ND-3.0-FR	T2	yes	yes	yes		CC BY-NC-ND 3.0 FR (no derivatives) is handled as T2, so 120-character contexts are stored, while PostScriptum, whose CC BY-NC-ND is only a CLARIN reading, is T3 (no context). Inconsistent between ND editions.	Use T3 (no context snippets) for ND-licensed OBVIL material, or document why snippets are quotation.
+old_bailey	old-bailey-online	CC-BY-NC-4.0	T2	yes	no	no			
+paesi_novamente	paesi-novamente-retrovati-hab	LicenseRef-HAB-restricted	T3	no	no	yes		"The licence is unresolved. The module is T3 ('LicenseRef-HAB-restricted', no context) because both TEI headers say availability status=""restricted"" with a HAB copyright link, while the catalogue and LICENSE_TIERS say CC-BY-SA-3.0-DE (T1)."	Ask HAB whether the 2018 CC BY-SA statement covers the TEI transcription; keep T3 until answered.
+pceec2	pceec2	LicenseRef-Custom	T3	no	no	no			
+polemicagongorina_obvil	polemicagongorina-obvil	LicenseRef-CC-BY-NC-ND-3.0-FR	T2	yes	yes	yes		CC BY-NC-ND 3.0 FR (OBVIL), handled as T2 with context snippets: the same ND question as obvil_critique (audit #275); not raised separately by the audit.	Decide together with obvil_critique and gongora_epistolario: ND as T3 (no context) or snippets as quotation.
+poliziano_sappho	digital-scholarly-edition-of-angelo-poliziano-s-marginal-notes-to-the-epistle-of-sappho-to-phaon	CC-BY-NC-SA-4.0	T2	yes	no	no			
+postscriptum	postscriptum	LicenseRef-unclear	T3	no	no	no			
+qhod_sema	qhod	CC-BY-4.0	T1	yes	no	no			
+reed	reed-english	CC-BY-NC-SA-4.0	T2	yes	no	no			
+regensburger_wappen_portraetbuecher	regensburger-wappen-portraetbuecher	LicenseRef-AllRightsReserved	T3	no	no	yes		All rights reserved (T3). The project imprint requires prior written permission even for extracts. The file comes from gams.uni-graz.at, which disallows scripted access in robots.txt. The data stay internal.	Seek permission before any use beyond internal analysis. No context is stored.
+rejestr_poznan	rejestr-kontrybucji-poznan-1561	CC-BY-NC-SA-4.0	T2	yes	no	no			
+religionsfrieden_quellenedition	religionsfrieden-quellenedition	CC-BY-4.0	T1	yes	no	no			
+rubens_online	rubens-online	CC-BY-SA-4.0	T3	no	no	no			
+rup	rup-folger	CC-BY-SA-4.0	T1	yes	no	no			
+sandrart	sandrart-teutsche-academie;dta	CC-BY-NC-3.0-DE	T2	yes	no	no			
+selbstzeugnisse_hab_diarium	selbstzeugnisse-hab	CC-BY-SA-4.0	T1	yes	no	no			
+selbstzeugnisse_hab_sz2	selbstzeugnisse-hab	CC-BY-SA-4.0	T1	yes	no	no			
+sozinianische_briefwechsel	sozinianische-briefwechsel	CC-BY-4.0	T1	yes	no	no			
+ssrq_swisslaw	ssrq-swisslaw	CC-BY-NC-SA-4.0	T2	yes	no	yes	owner decision of 2026-10-16: left as is, no request to the editors		
+st_galler_missiven	st-galler-missiven	CC-BY-NC-SA-4.0	T2	yes	no	no			
+suriano	suriano-correspondence	CC-BY-4.0	T1	yes	no	no			
+tagebuecher_christian_ii_anhalt	tagebuecher-christian-ii-anhalt	CC-BY-SA-3.0	T1	yes	no	yes		The TEI header of all 338 files says CC BY-SA 4.0. The module, the catalogue and LICENSE_TIERS say CC-BY-SA-3.0 (the HAB rights page).	Record both and state the version in the file header (4.0 is the more recent and equally permissive for use within the project).
+urfehdebuecher_basel_x	urfehdebuecher-basel-x	CC-BY-NC-SA-4.0	T2	yes	no	no			

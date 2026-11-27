@@ -27,14 +27,6 @@ Modes
   rule     (PER only) the edition's ``per_match``: exact / exact_with_titles -> strict; head_overlap -> the prediction overlaps the gold span
            and covers its first token (Koenigsfelden: the editor's span holds name, office and domicile); overlap -> overlap.
 Groups: main (editions with main_score) and all, each overall and per language (passage ``lang``); and per edition.
-Owner-rule view (--owner-rules; off by default, the default scores are unchanged): before scoring, the editors' gold spans of every view are
-mapped to the owner's decisions of 2026-10-25 (guide_annotation.md v0.2) by scripts/ner_owner_rules.py: final period trimmed; LOC on peoples,
-demonyms, place adjectives and languages dropped (Latin -ensis kept); generic-building LOC dropped; PER reduced to the name (titles, address,
-kinship removed; koenigsfelden: name only, office and domicile cut); title-only PER dropped; dignity + place PER dropped and the place added
-to the LOC_editor gold (Vespasiano, Cavriana, Kaiserin, Ferdinand: « Duca di Nevers », « roi de France »); sovereign + numeral + place split;
-God and personification PER dropped. The rule mode keeps each edition's per_match on the mapped spans (head_overlap: the prediction covers
-the first token of the name-only span). Predictions are never changed. Counts per edition and mapping are in meta.owner_rules;
---owner-log writes every changed gold span. What cannot be mapped is listed in ner_owner_rules.UNMAPPED (also in meta).
 Bootstrap: documents ((edition, doc)) resampled with replacement over the whole scored set (seed 1, the same draws for every system, view,
 mode and group, as scripts/ner2_score_testv2.py); 95% percentile intervals; with --ref, paired differences with the reference system.
 
@@ -57,9 +49,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ratlas.ner.spans import tags_to_spans  # noqa: E402
-import ner_owner_rules as OR  # noqa: E402
 
 VIEWS = ('LOC_editor', 'LOC_v2', 'PER')
 MODES = {'LOC_editor': ('strict', 'overlap'), 'LOC_v2': ('strict', 'overlap'), 'PER': ('strict', 'overlap', 'rule')}
@@ -124,9 +114,8 @@ def measure(m) -> tuple[bool, bool]:
     return 'R' in head, 'P' in head
 
 
-def load_bench(path, editions, owner: bool = False, owner_stats: dict | None = None) -> list[dict]:
-    """Per passage: gold spans, masks and flags of each view. owner=True: gold mapped to the owner rules (ner_owner_rules.owner_map);
-    owner_stats (dict) receives {'counts': {edition: Counter}, 'changes': [...]}."""
+def load_bench(path, editions) -> list[dict]:
+    """Per passage: gold spans, masks and flags of each view."""
     recs = []
     with open(path, encoding='utf-8') as fh:
         for line in fh:
@@ -151,26 +140,6 @@ def load_bench(path, editions, owner: bool = False, owner_stats: dict | None = N
                 views['PER'] = {'gold': set(tags_to_spans(r['ner_tags_per_editor'])), 'mask': mask['PER'],
                                 'precision': prec_per and r.get('per_valid_v1') is not False, 'rule': RULE_MODE[ed.get('per_match', 'overlap')]}
             known = {lab: char_spans_to_token_spans(r, (r.get('spans') or []) + (r.get('nested') or []), lab) for lab in ('LOC', 'PER')}
-            if owner:
-                loc_o, per_o, v2_o, log, changes = OR.owner_map(
-                    r, r['edition'], views['LOC_editor']['gold'] if 'LOC_editor' in views else None,
-                    views['PER']['gold'] if 'PER' in views else None, views['LOC_v2']['gold'] if 'LOC_v2' in views else None,
-                    add_loc='LOC_editor' in views)
-                if loc_o is not None:
-                    views['LOC_editor']['gold'] = loc_o
-                    known['LOC'] |= loc_o
-                if per_o is not None:
-                    views['PER']['gold'] = per_o
-                if v2_o is not None:
-                    views['LOC_v2']['gold'] = v2_o
-                if owner_stats is not None:
-                    owner_stats.setdefault('counts', {}).setdefault(r['edition'], Counter()).update(log)
-                    for lab, before, after, maps, adds in changes:
-                        owner_stats.setdefault('changes', []).append({
-                            'id': r['id'], 'edition': r['edition'], 'label': lab, 'before': list(before),
-                            'before_text': ' '.join(r['tokens'][before[0]:before[1]]), 'after': list(after) if after else None,
-                            'after_text': ' '.join(r['tokens'][after[0]:after[1]]) if after else None, 'mappings': maps,
-                            'loc_from_per': [' '.join(r['tokens'][a:b]) for a, b in adds]})
             recs.append({'id': r['id'], 'edition': r['edition'], 'doc': r['doc'], 'lang': r.get('lang') or 'und', 'main': bool(ed.get('main_score')),
                          'tagged': {'LOC': bool(ed.get('loc_tagged')), 'PER': bool(ed.get('per_tagged'))}, 'views': views, 'mask': mask,
                          'known': known, 'orgs': char_spans_to_token_spans(r, r.get('orgs') or []),
@@ -280,18 +249,12 @@ def main(argv=None):
     ap.add_argument('--md', help='markdown summary tables')
     ap.add_argument('--samples-dir', help='write the new-finds samples here')
     ap.add_argument('--sample-n', type=int, default=100)
-    ap.add_argument('--paired-all-groups', action='store_true', help='paired differences for every group (also all, all:lang, edition)')
-    ap.add_argument('--owner-rules', action='store_true', help='owner-rule view: map the editor gold to the owner decisions (default: off)')
-    ap.add_argument('--owner-log', help='with --owner-rules: write every changed gold span here (jsonl)')
     a = ap.parse_args(argv)
     if 'gold2' in a.bench or 'gold_v2' in a.bench:
         ap.error('gold v2 is the final test set')
-    if a.owner_log and not a.owner_rules:
-        ap.error('--owner-log needs --owner-rules')
 
     editions = json.load(open(a.editions, encoding='utf-8'))
-    owner_stats: dict = {}
-    recs = load_bench(a.bench, editions, owner=a.owner_rules, owner_stats=owner_stats)
+    recs = load_bench(a.bench, editions)
     if a.subset:
         keep = {l.strip() for l in open(a.subset, encoding='utf-8') if l.strip()}
         recs = [r for r in recs if r['id'] in keep]
@@ -349,10 +312,6 @@ def main(argv=None):
                     'passages_per_group': {g: int(m.sum()) for g, m in groups.items()},
                     'rules': 'recall on every passage of a scored edition; P/F1 only where measures has P and the passage is v1-valid for the label'},
            'scores': {}, 'new_finds': {}}
-    if a.owner_rules:   # only with the option: the default output is byte-identical to before
-        out['meta']['owner_rules'] = {'on': True, 'decisions': 'renner/conventions_proprietaire_2026-10-25.md', 'mapper': 'scripts/ner_owner_rules.py',
-                                      'counts_per_edition': {e: dict(sorted(c.items())) for e, c in sorted(owner_stats.get('counts', {}).items())},
-                                      'gold_spans_changed': len(owner_stats.get('changes', [])), 'unmapped': OR.UNMAPPED}
     draws_all: dict = {}
     samples: dict = {}
     for name in names:
@@ -425,7 +384,7 @@ def main(argv=None):
             for (n_, view, mode, g, key), d in draws_all.items():
                 if n_ != name or (a.ref, view, mode, g, key) not in draws_all:
                     continue
-                if not (a.paired_all_groups or g == 'main' or g.startswith('main:lang=')):
+                if not (g == 'main' or g.startswith('main:lang=')):
                     continue
                 diff = d - draws_all[(a.ref, view, mode, g, key)]
                 sec = 'recall' if key == 'r' else 'exhaustive'
@@ -446,17 +405,8 @@ def main(argv=None):
             with open(sd / f'{name}__new_finds.jsonl', 'w', encoding='utf-8') as fh:
                 for x in rows:
                     fh.write(json.dumps(x, ensure_ascii=False) + '\n')
-    if a.owner_log:
-        Path(a.owner_log).parent.mkdir(parents=True, exist_ok=True)
-        with open(a.owner_log, 'w', encoding='utf-8') as fh:
-            for x in owner_stats.get('changes', []):
-                fh.write(json.dumps(x, ensure_ascii=False) + '\n')
     if a.md:
-        md = render_md(out, names)
-        if a.owner_rules:
-            md = ('Vue « règles du propriétaire » (décisions du 2026-10-25) : or des éditeurs transformé par scripts/ner_owner_rules.py. '
-                  f"{out['meta']['owner_rules']['gold_spans_changed']} empans d'or changés.\n\n") + md
-        Path(a.md).write_text(md, encoding='utf-8')
+        Path(a.md).write_text(render_md(out, names), encoding='utf-8')
     print(f'{N} passages, {nd} documents, {len(names)} systems -> {a.out}', file=sys.stderr)
     return out
 

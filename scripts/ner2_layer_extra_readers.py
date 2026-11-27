@@ -52,10 +52,7 @@ def parse_xml_loose(b: bytes):
     s = decode_any(b).lstrip('﻿')
     s = re.sub(r'^\s*<\?xml[^>]*\?>', '', s)
     parser = etree.XMLParser(huge_tree=True, resolve_entities=False, no_network=True, recover=True)
-    try:
-        root = etree.fromstring(s.encode('utf-8'), parser)
-    except etree.XMLSyntaxError as e:
-        raise Skip('parse_error', str(e)[:80])
+    root = etree.fromstring(s.encode('utf-8'), parser)
     if root is None:
         raise Skip('parse_error', 'empty document')
     return root

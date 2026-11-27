@@ -1,0 +1,1 @@
+v23_xlmr_xl|MIX_SFULL_LC25|facebook/xlm-roberta-xl|1e-5|240|a100|--head-norm --fold-long-s --grad-ckpt --final-dev-only|--head-norm --fold-long-s --grad-ckpt --final-dev-only|1

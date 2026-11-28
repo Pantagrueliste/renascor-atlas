@@ -187,7 +187,7 @@ def zone_txt(stack):
 
 def collection_of(rel):
     parts = rel.split('/')
-    if parts[0] in ('renascor_2026-10', 'originals_2026-10-15', 'originals_2026-10-17') and len(parts) > 2:
+    if parts[0] in ('renascor_2026-10', 'renascor_2026-11b', 'originals_2026-10-15', 'originals_2026-10-17') and len(parts) > 2:
         return parts[0] + '/' + parts[1]
     return parts[0] if len(parts) > 1 else '_top'
 

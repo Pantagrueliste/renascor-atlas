@@ -77,3 +77,5 @@ st_galler_missiven	st-galler-missiven	CC-BY-NC-SA-4.0	T2	yes	no	no
 suriano	suriano-correspondence	CC-BY-4.0	T1	yes	no	no			
 tagebuecher_christian_ii_anhalt	tagebuecher-christian-ii-anhalt	CC-BY-SA-3.0	T1	yes	no	yes		The TEI header of all 338 files says CC BY-SA 4.0. The module, the catalogue and LICENSE_TIERS say CC-BY-SA-3.0 (the HAB rights page).	Record both and state the version in the file header (4.0 is the more recent and equally permissive for use within the project).
 urfehdebuecher_basel_x	urfehdebuecher-basel-x	CC-BY-NC-SA-4.0	T2	yes	no	no			
+alice_thornton_books	alice-thornton-books	CC-BY-NC-ND-4.0	T2	yes	yes	yes	Site footer of thornton.kdl.kcl.ac.uk says CC BY-NC-ND (version taken as 4.0); the GitHub repo carries no LICENSE file and the TEI headers no availability statement.	ND is not settled: follow the bullinger precedent (T2, context stored internally) or drop context before any public release.	
+pulter_project	pulter-project	CC-BY-NC-SA-4.0	T2	yes	no	no	Site footer of pulterproject.northwestern.edu says Creative Commons CC BY-NC-SA 4.0; the GitHub repo carries no LICENSE file.		

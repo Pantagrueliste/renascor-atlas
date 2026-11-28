@@ -85,12 +85,21 @@ def scan_extra_path() -> Path:
     return mac if MAC_RAW.exists() else data_root() / 'scan_extra.jsonl.gz'
 
 
+def scan_extra2_path() -> Path:
+    """Scan of the renascor_2026-11b harvest batch (54 EMR catalogue entries), same schema."""
+    p = os.environ.get('RATLAS_SCAN_EXTRA2')
+    if p:
+        return Path(p)
+    mac = Path('/Users/clem/Projects/Papers/RQ/derived/atlas/v2/scan_extra_2026-11b.jsonl.gz')
+    return mac if MAC_RAW.exists() else data_root() / 'scan_extra_2026-11b.jsonl.gz'
+
+
 def scan_files() -> list[Path]:
-    """The scan files that exist: the study scan, then the scan of the 2026-10-17 re-harvest."""
+    """The scan files that exist: the study scan, then the 2026-10-17 re-harvest, then the 2026-11b batch."""
     out = [scan_path()]
-    x = scan_extra_path()
-    if x.exists():
-        out.append(x)
+    for fn in (scan_extra_path(), scan_extra2_path()):
+        if fn.exists():
+            out.append(fn)
     return out
 
 

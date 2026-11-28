@@ -15,6 +15,7 @@ export RATLAS_DATA="$HOME/renascor-atlas-data"
 export RATLAS_RAW="$RATLAS_DATA/raw"
 export RATLAS_SCAN="$RATLAS_DATA/scan.jsonl.gz"
 export RATLAS_SCAN_EXTRA="$RATLAS_DATA/scan_extra.jsonl.gz"     # re-harvest of 2026-10-17 (v2)
+export RATLAS_SCAN_EXTRA2="$RATLAS_DATA/scan_extra_2026-11b.jsonl.gz"   # harvest batch 2026-11b (54 EMR entries)
 export RATLAS_OUT="$RATLAS_DATA/${OUTNAME:-out}"      # OUTNAME=out_v2 for the v2 rebuild
 cd "$HOME/renascor-atlas"
 echo "ratlas extract $SLUG on $(hostname) with ${SLURM_CPUS_PER_TASK:-1} cpus, limit=${LIMIT:-none}"

@@ -16,17 +16,28 @@ ASSETS = Path(__file__).resolve().parents[1] / 'web'
 def redesign(html):
     if 'id="release-ui"' in html:
         raise ValueError('Source already has the release interface; use the original v29 build.')
+    # Header: a full-width band with the catalogue's contour-line art and site navigation (Renascor look).
+    art = (ASSETS / 'head-art.svg').read_text().strip()
     header = '''<a class="skip-link" href="#explore">Skip to atlas</a>
-  <header>
-    <div><div class="brandline">Early modern texts · 1450–1700</div>
-    <h1>Renascor Atlas</h1>
-    <p class="lede">Explore the places mentioned in texts from 1450–1700. Search for a place, follow a letter, or select a point to discover its sources.</p></div>
-    <nav class="header-links" aria-label="Related pages"><a class="catalogue-link" href="https://pantagrueliste.github.io/renascor/">Renascor catalogue ↗</a><a class="header-link" href="#about-atlas">About the atlas ↗</a></nav>
+<header class="site-head">
+  ''' + art + '''
+  <div class="head-inner">
+    <div class="head-top">
+      <div class="brand"><div class="brandline">Early modern texts · 1450–1700</div>
+      <h1>Renascor Atlas</h1>
+      <p class="lede">Explore the places mentioned in texts from 1450–1700. Search for a place, follow a letter, or select a point to discover its sources.</p></div>
+      <nav class="site-nav" aria-label="Site"><a href="https://pantagrueliste.github.io/renascor/">Catalogue</a><a class="header-link" href="#about-atlas">About</a></nav>
+    </div>
     <div class="facts" id="facts" aria-label="Coverage of the selected source layer"></div>
-  </header>'''
+  </div>
+</header>'''
     html, n = re.subn(r'<header>.*?</header>', lambda _: header, html, count=1, flags=re.S)
     if n != 1:
         raise ValueError('Expected v29 header')
+    # The band spans the window: move it (with the skip link) before the centred column.
+    if html.count('<div class="wrap">\n  ' + header) != 1:
+        raise ValueError('Expected the header at the top of .wrap')
+    html = html.replace('<div class="wrap">\n  ' + header, header + '\n<div class="wrap">', 1)
     start = html.index('  <section class="filters"')
     end = html.index('  <div class="main">', start)
     html = html[:start] + '''  <section class="filters" aria-label="Explore the atlas" id="explore" tabindex="-1">

@@ -7,7 +7,7 @@
   "keep": "lu et juste : les règles de garde ne le retirent pas."
  },
  "counts": {
-  "move": 75,
+  "move": 76,
   "unplace": 39,
   "keep": 35,
   "not_a_place": 11
@@ -2518,6 +2518,24 @@
    },
    "reason_fr": "« at the Savoy » dans une liste de patients londoniens (Casebooks) : l'hôpital et le palais du Savoy, sur le Strand. La table des exonymes l'avait envoyé au duché de Savoie. Les 24 contextes anglais « Savoy » de la couche modèle ont été relus : tous visent le duché.",
    "origin": "verdict"
+  },
+  {
+   "coll_slug": "dipko_schwarzenhorn_1649",
+   "entity_key": "dipko_schwarzenhorn_1649:szoen",
+   "name": "Zön",
+   "action": "move",
+   "lat": 47.733,
+   "lon": 18.167,
+   "kind": "c",
+   "qid": "Q2410547",
+   "was": {
+    "source": "name_geonames",
+    "lat": 51.45342,
+    "lon": 6.6326,
+    "ids": []
+   },
+   "reason_fr": "Décision du propriétaire du 28 nov. 2026, contextes lus : le traité d'Osman aga à Szöny ; les formes chiffrées balisées par les éditeurs (48^ 24) sont le même lieu. Le géocodage par nom l'avait mis à Moers (clé « zon »). Point : Szőny (Komárom).",
+   "origin": "check"
   }
  ]
 }

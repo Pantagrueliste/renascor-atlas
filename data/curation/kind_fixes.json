@@ -1,0 +1,173 @@
+{
+ "note": "Types (kind c|a|n|b|u) des points de la page corrigés à la main, décision du propriétaire du 28 nov. 2026 (cohérence des îles et des éléments naturels dans les deux lectures). editor : e:N = ligne de D.rows (nom et point vérifiés à la construction, comme dans place_merges.json), type = type fin affiché dans la fiche. model : point de la couche modèle, retrouvé par ses unités (model_keys), nom vérifié et point à moins de 20 km. Appliqué par build_v29.py après le rattachement des points du modèle : les rattachements ne changent pas.",
+ "editor": [
+  {
+   "point": "e:1952",
+   "name": "Bozcaada",
+   "lat": 39.817,
+   "lon": 26.05,
+   "kind": "a",
+   "type": "island",
+   "reason": "Tenedos: Q211817 is the island (P31 island); forms Tenedos, Jnsel Tenedos; typed fort from 'Festung Tenedos'"
+  },
+  {
+   "point": "e:1697",
+   "name": "Zakynthos",
+   "lat": 37.783,
+   "lon": 20.9,
+   "kind": "a",
+   "type": "island",
+   "reason": "Zante: Q144880 is the island (P31 island); typed city"
+  },
+  {
+   "point": "e:920",
+   "name": "Prince-Bishopric and Duchy of Verden",
+   "lat": 52.923,
+   "lon": 9.235,
+   "kind": "a",
+   "type": "bishopric",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): the diocese and Stift of Verden (Verdensis diocesis, stifft Bremen und Verden)"
+  },
+  {
+   "point": "e:769",
+   "name": "County of Nassau",
+   "lat": 50.315,
+   "lon": 7.8,
+   "kind": "a",
+   "type": "county",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): the counts of Nassau; the town of Nassau stays apart (e:10049, place_keep_apart.tsv)"
+  },
+  {
+   "point": "e:1195",
+   "name": "County of Moers",
+   "lat": 51.453,
+   "lon": 6.633,
+   "kind": "a",
+   "type": "county",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): the counts of Moers (titles)"
+  },
+  {
+   "point": "e:1612",
+   "name": "County of Henneberg",
+   "lat": 50.493,
+   "lon": 10.356,
+   "kind": "a",
+   "type": "county",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): Grafschaft / Fürstentum Henneberg"
+  },
+  {
+   "point": "e:1663",
+   "name": "Duchy of Krnov",
+   "lat": 50.09,
+   "lon": 17.694,
+   "kind": "a",
+   "type": "duchy",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): Herzogtum Jägerndorf (titles)"
+  },
+  {
+   "point": "e:2050",
+   "name": "County of Diez",
+   "lat": 50.374,
+   "lon": 8.007,
+   "kind": "a",
+   "type": "county",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): Graf zu Dietz (titles)"
+  },
+  {
+   "point": "e:2122",
+   "name": "County of Hoya",
+   "lat": 52.8,
+   "lon": 9.15,
+   "kind": "a",
+   "type": "county",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): Grafschaft Hoya"
+  },
+  {
+   "point": "e:3557",
+   "name": "Landgraviate of Leuchtenberg",
+   "lat": 49.597,
+   "lon": 12.258,
+   "kind": "a",
+   "type": "landgraviate",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): Landgrafschaft Leuchtenberg"
+  },
+  {
+   "point": "e:6679",
+   "name": "Lordship of Hohenschwangau",
+   "lat": 47.561,
+   "lon": 10.746,
+   "kind": "a",
+   "type": "lordship",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): Freiherrschaft Hohenschwangau"
+  },
+  {
+   "point": "e:9294",
+   "name": "County of Saarwerden",
+   "lat": 48.94,
+   "lon": 7.08,
+   "kind": "a",
+   "type": "county",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): Grafschaft Saarwerden"
+  },
+  {
+   "point": "e:1047",
+   "name": "Salamis Island",
+   "lat": 37.933,
+   "lon": 23.5,
+   "kind": "a",
+   "type": "island",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): the island (Ajax of Salamis, the battle of Salamis)"
+  }
+ ],
+ "model": [
+  {
+   "point": "ml2:1004",
+   "name": "Cozumel",
+   "lat": 20.5,
+   "lon": -86.943,
+   "kind": "a",
+   "reason": "Cozumel is an island"
+  },
+  {
+   "point": "ml2:1329",
+   "name": "Mozambique Island",
+   "lat": -15.033,
+   "lon": 40.733,
+   "kind": "a",
+   "reason": "Mozambique Island is an island"
+  },
+  {
+   "point": "ml2:722",
+   "name": "Wolga",
+   "lat": 49.616,
+   "lon": 44.15,
+   "kind": "n",
+   "reason": "the Volga is a river, not a region"
+  },
+  {
+   "point": "ml2:1669",
+   "name": "Pont de L’Arche",
+   "lat": 49.303,
+   "lon": 1.154,
+   "kind": "c",
+   "reason": "Pont-de-l'Arche is a town, not a region"
+  }
+ ],
+ "model_keys": {
+  "ml2:1004": [
+   "mles:140"
+  ],
+  "ml2:1329": [
+   "ml:1683",
+   "ml3:3445"
+  ],
+  "ml2:722": [
+   "ml:2054",
+   "ml3:305"
+  ],
+  "ml2:1669": [
+   "ml:2564",
+   "ml3:1467"
+  ]
+ }
+}

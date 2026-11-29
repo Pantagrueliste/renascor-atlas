@@ -4,7 +4,8 @@
 
 * ``merges`` -- ``keep`` absorbs ``absorb``. Ids: ``e:N`` = row N of D.rows of the page build after the homonym audit (``info`` gives the name and the
   point of each id, checked at build time); ``ml2:N`` = a point of the model layer, found again by ``model_keys`` (see below). ``reading`` says in which
-  reading the merge matters (both | augmented); ``source`` is duplicates (systematic search), dicotopo (same DicoTopo article) or integration (same point and name, found when the build was checked).
+  reading the merge matters (both | augmented); ``source`` is duplicates (systematic search), dicotopo (same DicoTopo article), integration (same point and name, found when the build was checked)
+  or owner (a decision of the owner: Kingdom of Sicily into Sicily, 28 Nov 2026).
 * ``labels`` -- point-level label fixes: ``Arragon`` -> ``Aragon``, ``Country, Province, Place`` register labels reduced to the place name ...
 * ``qid_fixes`` -- a wrong QID (the point Belgium of the editors is Brussels, Q239, not Q31).
 * ``model_keys`` -- for every ml2 id used by this file (and by ``dicotopo_names.tsv``), the ``prev`` list of the point: the units of the layer it was made of.
@@ -12,6 +13,9 @@
   ``match_model_points`` finds each point again by the units it holds.
 
 ``data/curation/place_keep_apart.tsv`` is the list of pairs read and kept apart; ``plan`` refuses to merge a pair that is on it.
+
+``data/curation/kind_fixes.json`` (owner decision of 28 Nov 2026) corrects the kind of points of both readings: ``editor`` rows (``e:N``, name and point
+checked, with the fine type of the card) and ``model`` points (found again by ``model_keys``, name checked, within 20 km). See ``apply_kind_fixes``.
 
 The functions work on the plain structures of the page builder (a list of rows ``[name, lat, lon, q10, editions, top, qid, code, tier, mentions, original name,
 kind, per-edition counts, docs shard, members, gone]``), so that they can be tested without the atlas tables.
@@ -28,6 +32,8 @@ import pandas as pd
 DATA = Path(__file__).resolve().parents[2] / 'data' / 'curation'
 FILE = DATA / 'place_merges.json'
 KEEP_APART = DATA / 'place_keep_apart.tsv'
+KIND_FIXES = DATA / 'kind_fixes.json'
+KINDS = ('c', 'a', 'n', 'b', 'u')
 MEMBERS, GONE = 14, 15                  # fields of a row
 
 
@@ -83,7 +89,7 @@ def lead_map(rows) -> dict:
 
 
 def plan(merges: list, rows: list, model_map: dict, model_info: dict | None = None, keep_apart: set | None = None,
-         sources: tuple = ('duplicates', 'dicotopo', 'integration')) -> tuple[list, list]:
+         sources: tuple = ('duplicates', 'dicotopo', 'integration', 'owner')) -> tuple[list, list]:
     """The merges to apply, in order, as dicts (keep: row index, absorb: row indices, models: new ml2 ids, entry), and a list of the entries left out with the reason.
 
     An entry is left out when the id of a row does not carry the name or the point it had when the entry was made (the rows moved), when every point of
@@ -214,3 +220,55 @@ def apply_qid_fixes(rows: list, fixes: list) -> int:
             rows[i][6] = f['new']
             n += 1
     return n
+
+
+# ----------------------------------------------------------------------------------------------------------------------- kinds (28 Nov 2026)
+def load_kind_fixes(path=None) -> dict:
+    d = json.loads(Path(path or KIND_FIXES).read_text('utf-8'))
+    for e in d.get('editor', []) + d.get('model', []):
+        if e['kind'] not in KINDS:
+            raise ValueError(f'kind_fixes: {e["point"]} has the unknown kind {e["kind"]!r}')
+    for e in d.get('model', []):
+        if e['point'] not in d.get('model_keys', {}):
+            raise ValueError(f'kind_fixes: {e["point"]} has no model_keys entry')
+    return d
+
+
+def apply_kind_fixes(rows: list, extra: dict, fixes: list) -> dict:
+    """Set the kind (and the fine type of the card, ``extra[i][0]``) of editor rows. A fix is applied when row ``e:N`` still carries the name and the
+    point it was written for (as ``plan`` checks the merges); the others are listed with the reason."""
+    rep = {'applied': 0, 'skipped': []}
+    for e in fixes:
+        i = _row_id(e['point'])
+        r = rows[i] if i < len(rows) else None
+        if r is None or r[0] != e['name'] or abs(r[1] - e['lat']) > 0.01 or abs(r[2] - e['lon']) > 0.01:
+            rep['skipped'].append((e['point'], 'the row is not the one the fix was written for'))
+            continue
+        if len(r) > GONE and r[GONE] == 1:
+            rep['skipped'].append((e['point'], 'gone'))
+            continue
+        r[11] = e['kind']
+        if e.get('type'):
+            ex = extra.get(str(i)) or [None, [], 0]
+            ex[0] = e['type']
+            extra[str(i)] = ex
+        rep['applied'] += 1
+    return rep
+
+
+def model_kind_map(fixes: dict, places: list) -> tuple[dict, list]:
+    """Model point id of ``places`` -> corrected kind, for the ``model`` fixes found again by their units, with the same name, within 20 km;
+    and the list of the fixes left out."""
+    found = match_model_points(fixes.get('model_keys', {}), places)
+    by_id = {p['id']: p for p in places}
+    out, left = {}, []
+    for e in fixes.get('model', []):
+        nid = found.get(e['point'])
+        p = by_id.get(nid)
+        if p is None:
+            left.append((e['point'], 'not in the layer any more'))
+        elif p['name'] != e['name'] or _km(e['lat'], e['lon'], p['lat'], p['lon']) > 20:
+            left.append((e['point'], f'{nid} is {p["name"]!r} at {p["lat"]:.3f},{p["lon"]:.3f}'))
+        else:
+            out[nid] = e['kind']
+    return out, left

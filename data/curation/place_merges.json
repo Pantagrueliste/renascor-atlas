@@ -1,11 +1,11 @@
 {
- "note": "Fusions de points, corrections d'étiquettes et de QID du 28 oct. 2026 (décision 3), relues contradictoirement ; les fusions DicoTopo (décision 4) en font partie (source dicotopo). e:N = ligne de D.rows de la page après l'audit des homonymes ; ml2:N = point de la couche modèle v3, retrouvé par model_keys (liste prev). La lecture (reading) dit dans quelle lecture la fusion change quelque chose. unlink : points du modèle qu'aucune passe automatique ne doit rattacher à un point éditeur (Belgia ne va pas à Bruxelles).",
+ "note": "Fusions de points, corrections d'étiquettes et de QID du 28 oct. 2026 (décision 3), relues contradictoirement ; les fusions DicoTopo (décision 4) en font partie (source dicotopo). e:N = ligne de D.rows de la page après l'audit des homonymes ; ml2:N = point de la couche modèle v3, retrouvé par model_keys (liste prev). La lecture (reading) dit dans quelle lecture la fusion change quelque chose. unlink : points du modèle qu'aucune passe automatique ne doit rattacher à un point éditeur (Belgia ne va pas à Bruxelles). Source owner : décisions du propriétaire du 28 nov. 2026 (Kingdom of Sicily fondu dans Sicily ; les points Mallorca et Ischia du modèle rattachés aux îles). Les clés ml2 ajoutées le 28 nov. 2026 sont des points de la couche v3 de la page v29, retrouvés comme les autres par leurs unités (model_keys).",
  "unlink": [
   "ml2:450"
  ],
  "counts": {
-  "merges": 272,
-  "labels": 371
+  "merges": 278,
+  "labels": 461
  },
  "qid_fixes": [
   {
@@ -13,6 +13,174 @@
    "old": "Q31",
    "new": "Q239",
    "reason": "Brussels, not Belgium"
+  },
+  {
+   "point": "e:95",
+   "old": "Q11929",
+   "new": "Q68965",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): the town: Bullinger's notes, the Grand Tour; TGN 7007295 (inhabited place)"
+  },
+  {
+   "point": "e:126",
+   "old": "Q830084",
+   "new": "Q2773",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): the town of Braunschweig (siege of 1550, letters dated Brunsvici); TGN 7004434"
+  },
+  {
+   "point": "e:359",
+   "old": "Q650645",
+   "new": "Q3846",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): the town (ban of 1538, taken by the Swedes in 1636); TGN 7005099"
+  },
+  {
+   "point": "e:3869",
+   "old": "Q15118",
+   "new": "Q3367",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): the town (Bern's negotiations at Aosta, 1535); TGN 7005726"
+  },
+  {
+   "point": "e:9524",
+   "old": "Q50964",
+   "new": "Q50986",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): the town (Stavenhagiam); TGN 1037583"
+  },
+  {
+   "point": "e:769",
+   "old": "Q836680",
+   "new": "Q12817455",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): the counts of Nassau (titles); the Duchy of Nassau dates from 1806"
+  },
+  {
+   "point": "e:870",
+   "old": null,
+   "new": "Q602",
+   "reason": "owner decision of 28 Nov 2026 (rivers drawn as lines): the river had no QID; the Rhône"
+  },
+  {
+   "point": "e:2447",
+   "old": null,
+   "new": "Q878343",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): Selke had no QID; Wikidata watercourse of that name, 0 km from the point"
+  },
+  {
+   "point": "e:2550",
+   "old": null,
+   "new": "Q835333",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): Niers had no QID; Wikidata watercourse of that name, 1 km from the point"
+  },
+  {
+   "point": "e:4313",
+   "old": null,
+   "new": "Q3612823",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): Fosso dell'Almone had no QID; Wikidata watercourse of that name, 4 km from the point"
+  },
+  {
+   "point": "e:5572",
+   "old": null,
+   "new": "Q208493",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): Lys had no QID; Wikidata watercourse of that name, 2 km from the point"
+  },
+  {
+   "point": "e:5591",
+   "old": null,
+   "new": "Q2364871",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): Poppelsche Leij had no QID; Wikidata watercourse of that name, 0 km from the point"
+  },
+  {
+   "point": "e:5981",
+   "old": null,
+   "new": "Q1824356",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): Liethe had no QID; Wikidata watercourse of that name, 3 km from the point"
+  },
+  {
+   "point": "e:7155",
+   "old": null,
+   "new": "Q937958",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): Fiume Sele had no QID; Wikidata watercourse of that name, 0 km from the point"
+  },
+  {
+   "point": "e:8282",
+   "old": null,
+   "new": "Q2474131",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): Uhlenbach had no QID; Wikidata watercourse of that name, 0 km from the point"
+  },
+  {
+   "point": "e:8411",
+   "old": null,
+   "new": "Q1244834",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): Fiume Livenza had no QID; Wikidata watercourse of that name, 1 km from the point"
+  },
+  {
+   "point": "e:10465",
+   "old": null,
+   "new": "Q208267",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): Sambre had no QID; Wikidata watercourse of that name, 1 km from the point"
+  },
+  {
+   "point": "e:10498",
+   "old": null,
+   "new": "Q1926148",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): Meuzelle had no QID; Wikidata watercourse of that name, 2 km from the point"
+  },
+  {
+   "point": "e:13159",
+   "old": null,
+   "new": "Q133829663",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): Altachen had no QID; Wikidata watercourse of that name, 3 km from the point"
+  },
+  {
+   "point": "e:13163",
+   "old": null,
+   "new": "Q15848795",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): Stadtbach had no QID; Wikidata watercourse of that name, 2 km from the point"
+  },
+  {
+   "point": "e:14164",
+   "old": null,
+   "new": "Q113963893",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): Ölsnitz had no QID; Wikidata watercourse of that name, 0 km from the point"
+  },
+  {
+   "point": "e:14177",
+   "old": null,
+   "new": "Q314708",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): Nagold had no QID; Wikidata watercourse of that name, 1 km from the point"
+  },
+  {
+   "point": "e:14238",
+   "old": null,
+   "new": "Q316940",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): Hamel had no QID; Wikidata watercourse of that name, 2 km from the point"
+  },
+  {
+   "point": "e:14246",
+   "old": null,
+   "new": "Q464715",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): Gose had no QID; Wikidata watercourse of that name, 5 km from the point"
+  },
+  {
+   "point": "e:14517",
+   "old": null,
+   "new": "Q287568",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): Garigliano had no QID; Wikidata watercourse of that name, 0 km from the point"
+  },
+  {
+   "point": "e:14531",
+   "old": null,
+   "new": "Q5089",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): Ganges had no QID; Wikidata watercourse of that name, 156 km from the point"
+  },
+  {
+   "point": "e:14613",
+   "old": null,
+   "new": "Q1405294",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): Noce had no QID; Wikidata watercourse of that name, 1 km from the point"
+  },
+  {
+   "point": "e:3804",
+   "old": null,
+   "new": "Q216171",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): Waal had no QID; the only Wikidata watercourse of that name, 35 km from the point"
   }
  ],
  "model_keys": {
@@ -1584,6 +1752,16 @@
   ],
   "ml2:11193": [
    "ml3:4366"
+  ],
+  "ml2:495": [
+   "mles:92",
+   "ml:984",
+   "ml3:1366"
+  ],
+  "ml2:682": [
+   "mles:960",
+   "ml:885",
+   "ml3:765"
   ]
  },
  "merges": [
@@ -7950,6 +8128,144 @@
      "lon": -1.018
     }
    }
+  },
+  {
+   "keep": "e:117",
+   "absorb": [
+    "e:8862"
+   ],
+   "reading": "both",
+   "reason": "owner decision of 28 Nov 2026: the Kingdom of Sicily (1 mention) is Sicily; one point, classed with countries and regions like the other islands",
+   "source": "owner",
+   "casebooks": false,
+   "new_label": null,
+   "info": {
+    "e:117": {
+     "name": "Sicily",
+     "lat": 37.567,
+     "lon": 14.267
+    },
+    "e:8862": {
+     "name": "Kingdom of Sicily",
+     "lat": 38.592,
+     "lon": 16.079
+    }
+   }
+  },
+  {
+   "keep": "e:3635",
+   "absorb": [
+    "ml2:495"
+   ],
+   "reading": "augmented",
+   "reason": "owner decision of 28 Nov 2026 (Augmented consistency of the islands): the model's Mallorca (Mallorca, Maiorica, Majorca; the island's point) goes to the island, not to the town row e:13394 (kept apart from the island in place_keep_apart.tsv)",
+   "source": "owner",
+   "casebooks": false,
+   "new_label": null,
+   "info": {
+    "e:3635": {
+     "name": "Mallorca",
+     "lat": 39.608,
+     "lon": 3.012
+    },
+    "ml2:495": {
+     "name": "Mallorca",
+     "lat": 39.608,
+     "lon": 3.012
+    }
+   }
+  },
+  {
+   "keep": "e:2613",
+   "absorb": [
+    "ml2:682"
+   ],
+   "reading": "augmented",
+   "reason": "owner decision of 28 Nov 2026 (Augmented consistency of the islands): the model's Ischia (Ischia, Aenaria, Yschia) goes to the island, not to the row Isquia e:4782 (kept apart from the island in place_keep_apart.tsv)",
+   "source": "owner",
+   "casebooks": false,
+   "new_label": null,
+   "info": {
+    "e:2613": {
+     "name": "Ischia",
+     "lat": 40.731,
+     "lon": 13.896
+    },
+    "ml2:682": {
+     "name": "Ischia",
+     "lat": 40.731,
+     "lon": 13.896
+    }
+   }
+  },
+  {
+   "keep": "e:2792",
+   "absorb": [
+    "e:14837"
+   ],
+   "reading": "both",
+   "reason": "owner decision of 28 Nov 2026 (rivers drawn as lines): one Saale; 'Saale, Fluss' (the Saale of the Elbe, placed at the confluence by homonym_fixes.json) is the river Q1678 of e:2792",
+   "source": "owner",
+   "casebooks": false,
+   "new_label": null,
+   "info": {
+    "e:2792": {
+     "name": "Saale",
+     "lat": 50.121,
+     "lon": 11.831
+    },
+    "e:14837": {
+     "name": "Saale, Fluss",
+     "lat": 51.967,
+     "lon": 11.883
+    }
+   }
+  },
+  {
+   "keep": "e:169",
+   "absorb": [
+    "e:3645"
+   ],
+   "reading": "both",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): 'Elbe [Fluss]' is the river Elbe",
+   "source": "owner",
+   "casebooks": false,
+   "new_label": null,
+   "info": {
+    "e:169": {
+     "name": "Elbe",
+     "lat": 50.776,
+     "lon": 15.536
+    },
+    "e:3645": {
+     "name": "Elbe [Fluss]",
+     "lat": 53.922,
+     "lon": 8.722
+    }
+   }
+  },
+  {
+   "keep": "e:8714",
+   "absorb": [
+    "e:6828"
+   ],
+   "reading": "both",
+   "reason": "owner question of 29 Nov 2026 (rivers drawn as lines): 'Limmat [Fluss]' is the river Limmat",
+   "source": "owner",
+   "casebooks": false,
+   "new_label": null,
+   "info": {
+    "e:8714": {
+     "name": "Limmat",
+     "lat": 47.366,
+     "lon": 8.543
+    },
+    "e:6828": {
+     "name": "Limmat [Fluss]",
+     "lat": 47.494,
+     "lon": 8.245
+    }
+   }
   }
  ],
  "labels": [
@@ -10178,6 +10494,546 @@
    "old": "Arundellense",
    "new": "Arundel",
    "reason": "kept point carries an early-modern/descriptive spelling while the absorbed point has the modern name (same place)"
+  },
+  {
+   "point": "e:95",
+   "old": "Canton of Solothurn",
+   "new": "Solothurn",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): the town: Bullinger's notes, the Grand Tour; TGN 7007295 (inhabited place)"
+  },
+  {
+   "point": "e:126",
+   "old": "Principality of Brunswick-Wolfenbüttel",
+   "new": "Brunswick",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): the town of Braunschweig (siege of 1550, letters dated Brunsvici); TGN 7004434"
+  },
+  {
+   "point": "e:359",
+   "old": "Prince-Bishopric of Minden",
+   "new": "Minden",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): the town (ban of 1538, taken by the Swedes in 1636); TGN 7005099"
+  },
+  {
+   "point": "e:3869",
+   "old": "province of Aosta",
+   "new": "Aosta",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): the town (Bern's negotiations at Aosta, 1535); TGN 7005726"
+  },
+  {
+   "point": "e:9524",
+   "old": "Amt Stavenhagen",
+   "new": "Stavenhagen",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): the town (Stavenhagiam); TGN 1037583"
+  },
+  {
+   "point": "e:769",
+   "old": "Duchy of Nassau",
+   "new": "County of Nassau",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): the counts of Nassau (titles); the Duchy of Nassau dates from 1806"
+  },
+  {
+   "point": "e:465",
+   "old": "Walbrook River",
+   "new": "Walbrook",
+   "reason": "owner decision of 28 Nov 2026 (contexts read): the ward and street (St Stephen Walbrook), not the river"
+  },
+  {
+   "point": "e:568",
+   "old": "Obere Pfalz (Oberpfalz), Fürstentum",
+   "new": "Fürstentum Obere Pfalz (Oberpfalz)",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:668",
+   "old": "Namen, polder van",
+   "new": "Polder van Namen",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:869",
+   "old": "Nienburg (Saale), Amt",
+   "new": "Amt Nienburg (Saale)",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:1522",
+   "old": "Ehrenbreitstein (Hermannstein), Festung",
+   "new": "Festung Ehrenbreitstein (Hermannstein)",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:2753",
+   "old": "Prüll, Kloster",
+   "new": "Kloster Prüll",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:2765",
+   "old": "Bibersburg (Červený Kameň), Schloss",
+   "new": "Schloss Bibersburg (Červený Kameň)",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:3174",
+   "old": "Cölbigk, Stift",
+   "new": "Stift Cölbigk",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:3432",
+   "old": "St Laurence, church of",
+   "new": "Church of St Laurence",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:3835",
+   "old": "Mario, Monte",
+   "new": "Monte Mario",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:4280",
+   "old": "Dinklage, Burg",
+   "new": "Burg Dinklage",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:4310",
+   "old": "Eolie, Isole",
+   "new": "Isole Eolie",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:4313",
+   "old": "Almone, Fosso dell'",
+   "new": "Fosso dell'Almone",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:4905",
+   "old": "St Paul, cathedral of",
+   "new": "Cathedral of St Paul",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:4925",
+   "old": "St. Mary, church of",
+   "new": "Church of St. Mary",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:4928",
+   "old": "Holy Rood, church of",
+   "new": "Church of the Holy Rood",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:4992",
+   "old": "Ippenburg, Schloss",
+   "new": "Schloss Ippenburg",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:5017",
+   "old": "Liebenburg, Schloss",
+   "new": "Schloss Liebenburg",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:5844",
+   "old": "St. Mary, church of",
+   "new": "Church of St. Mary",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:5856",
+   "old": "St Peter Chesil, church of",
+   "new": "Church of St Peter Chesil",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:5874",
+   "old": "St. Mary, church of",
+   "new": "Church of St. Mary",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:5877",
+   "old": "St John the Baptist, church of",
+   "new": "Church of St John the Baptist",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:5890",
+   "old": "Waldburg, Freiherrschaft",
+   "new": "Freiherrschaft Waldburg",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:6022",
+   "old": "Friedenstein, Schloss (Gotha)",
+   "new": "Schloss Friedenstein (Gotha)",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:6038",
+   "old": "Corvey, Kloster",
+   "new": "Kloster Corvey",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:6194",
+   "old": "Clarenberg, Kloster",
+   "new": "Kloster Clarenberg",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:8007",
+   "old": "St Peter and St Paul, church of",
+   "new": "Church of St Peter and St Paul",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:8027",
+   "old": "St Peter Colebrook, church of",
+   "new": "Church of St Peter Colebrook",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:8045",
+   "old": "St Helen, church of",
+   "new": "Church of St Helen",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:8053",
+   "old": "St Mary, church of",
+   "new": "Church of St Mary",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:8054",
+   "old": "St Lawrence, church of",
+   "new": "Church of St Lawrence",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:8065",
+   "old": "St Giles, church of",
+   "new": "Church of St Giles",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:8076",
+   "old": "St Giles, church of",
+   "new": "Church of St Giles",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:8085",
+   "old": "St Saviour, church of",
+   "new": "Church of St Saviour",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:8111",
+   "old": "St.Peter, church of",
+   "new": "Church of St.Peter",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:8113",
+   "old": "St Peter, church of",
+   "new": "Church of St Peter",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:8194",
+   "old": "Jettenbach, Schloss",
+   "new": "Schloss Jettenbach",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:8195",
+   "old": "Klein Venedig, Schloss",
+   "new": "Schloss Klein Venedig",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:8198",
+   "old": "Antvorskov, Schloss",
+   "new": "Schloss Antvorskov",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:8224",
+   "old": "Stötterlingenburg, Kloster",
+   "new": "Kloster Stötterlingenburg",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:8225",
+   "old": "Arensburg, Schloss",
+   "new": "Schloss Arensburg",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:8226",
+   "old": "Zwernitz, Burg",
+   "new": "Burg Zwernitz",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:8293",
+   "old": "Rothenberg, Burg",
+   "new": "Burg Rothenberg",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:8372",
+   "old": "Altenhohenau, Kloster",
+   "new": "Kloster Altenhohenau",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:8431",
+   "old": "Berge, Kloster",
+   "new": "Kloster Berge",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:8439",
+   "old": "Sulzbürg, Freiherrschaft",
+   "new": "Freiherrschaft Sulzbürg",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:13149",
+   "old": "Ten Duinen, Kloster",
+   "new": "Kloster Ten Duinen",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:13416",
+   "old": "All Saints, church of",
+   "new": "Church of All Saints",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:13452",
+   "old": "St Mary, church of",
+   "new": "Church of St Mary",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:13487",
+   "old": "St Mary the Great, church of",
+   "new": "Church of St Mary the Great",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:13496",
+   "old": "St John the Baptist, church of",
+   "new": "Church of St John the Baptist",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:13503",
+   "old": "St Mary, church of",
+   "new": "Church of St Mary",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:13519",
+   "old": "St Peter and St Paul, church of",
+   "new": "Church of St Peter and St Paul",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:13532",
+   "old": "All Saints, church of",
+   "new": "Church of All Saints",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:13556",
+   "old": "St. Nicholas, church of",
+   "new": "Church of St. Nicholas",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:13575",
+   "old": "St Stephen, church of",
+   "new": "Church of St Stephen",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:13614",
+   "old": "All Saints, church of",
+   "new": "Church of All Saints",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:13654",
+   "old": "St Andrew and St Mary, church of",
+   "new": "Church of St Andrew and St Mary",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:13656",
+   "old": "All Saints, church of",
+   "new": "Church of All Saints",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:13668",
+   "old": "St Andrew, church of",
+   "new": "Church of St Andrew",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:13671",
+   "old": "St Wendreda, church of",
+   "new": "Church of St Wendreda",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:13678",
+   "old": "Holy Trinity, church of",
+   "new": "Church of the Holy Trinity",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:13692",
+   "old": "Holy Trinity, church of",
+   "new": "Church of the Holy Trinity",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:13881",
+   "old": "Benatek (Benátky nad Jizerou), Herrschaft",
+   "new": "Herrschaft Benatek (Benátky nad Jizerou)",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:13887",
+   "old": "Frankenstein (Ząbkowice Śląskie), Herrschaft",
+   "new": "Herrschaft Frankenstein (Ząbkowice Śląskie)",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:13890",
+   "old": "Rannariedl, Schloss",
+   "new": "Schloss Rannariedl",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:13892",
+   "old": "Emmeloord, Insel",
+   "new": "Insel Emmeloord",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:13894",
+   "old": "Alpen, Herrschaft",
+   "new": "Herrschaft Alpen",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:14002",
+   "old": "San Daniele, Kloster (Monastero San Daniele)",
+   "new": "Kloster San Daniele (Monastero San Daniele)",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:14010",
+   "old": "Gabiano, Schloss (Castello di Gabiano)",
+   "new": "Schloss Gabiano (Castello di Gabiano)",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:14012",
+   "old": "Mègemont, Abtei",
+   "new": "Abtei Mègemont",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:14013",
+   "old": "Loccum, Kloster",
+   "new": "Kloster Loccum",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:14030",
+   "old": "Landeswarte (Hněvín), Burg (Brüx)",
+   "new": "Burg Landeswarte (Hněvín, Brüx)",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:14040",
+   "old": "Yedikule, Festung (İstanbul)",
+   "new": "Festung Yedikule (İstanbul)",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:14043",
+   "old": "Frankenstein, Burg",
+   "new": "Burg Frankenstein",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:14071",
+   "old": "Cannenburgh, Schloss",
+   "new": "Schloss Cannenburgh",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:14085",
+   "old": "Liefkenshoek, Festung",
+   "new": "Festung Liefkenshoek",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:14392",
+   "old": "Sint-Andries (Heerewaarden), Festung",
+   "new": "Festung Sint-Andries (Heerewaarden)",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:14425",
+   "old": "Mulini, Capo",
+   "new": "Capo Mulini",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:14516",
+   "old": "Cavallo, Monte",
+   "new": "Monte Cavallo",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:14531",
+   "old": "Ganges, River",
+   "new": "Ganges",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:14613",
+   "old": "Noce, Fiume",
+   "new": "Noce",
+   "reason": "owner remark of 28 Nov 2026 (\"Mario, Monte\" read as a person): an inverted heading (Getty TGN or register style, 'Name, generic') put back in reading order"
+  },
+  {
+   "point": "e:7155",
+   "old": "Fiume Sele",
+   "new": "Sele",
+   "reason": "owner question of 29 Nov 2026: a river is named by its name, as Rhine or Elbe"
+  },
+  {
+   "point": "e:8411",
+   "old": "Fiume Livenza",
+   "new": "Livenza",
+   "reason": "owner question of 29 Nov 2026: a river is named by its name, as Rhine or Elbe"
   }
  ]
 }

@@ -21,7 +21,7 @@ def redesign(html):
     <div><div class="brandline">Early modern texts · 1450–1700</div>
     <h1>Renascor Atlas</h1>
     <p class="lede">Explore the places mentioned in texts from 1450–1700. Search for a place, follow a letter, or select a point to discover its sources.</p></div>
-    <a class="header-link" href="#about-atlas">About the atlas ↗</a>
+    <nav class="header-links" aria-label="Related pages"><a class="catalogue-link" href="https://pantagrueliste.github.io/renascor/">Renascor catalogue ↗</a><a class="header-link" href="#about-atlas">About the atlas ↗</a></nav>
     <div class="facts" id="facts" aria-label="Coverage of the selected source layer"></div>
   </header>'''
     html, n = re.subn(r'<header>.*?</header>', lambda _: header, html, count=1, flags=re.S)
@@ -69,6 +69,8 @@ def redesign(html):
     html = html.replace('${p.t===3?`<div class="note">Includes T3 data: internal use only.</div>`:""}', '')
     html = html.replace(' · places that also come from T3 collections are for internal use only.', '.')
     html = html.replace('Atlas v2.2 · 19 October 2026', 'Renascor Atlas · First-release preview · Data build v29')
+    # River lines: OpenStreetMap data (ODbL 1.0) must be credited; the credit sits with the other data sources.
+    html = html.replace(' · coastlines: Natural Earth ·', ' · coastlines: Natural Earth · river lines: © OpenStreetMap contributors (ODbL 1.0) and Natural Earth ·', 1)
     html = html.replace('${w ? "Description and names from Wikidata. " : ""}Document passages are shown only for editions whose licence allows it.', '')
     # Fix holes displaced from their containing land polygon at the date line.
     if 'function unwrapLand(fc)' in html:

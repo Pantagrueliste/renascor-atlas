@@ -250,7 +250,8 @@ PAGE_PATCHES = [
     ('written and received there</dd>`:""}',
      'written and received there</dd>`:""}\n      ${solo.length?`<dt>Written here</dt><dd>${fmt(sum(solo))} with no place of receipt recorded</dd>`:""}'),
     ('Some editions tag only the place of writing (${D.lstats.sender_only}).`;',
-     'Some editions tag only the place of writing (${D.lstats.sender_only}).${D.lstats.writing_only?` A further ${fmt(D.lstats.writing_only)} letters with only their place of writing are shown as a point on that place.`:""}`;'),
+     '${D.lstats.writing_only?`A further ${fmt(D.lstats.writing_only)} letters, whose place of receipt is not recorded, are shown as a point on their place of writing.`:`Some editions tag only the place of writing (${D.lstats.sender_only}).`}`;'),
+    ('dot: letters sent and received</span>', 'dot: letters sent and received in one place, or with no place of receipt recorded</span>'),
 ]
 
 

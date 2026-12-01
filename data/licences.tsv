@@ -79,3 +79,4 @@ tagebuecher_christian_ii_anhalt	tagebuecher-christian-ii-anhalt	CC-BY-SA-3.0	T1	
 urfehdebuecher_basel_x	urfehdebuecher-basel-x	CC-BY-NC-SA-4.0	T2	yes	no	no			
 alice_thornton_books	alice-thornton-books	CC-BY-NC-ND-4.0	T2	yes	yes	yes	Site footer of thornton.kdl.kcl.ac.uk says CC BY-NC-ND (version taken as 4.0); the GitHub repo carries no LICENSE file and the TEI headers no availability statement.	ND is not settled: follow the bullinger precedent (T2, context stored internally) or drop context before any public release.	
 pulter_project	pulter-project	CC-BY-NC-SA-4.0	T2	yes	no	no	Site footer of pulterproject.northwestern.edu says Creative Commons CC BY-NC-SA 4.0; the GitHub repo carries no LICENSE file.		
+artempire	artempire	LicenseRef-CC-BY-NC-unversioned	T2	yes	no	yes		What the site displays: a CC BY-NC logo without a version number. The module reads database links (persons, places), not a text: no context is stored for any row.	

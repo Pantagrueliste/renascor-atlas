@@ -34,7 +34,7 @@ CHROME=/path/to/chrome node scripts/check_release_ui.mjs http://127.0.0.1:8880 -
 
 The browser checks exercise search and card opening, date selection, type filters,
 reset, both source layers, letters, density, the methodology disclosure, and
-horizontal overflow. They target v29's default count (334,021 mentions).
+horizontal overflow. The default count is checked against the page's own data (334,021 mentions for v29), so the checks run on any build.
 
 ## Remaining release work
 

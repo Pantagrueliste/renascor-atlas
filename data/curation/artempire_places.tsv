@@ -1,0 +1,37 @@
+id_lugar	name	action	target	lat	lon	type	note
+217	Panamá	apart					the atlas point of this name (8.538, -80.782, one mention) is 152 km away, in the middle of the country; ArtEmpire's point is the city (Panamá Viejo); read by the build agent on 2026-12-01, not by the owner
+336	Ciudad de los Reyes	attach	Lima				the colonial name of Lima; same point; read by the build agent on 2026-12-01, not by the owner
+289	Monzón en Aragón	attach	Monzón				same town, 0.6 km; read by the build agent on 2026-12-01, not by the owner
+281	Callao	attach	Puerto del Callao				same port, 2 km; read by the build agent on 2026-12-01, not by the owner
+351	Comayagua	attach	Comayagua				the database's point is 186 km off (in Nicaragua); one Comayagua only; read by the build agent on 2026-12-01, not by the owner
+544	Ávila	attach	Ávila				the database's point is 93 km off (near Salamanca); read by the build agent on 2026-12-01, not by the owner
+631	Brasil	attach	Brazil				the country; the two centre points are 408 km apart; read by the build agent on 2026-12-01, not by the owner
+376	Angola	attach	Angola				the country; the two centre points are 507 km apart; read by the build agent on 2026-12-01, not by the owner
+348	San Lorenzo del Salto	nopoint					the database puts it at 2.39, -86.17, in the open Pacific, the same point as Santa Marta de las Indias; read by the build agent on 2026-12-01, not by the owner
+350	Santa Marta de las Indias	nopoint					the database puts it at 2.39, -86.17, in the open Pacific, the same point as San Lorenzo del Salto; read by the build agent on 2026-12-01, not by the owner
+332	Medina	apart				town	Medina Sidonia by its point; the atlas Medina is in Arabia; read by the build agent on 2026-12-01, not by the owner
+324	León, Nicaragua					city	read by the build agent on 2026-12-01, not by the owner
+306	Santa María la Antigua del Darién					city	read by the build agent on 2026-12-01, not by the owner
+316	Aranda					town	read by the build agent on 2026-12-01, not by the owner
+234	Nicaragua					province	read by the build agent on 2026-12-01, not by the owner
+331	Mérida					city	read by the build agent on 2026-12-01, not by the owner
+359	San Juan					city	read by the build agent on 2026-12-01, not by the owner
+309	Huelva					town	read by the build agent on 2026-12-01, not by the owner
+362	Santiago de Cuba					city	read by the build agent on 2026-12-01, not by the owner
+537	Setúbal					town	read by the build agent on 2026-12-01, not by the owner
+541	Vigo					town	read by the build agent on 2026-12-01, not by the owner
+643	Filipinas					region	read by the build agent on 2026-12-01, not by the owner
+360	Gran Canarias					island	read by the build agent on 2026-12-01, not by the owner
+273	Chame					village	read by the build agent on 2026-12-01, not by the owner
+596	Penonomé					village	read by the build agent on 2026-12-01, not by the owner
+298	Alcalá la Real					town	read by the build agent on 2026-12-01, not by the owner
+349	Santo Domingo, Panamá					monastery	a convent of Panamá Viejo; read by the build agent on 2026-12-01, not by the owner
+292	San Francisco, Panamá					monastery	a convent of Panamá Viejo; read by the build agent on 2026-12-01, not by the owner
+443	Compañía de Jesús					monastery	the Jesuit house of Panamá Viejo; read by the build agent on 2026-12-01, not by the owner
+441	Compañía de Jesús 2					monastery	the Jesuit house of Panamá Viejo; read by the build agent on 2026-12-01, not by the owner
+340	Panamá, Casa real de las Fundiciones					building	read by the build agent on 2026-12-01, not by the owner
+335	Santiago del Principe					village	read by the build agent on 2026-12-01, not by the owner
+543	Santiago de Veragua					town	read by the build agent on 2026-12-01, not by the owner
+294	Torrejón de Velasco					town	read by the build agent on 2026-12-01, not by the owner
+364	Fuensalida					town	read by the build agent on 2026-12-01, not by the owner
+515	Galapagar					town	read by the build agent on 2026-12-01, not by the owner

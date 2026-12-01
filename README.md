@@ -164,3 +164,22 @@ duplicate polity points merged, individual corrections. Details: `docs/CONTRACT.
     sbatch slurm/v23.sbatch trace "Leidam" "Löbau (Lubawa)"   # development: the paths a name takes through the geocoder (Slurm only)
     scripts/publish_v23.sh                               # Mac: rsync to RQ/derived/atlas/v2.3
     .venv/bin/python -I scripts/v23_numbers.py           # Mac: v2.2 against v2.3
+
+## ArtEmpire: a database source (30 November 2026)
+
+ArtEmpire (catalogue id `artempire`) is a database, not a TEI edition: its editors linked every document to the persons and the places it names, and
+recorded who issued a letter, who received it and where. On the public page since 1 December 2026.
+
+    python3 -I scripts/artempire_links_harvest.py           # network: the links (public JSON service, one request per second, cached, no login)
+    .venv/bin/python -I -m ratlas extract artempire --out ../RQ/derived/atlas/artempire/out     # the standard tables (mentions, entities)
+    .venv/bin/python -I ../RQ/derived/atlas/page_kit/build_v30.py                               # tables + page v29 + ArtEmpire -> page_kit/v30 (see its LISEZMOI.md)
+
+* `src/ratlas/collections/artempire.py`: the collection module (tags `db:lugar_emision`, `db:lugar_recepcion`, `db:lugar`, `db:persona`; roles `sent_from`,
+  `sent_to`, `sender`, `addressee`, `mention`; register = the database's persons and places, with the database's own points).
+* `src/ratlas/artempire_globe.py`: where each place goes on the globe (the database's point first; the name checked against the atlas's points and their
+  Wikidata names; a namesake elsewhere stays a point of its own and is listed), the documents and the letters of the page.
+  `data/curation/artempire_places.tsv` overrides the rule place by place.
+* Letters: an arc when both places are known; a point on the place of writing when only that place is known (most ArtEmpire letters; owner, 1 Dec 2026).
+* The page is not rebuilt from the v2.4 tables for this: ArtEmpire is added to the built v29 page as one more edition (slug index 64, document shard 65).
+  A full rebuild (GeoNames name check, global place table) is the next step if ArtEmpire is to enter the v2.x tables themselves.
+* `tests/test_artempire.py`.

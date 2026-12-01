@@ -2,7 +2,9 @@
  const checks = [];
  const check = (name, value) => { if (!value) throw new Error(name); checks.push(name); };
  check('map loaded', ready && map.loaded());
- check('default counts preserved', document.getElementById('facts').textContent.includes('334,021'));
+ // the header shows the strict figure of the page's own data (334,021 for v29; other builds carry their own)
+ const strictTotal = fmt(d3.sum(SHOWN, p=>p.sn));
+ check('default counts preserved', document.getElementById('facts').textContent.includes(strictTotal));
  check('advanced controls collapsed', !document.querySelector('.advanced').open);
  document.querySelector('.advanced').open = true;
  check('expanded controls fit viewport', document.documentElement.scrollWidth <= innerWidth);
@@ -24,7 +26,7 @@
  await loadModel(); await new Promise(r=>setTimeout(r,400));
  check('expanded sources loaded', aug && MP.length > 0);
  document.querySelector('[data-r=strict]').click();
- check('editor sources restored', !aug && document.getElementById('facts').textContent.includes('334,021'));
+ check('editor sources restored', !aug && document.getElementById('facts').textContent.includes(strictTotal));
  document.querySelector('[data-m=letters]').click();
  check('letters mode', mode === 'letters' && LVIS.length > 0);
  let opened = false;

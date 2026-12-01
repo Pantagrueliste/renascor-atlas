@@ -27,8 +27,8 @@ EMPTY = pd.DataFrame(columns=['coll_slug', 'entity_key', 'name', 'action', 'lat'
 
 def test_files_are_well_formed():
     f = C.load_fixes()
-    assert len(f) == 161                                         # + Zön (Schwarzenhorn) is Szőny, owner decision of 28 Nov 2026
-    assert f['action'].value_counts().to_dict() == {'move': 76, 'unplace': 39, 'keep': 35, 'not_a_place': 11}
+    assert len(f) == 162                                         # + Zön (28 Nov 2026), + Meuzelle is the Moselle (1 Dec 2026)
+    assert f['action'].value_counts().to_dict() == {'move': 77, 'unplace': 39, 'keep': 35, 'not_a_place': 11}
     assert f['reason_fr'].str.len().min() > 10
     mv = f[f['action'] == 'move']
     assert mv['kind'].isin(list(C.KINDS)).all() and mv['lat'].between(-90, 90).all()

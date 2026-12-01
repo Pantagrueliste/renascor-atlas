@@ -7,7 +7,7 @@
   "keep": "lu et juste : les règles de garde ne le retirent pas."
  },
  "counts": {
-  "move": 76,
+  "move": 77,
   "unplace": 39,
   "keep": 35,
   "not_a_place": 11
@@ -2536,6 +2536,23 @@
    },
    "reason_fr": "Décision du propriétaire du 28 nov. 2026, contextes lus : le traité d'Osman aga à Szöny ; les formes chiffrées balisées par les éditeurs (48^ 24) sont le même lieu. Le géocodage par nom l'avait mis à Moers (clé « zon »). Point : Szőny (Komárom).",
    "origin": "check"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:meuzelle",
+   "name": "Meuzelle",
+   "action": "move",
+   "lat": 47.889,
+   "lon": 6.893,
+   "kind": "n",
+   "qid": "Q1667",
+   "was": {
+    "source": "name_geonames",
+    "lat": 46.41667,
+    "lon": 2.6
+   },
+   "reason_fr": "Lettre de Grotius, 1643 : « les Lorrains sur la Meuzelle », entre la Franconie et le Luxembourg. C'est la Moselle, pas le ruisseau de l'Allier trouvé par le nom.",
+   "origin": "owner"
   }
  ]
 }

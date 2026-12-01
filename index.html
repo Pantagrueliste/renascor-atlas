@@ -1131,7 +1131,7 @@ function srcText(p){
   return a && b ? `${a} and ${b}` : (a || b);
 }
 const NOTE = {strict:"Only the places the editors tagged and located themselves (index, Wikidata, GeoNames, GND, TGN), with the Casebooks places located by the edition's own directory. Nothing inferred by us.",
-  aug:"Adds places identified by our NER model."};
+  aug:"Adds places found by our NER model, trained for this purpose, in untagged texts; not reviewed one by one."};
 function readNote(){
   const n = document.getElementById("readnote");
   n.innerHTML = esc(NOTE[aug?"aug":"strict"]) + (aug && mlState==="loading" ? ` <span class="ld">Loading the model places…</span>` : aug && mlState==="error" ? ` <span class="ld">The model places could not be loaded.</span>` : "");

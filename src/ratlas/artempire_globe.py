@@ -39,6 +39,7 @@ from .name_variants import fold_key
 SLUG = 'artempire'
 ENTRY = ['artempire', 'ArtEmpire']
 CATALOGUE_URL = 'https://pantagrueliste.github.io/renascor/#artempire'
+DOC_URL = 'https://artempire.cica.es/historic/documents/{}'      # the page of one document on the ArtEmpire site (the title's link; owner, 1 Dec 2026)
 DOC_SHARD = 65                                   # docs/65.json: the documents of the ArtEmpire places (64 is the audit's shard)
 NEAR_REPORT_KM = 10.0                            # a nearer atlas point of another name is shown in the table, for review
 NEAR_KM, FAR_KM = 30.0, 400.0                    # same-name limits of the page builder (settlements / areas and natural features)
@@ -364,7 +365,7 @@ def apply(html: str, decisions: list, place_mentions: list, docs: list, all_plac
             snd = '; '.join(x[1] for x in d['persons'] if x[2] == 'sender') or None
             adr = '; '.join(x[1] for x in d['persons'] if x[2] == 'addressee') or None
             out.append([doc_key(did), d.get('title') or f'Document {did}', d.get('date'), d.get('year'), snd, adr,
-                        'letter' if d.get('type') == 'Carta' else 'record', J, k, CATALOGUE_URL, None])
+                        'letter' if d.get('type') == 'Carta' else 'record', J, k, DOC_URL.format(did), None])
         out.sort(key=lambda r: (r[3] if r[3] is not None else 9999, r[2] or '', r[1]))
         return out
 
@@ -443,7 +444,7 @@ def apply(html: str, decisions: list, place_mentions: list, docs: list, all_plac
         for did in e['docs']:
             d = by_doc[did]
             rws.append([d.get('title') or f'Document {did}', d.get('date'), d.get('year'), '; '.join(x[1] for x in d['persons'] if x[2] == 'sender') or None,
-                        '; '.join(x[1] for x in d['persons'] if x[2] == 'addressee') or None, J, CATALOGUE_URL])
+                        '; '.join(x[1] for x in d['persons'] if x[2] == 'addressee') or None, J, DOC_URL.format(did)])
         rws.sort(key=lambda x: (x[2] if x[2] is not None else 9999, x[1] or '', x[0]))
         lists[key] = rws
         if (f, t) in old:

@@ -143,7 +143,7 @@ def test_apply_adds_rows_members_strict_figures_and_letters():
     assert sorted((e[0], e[1]) for e in new) == [(0, pan), (3, 0), (pan, -1)] and D['lstats']['letters'] == 13 and D['lstats']['in_edges'] == 3
     assert D['lstats']['writing_only'] == 1 and 'solo:e[1]<0' in out and all(a not in out or a in b for a, b in AG.PAGE_PATCHES)
     key = next(e[3][0] for e in new if e[1] == pan)
-    assert lists[key] == [['Doc 1', '1520-01-01', 1520, 'El Rey', 'Pedrarias', 1, AG.CATALOGUE_URL]]
+    assert lists[key] == [['Doc 1', '1520-01-01', 1520, 'El Rey', 'Pedrarias', 1, AG.DOC_URL.format(1)]]
     assert [r[1] for r in shard[str(pan)]] == ['Doc 1', 'Doc 3'] and shard[str(pan)][1][8] == 2 and shard[str(pan)][0][6] == 'letter'
     assert shard[str(m_idx)][0][0] == AG.doc_key(1)
 

@@ -73,6 +73,29 @@ def anchor_on_line(rows: list, lines_by_row: dict, max_km: float = ANCHOR_MAX_KM
     return moved
 
 
+RIVER_TRIMS = Path(__file__).resolve().parents[2] / 'data' / 'curation' / 'river_trims.tsv'
+
+
+def trim_rivers(rows: list, lines_by_row: dict, path: Path | None = None) -> list:
+    """Cut the part of a river's line that runs out to sea (owner remark of 1 Dec 2026: the Elbe of OpenStreetMap goes on 30 km past Cuxhaven, along the
+    shipping channel). ``data/curation/river_trims.tsv``: qid, name, side (west | east | north | south), limit (degrees): the points of the line beyond the
+    limit on that side are dropped. The river is found by the QID of its row. Returns [[name, row, points dropped]]."""
+    with open(path or RIVER_TRIMS, encoding='utf-8', newline='') as fh:
+        trims = list(csv.DictReader(fh, delimiter='\t'))
+    out = []
+    for t in trims:
+        lim = float(t['limit'])
+        beyond = {'west': lambda x, y: x < lim, 'east': lambda x, y: x > lim, 'north': lambda x, y: y > lim, 'south': lambda x, y: y < lim}[t['side']]
+        for k, lines in lines_by_row.items():
+            if not str(k).isdigit() or int(k) >= len(rows) or rows[int(k)][6] != t['qid']:
+                continue
+            n0 = sum(len(l) for l in lines)
+            kept = [[p for p in l if not beyond(p[0], p[1])] for l in lines]
+            lines_by_row[k] = [l for l in kept if len(l) >= 2]
+            out.append([t['name'], int(k), n0 - sum(len(l) for l in lines_by_row[k])])
+    return out
+
+
 RIVER_PATCHES = [
     ('      P.push(p); MONLY.push(p);\n',
      '      P.push(p); MONLY.push(p); if(GEO[m.id]) GEO[p.i] = GEO[m.id];   // a river found by the model only: its line is keyed by the model id\n'),

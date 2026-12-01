@@ -41,3 +41,13 @@ def test_patches_apply_once_and_fail_loudly():
     assert 'addPeak();' in out and '"peaks"' in out and 'mt:PEAK.has(p.ft)' in out and 'GEO[m.id]' in out
     with pytest.raises(ValueError):
         PN.apply_patches('nothing here', PN.PEAK_PATCHES)
+
+
+def test_a_river_line_is_cut_where_it_runs_out_to_sea(tmp_path):
+    f = tmp_path / 'trims.tsv'
+    f.write_text('qid\tname\tside\tlimit\tnote\nQ1644\tElbe\twest\t8.70\t\n', encoding='utf-8')
+    rows = [['Elbe', 53.5, 10.0, 0, 0, 0, 'Q1644'], ['Weser', 53.0, 8.8, 0, 0, 0, 'Q1650']]
+    lines = {'0': [[[10.0, 53.5], [9.0, 53.8], [8.71, 53.87], [8.5, 53.95], [8.25, 54.0]]], '1': [[[8.8, 53.0], [8.5, 53.5], [8.2, 53.9]]]}
+    assert PN.trim_rivers(rows, lines, f) == [['Elbe', 0, 2]]
+    assert lines['0'][0][-1] == [8.71, 53.87] and len(lines['1'][0]) == 3
+    assert PN.trim_rivers(rows, {'0': [[[10.0, 53.5], [9.0, 53.8]]]})[0][0] == 'Elbe'          # the curated file is read

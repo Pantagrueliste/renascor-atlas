@@ -45,3 +45,16 @@ def test_page_step_takes_another_source():
     s = AG.Source(slug='x', entry=('x', 'X'), shard=66, letter_type='letter', key_prefix='cm')
     edges, st, _ = AG.letters([{'id': 0, 'type': 'letter', 'year': 1564, 'from': (5, 'Sens'), 'to': None}], {5: 7}, s.letter_type)
     assert list(edges) == [(7, AG.NO_PLACE)] and st['points_place_of_issue_only'] == 1 and AG.Source().slug == 'artempire'
+
+
+def test_update_check_finds_new_and_changed_editions():
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location('atlas_update_check', Path(__file__).resolve().parents[1] / 'scripts' / 'atlas_update_check.py')
+    U = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(U)
+    line = lambda rid, t, w: {'renascor_id': rid, 'in_atlas': 'no', 'module': '', 'snapshot': 's', 'texts': t, 'words': w, 'data_format': 'tei'}
+    old = {'a': line('a', '10', '100'), 'b': line('b', '5', '50'), 'gone': line('gone', '1', '1')}
+    now = {'a': line('a', '10', '100'), 'b': line('b', '6', '70'), 'c': line('c', '3', '30'), 'd': line('d', '', '')}      # d: an entry without texts in the corpus
+    rep = U.compare(now, old)
+    assert [r['renascor_id'] for r in rep['new']] == ['c'] and [r['renascor_id'] for r in rep['changed']] == ['b'] and rep['gone'] == ['gone']

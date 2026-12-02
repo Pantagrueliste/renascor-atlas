@@ -1,0 +1,366 @@
+renascor_id	in_atlas	module	snapshot	texts	words	data_format
+1641-depositions	no					html
+a-digital-anthology-of-early-modern-english-drama-emed-folger-shakespeare-library	no		v2026.12a	178	3659527	tei
+abacus-baroque	yes	abacus	v2026.12a	4	119281	tei
+abu-french	no		v2026.12a	21	809826	plain-text
+adl-danish	no		v2026.12a	14	936123	tei
+alciato-memorial-web-edition	no		v2026.12a	151	7121	html
+aldicam-cm	no		v2026.12a	309	142161	html
+algunas-cosas-de-hern-n-cort-s-y-m-xico-a-digital-edition-version-1-0	no					plain-text
+alice-thornton-books	yes	alice_thornton_books	v2026.12a	4	276359	tei
+amadiscorpus-gh	no		v2026.12a	35	97420	tei
+apw-acta-pacis-westphalicae	no		v2026.12a	3185	2789605	tei
+artempire	yes	artempire	v2026.12a	1412	552289	json
+bakfj-friedrich-johann	no		v2026.12a	301	122554	html
+balassi-osszes-verse	no		v2026.12a	110	20988	html
+balkan-slavic-digital-editions	no		v2026.12a	13	24058	json
+balkanslavic-damaskini	no		v2026.12a	1	44047	plain-text
+bartoli-correspondence	no		v2026.12a	11	1371054	tei
+basquekg	no		v2026.12a	32	818721	tei
+bayle-correspondance	no		v2026.12a	1393	1241830	html
+bdpn-novohispano	yes	bdpn	v2026.12a	9	53333	tei
+belarusian-skaryna	no		v2026.12a	4	1775	html
+bertonio-aymara	no		v2026.12a	23	74082	other
+bess-of-hardwick-letters	no		v2026.12a	234	100764	xml
+betamasaheft-geez	yes	betamasaheft_geez	v2026.12a	5	51400	tei
+bibaugustana	no		v2026.12a	50	195974	html
+bibcertxt	no		v2026.12a	116	2259537	html
+biblioteca-italiana	yes	biblioteca_italiana	v2026.12a	901	28762883	tei
+blotius-inventar-1576	no		v2026.12a	1	10018	tei
+bodleian-first-folio	no		v2026.12a	0	0	tei
+bodley-diplomatic-correspondence	no		v2026.12a	963	659068	xml
+bokselskap	no		v2026.12a	9	264577	tei
+book-of-margery-kempe-selu	no		v2026.12a	1	1981	html
+boschdoc	no		v2026.12a	687	117956	json
+boyle-workdiaries	no		v2026.12a	40	274260	html
+briefe-adeliger-frauen	no		v2026.12a	157	37183	html
+briefwisseling-constantijn-huygens	no					html
+brievenalsbuit	no		v2026.12a	970	421272	tei
+bucherinventar-elisabeth-von-calenberg	no		v2026.12a	1	567	tei
+bullinger-digital	yes	bullinger	v2026.12a	12476	5028781	tei
+camena	yes	camena_cera	v2026.12a	831	40407820	tei
+campanella-atc	no		v2026.12a	21	703209	tei
+casebooks	yes	casebooks	v2026.12a	67	1710446	tei
+cavendish-poems-fancies	no		v2026.12a	302	78653	html
+cavriana-correspondence	yes	cavriana	v2026.12a	1	45188	tei
+celt	yes	celt	v2026.12a	66	1831057	tei
+cervantes-la-entretenida	no		v2026.12a	1	18850	html
+cet-teatro16c-portuguese	no		v2026.12a	83	676876	html
+charta-corpus	no		v2026.12a	242	196741	tei
+chm-mapudungun	no		v2026.12a	7	25494	tei
+chymistry-of-isaac-newton	no					html
+cidtc	yes	cidtc	v2026.12a	4606	1909210	tei
+civil-war-petitions	no		v2026.12a	2161	485009	html
+ckcc-epistolarium	yes	ckcc_epistolarium	v2026.12a	27	7946427	tei
+codea-plus-2022	no					html
+codiaje-judeospanish	no		v2026.12a	6	30953	tei
+colonia	no		v2026.12a	20	1454490	other
+controversia-confessio	yes	controversia_confessio	v2026.12a	137	1061517	tei
+coqalane	no		v2026.12a	57	83657	tei
+cor2-dition-num-rique-de-la-correspondance-de-pierre-corneille	no					tei
+cordiam	no		v2026.12a	6604	7064145	other
+cordican	yes	cordican	v2026.12a	350	701051	tei
+coreecom	no		v2026.12a	117	38151	html
+cornish-gwreansanbys	no		v2026.12a	1	12560	plain-text
+cornish-tregear	no		v2026.12a	13	38078	wikitext
+corpus-corporum	yes	corpus_corporum	v2026.12a	867	18527848	tei
+corpus-mallorca	no		v2026.12a	84	31007	html
+corpus17-french	yes	corpus17_french	v2026.12a	13	149672	tei
+cosuiza	yes	cosuiza	v2026.12a	27	8892	tei
+court-depositions-sw-england	no		v2026.12a	22	40194	tei
+court-of-chivalry	no		v2026.12a	1923	297779	html
+cretangreek-snhell	no		v2026.12a	3	1736	html
+croala	yes	croala	v2026.12a	390	3531131	tei
+cta-ancient-texts	no		v2026.12a	13	455238	tei
+czech-kralice1613	no		v2026.12a	66	597503	tei
+danishpostils	no		v2026.12a	13	2289816	plain-text
+dasypodius-dictionarium-latinogermanicum	yes	dasypodius_dictionarium_latinogermanicum	v2026.12a	1	172925	tei
+dbnl	no		v2026.12a	836	21247815	tei
+deux-visages-de-l-astree	no		v2026.12a	4	863243	html
+devonshire-manuscript	yes	devonshire_ms	v2026.12a	186	29880	tei
+diacronia-romanian	no		v2026.12a	4	5774	wikitext
+diacu-bulgarian	no		v2026.12a	24	221171	json
+diakorp-czech	no		v2026.12a	21	425831	other
+dibilit-german	yes	dibilit_german	v2026.12a	47	2135890	tei
+dibiphil-renaissance	no		v2026.12a	3	175616	tei
+dietrich-klostertagebuch	no		v2026.12a	4	564464	html
+digilib-armenian	no		v2026.12a	18	532046	html
+digital-cavendish	no		v2026.12a	5	54635	html
+digital-corpus-of-moses-zacuto-s-correspondence-corpus-of-r-moses-zacuto-s-correspondence-and-lexica-of-holy-names	no		v2026.12a	111	56154	tei
+digital-donne	no		v2026.12a	181	70564	tei
+digital-renaissance-editions	no		v2026.12a	11	48499	html
+digital-scholarly-edition-of-angelo-poliziano-s-marginal-notes-to-the-epistle-of-sappho-to-phaon	yes	poliziano_sappho	v2026.12a	1	2466	tei
+dio	no		v2026.12a	375	24987	tei
+dipko-schwarzenhorn-1649	yes	dipko_schwarzenhorn_1649	v2026.12a	30	133610	tei
+disco-spanishsonnets	yes	disco_sonnets	v2026.12a	1	76564	tei
+divisiekroniek-cornelius-aurelius	no					html
+doctrinalima1584-quechua	no		v2026.12a	17	6649	html
+documenta-catholica-omnia	no		v2026.12a	22	1635281	other
+dost-olderscots	no		v2026.12a	18	788698	plain-text
+doutrina-christaa-1624-kikongo	no		v2026.12a	1	6616	other
+dracor	yes	dracor_eng	v2026.12a	872	10111991	tei
+drc-romansh	no		v2026.12a	5	143335	xml
+dsl-henriksmith	no		v2026.12a	6	256557	tei
+dsl-salmer	no		v2026.12a	9	1194918	tei
+dta	yes	dta_1600	v2026.12a	1297	41202102	tei
+dulwich-manor-court-rolls	no		v2026.12a	115	116600	other
+dutchdracor-kb-corpus-of-180-early-modern-dutch-plays-tei-xml	no		v2026.12a	156	1740367	tei
+earls-colne-records	no		v2026.12a	4566	592674	html
+early-americas-digital-archive	no		v2026.12a	30	357371	html
+early-nahuatl-library	no		v2026.12a	16	11385	html
+early-print	no					tei
+early-stuart-libels	no		v2026.12a	348	95908	html
+earlymoderngreek-clarinel	no		v2026.12a	5	152215	other
+ebba	no		v2026.12a	4511	3078305	tei
+edition-640	no		v2026.12a	1	122621	xml
+eebo-text-creation-partnership	no		v2026.12a	48955	1337330577	tei
+effectus-amoris	no		v2026.12a	1	1656	html
+egpa	no		v2026.12a	5	3805	tei
+elan-crenum	yes	elan_crenum	v2026.12a	2	80220	tei
+elan-fnvr	yes	elan_fnvr	v2026.12a	4	78532	tei
+elan-polygrenaille	yes	elan_polygrenaille	v2026.12a	1	77536	tei
+elec-dubourg	no		v2026.12a	96	20548	tei
+elec-edits-de-pacification	no		v2026.12a	15	60119	tei
+elec-eneide-saint-gelais	no					tei
+emblem-project-utrecht	no		v2026.12a	1902	551807	tei
+emlap	no		v2026.12a	94	4548087	tei
+emmo-folger	yes	emmo_folger	v2026.12a	1	40606	tei
+emothe	no		v2026.12a	44	777745	tei
+emroc	no		v2026.12a	25	248907	tei
+epicat	no		v2026.12a	39	9299	html
+epidat	no		v2026.12a	1658	61762	tei
+epistemon	yes	epistemon_bvh	v2026.12a	116	5030539	tei
+erdy-kodex	no		v2026.12a	1	59427	html
+estilometria-siglooro	no		v2026.12a	308	6172990	plain-text
+etheridge-encomium	no		v2026.12a	1	4809	html
+ethicacomplementoria	yes	ethica_complementoria	v2026.12a	8	73680	tei
+evans-tcp	no		v2026.12a	634	6982633	tei
+fabulasmitologicas	no		v2026.12a	28	178457	tei
+fallofconstantinople-arranz	no		v2026.12a	2	29847	xml
+famsi-bolles-yucatecmaya	no		v2026.12a	24	73544	html
+ferdinand-i-familienkorrespondenz	yes	ferdinand_i	v2026.12a	200	109577	tei
+filologiasarda-sardinian	no		v2026.12a	4	10596	other
+florentinecodex-nahuatl	no		v2026.12a	12	290869	plain-text
+folger-shakespeare	no		v2026.12a	42	1107569	tei
+fonteny-livre-d-enigmes	no		v2026.12a	1	3308	tei
+fornsvenska-swedish	no		v2026.12a	5	95194	html
+foxe-acts-monuments-online	no					html
+fran-slovenian16c	no		v2026.12a	45	3380332	html
+freem	yes	freem_bvh	v2026.12a	933	22898396	tei
+fruchtbringende-gesellschaft-briefe-1617-1626	yes	fruchtbringende_briefe	v2026.12a	90	47745	tei
+fuerstinnenkorrespondenz	no		v2026.12a	1	23824	xml
+galileo-ms-gal-72	no		v2026.12a	150	37009	html
+galileo-opere-favaro	no		v2026.12a	4	97354	wikitext
+gams-baselrecords	no		v2026.12a	13	211819	tei
+ganjoorpersian	no		v2026.12a	41	4810638	json
+gemi-midwifery	no		v2026.12a	12	105188	tei
+germanc	yes	germanc	v2026.12a	116	229659	tei
+glasgowemblems	no		v2026.12a	5214	618112	html
+gondomar-galician	no		v2026.12a	31	11031	tei
+gongora-soledades	yes	gongora_soledades	v2026.12a	3	36856	tei
+gongoraobra-obvil	yes	gongora_epistolario	v2026.12a	2	59121	tei
+grand-tour-digital-tei-dataset-of-early-modern-travel-testimonies-grand-tour-tei	yes	grand_tour	v2026.12a	3	93954	tei
+grotius-correspondence-huygens	no		v2026.12a	7664	3471604	html
+guicciardini-storia-italia	yes	guicciardini_si	v2026.12a	14	7867	tei
+gutorglyn-welsh	no		v2026.12a	91	30864	tei
+h15corpus	yes	h15corpus	v2026.12a	355	171765	tei
+hainhofer-grosses-stammbuch	yes	hainhofer_stammbuch	v2026.12a	51	4298	tei
+hamletworks	no		v2026.12a	1	30889	html
+hartlib-papers	no		v2026.12a	5558	5680270	plain-text
+hearth-tax-digital	yes	hearth_tax	v2026.12a	61	1087045	tei
+henslowe-alleyn-digitisation-project	no		v2026.12a	6	8429	other
+hexenverhoer-sigs	no		v2026.12a	55	85441	xml
+histcorp-swedish	no		v2026.12a	49	5641945	plain-text
+histoire-des-albigeois	no		v2026.12a	1	66262	other
+hooke-folio-online	no		v2026.12a	561	256070	html
+hortus-sanitatis-de-piscibus	no		v2026.12a	107	19867	html
+huarochiri-quechua-full	no		v2026.12a	17	11586	other
+icepahc-icelandic	no		v2026.12a	21	283630	plain-text
+imp-slovene	no		v2026.12a	2	27084	tei
+impactes-originalimprint	no		v2026.12a	14	1962810	tei
+inscriptiones-alborum-amicorum	no		v2026.12a	3981	178912	html
+internet-shakespeare-editions	no		v2026.12a	39	844189	html
+interregnum-acts	no		v2026.12a	873	1282697	html
+izbornyk-ukrainian	no		v2026.12a	155	345998	html
+journeys-of-george-fox	no		v2026.12a	129	41223	html
+kaiserin-eleonora-magdalena-korrespondenz	yes	kaiserin_eleonora_magdalena	v2026.12a	980	371757	tei
+karlstadt-kritische-gesamtausgabe	yes	karlstadt_kritische_gesamtausgabe	v2026.12a	74	158382	tei
+kirchenbuch-groeben	no		v2026.12a	246	71108	html
+kircher-briefe-herzog-august	no		v2026.12a	21	6794	html
+kirishitan-japanese	no		v2026.12a	4	154229	plain-text
+koenigsfelden-urkunden-akten	yes	koenigsfelden	v2026.12a	443	312417	tei
+korba-polish	no		v2026.12a	762	396002	tei
+kronieken-dutch	no		v2026.12a	20	1431218	tei
+ladam-chronique-abregee	no		v2026.12a	1	100420	other
+lampeter-english	no		v2026.12a	50	510208	tei
+lazarraga-manuscript	no		v2026.12a	58	15923	html
+leibniz-briefportal	no		v2026.12a	150	182019	html
+leibniz-reihe-viii	yes	leibniz_reihe_viii	v2026.12a	260	87606	tei
+leme	no		v2026.12a	270	8777000	xml
+letradas	yes	letradas	v2026.12a	107	34562	tei
+letters-of-philip-ii	no		v2026.12a	176	53702	html
+letters-of-william-herle	no		v2026.12a	301	316815	html
+lettres-calvin	yes	lettres_calvin	v2026.12a	27	34056	tei
+lettres-catherine-de-medicis-1564-1566	yes	lettres_catherine_de_medicis	v2026.12a	432	120830	html
+liberliber	no		v2026.12a	275	25746592	html
+lipsius-de-bibliothecis-syntagma-hab	no		v2026.12a	1	5740	tei
+litteraturbanken-swedish	no		v2026.12a	7	114226	tei
+london-lives-1690-1800	no		v2026.12a	7253	1571000	xml
+lope-dama-boba	no		v2026.12a	1	16545	tei
+lotto-libro-spese-diverse	no		v2026.12a	1	53030	other
+luene-nonnenbriefe	yes	luene_nonnenbriefe	v2026.12a	407	176634	tei
+luther-sermon-ablass-gnade-taylor	no		v2026.12a	1	1780	tei
+machyn-provisioners-chronicle	no		v2026.12a	1	75230	html
+magdeburger-zenturien-methode-hab	yes	magdeburger_zenturien_methode_hab	v2026.12a	151	92546	tei
+malory-project	no		v2026.12a	1	17427	html
+maltese-cantilena	no		v2026.12a	1	135	wikitext
+mambrino	no		v2026.12a	7	1461652	tei
+map-of-early-modern-london	yes	map_of_early_modern_london	v2026.12a	122	533575	tei
+marinelives	no		v2026.12a	184	3620750	html
+marprelate-press	no		v2026.12a	20	32588	html
+mary-wroth-poetry	no					html
+material-cultures-womens-writing	no		v2026.12a	26	31013	html
+maurolico-opera-mathematica	no		v2026.12a	58	428880	html
+mazarinades	no		v2026.12a	3063	10121036	tei
+mek	no		v2026.12a	8	418083	html
+memis-slovenia	no		v2026.12a	26	1140	tei
+mer-des-histoires-1488	no					tei
+mercuregalant	no		v2026.12a	26	4216289	tei
+mercurius-baumbank	no		v2026.12a	2	187423	xml
+milton-reading-room	no		v2026.12a	95	286483	html
+mini-lazarillo	no		v2026.12a	8	18473	tei
+mitteldeutsche-selbstzeugnisse	no		v2026.12a	6	76604	html
+montaigne-project	no		v2026.12a	229	839242	html
+mpese	no		v2026.12a	190	475411	tei
+muysccubun-muisca	no		v2026.12a	13	42662	wikitext
+nachlassinventar-ferdinand-ii-1596	no		v2026.12a	1	103067	html
+narragonien-digital	no		v2026.12a	10	580012	tei
+newton-project	no		v2026.12a	168	2069555	tei
+noscemus	no		v2026.12a	676	82355066	plain-text
+obvil-french	yes	obvil_critique	v2026.12a	3	73996	tei
+obvil-hainetheatre	no		v2026.12a	85	1162096	tei
+occitan-1000ans	no		v2026.12a	8	1592	html
+occitan-wikisource	no		v2026.12a	49	21007	wikitext
+ode-corderegraspanish	no		v2026.12a	138	203336	tei
+old-bailey-online	yes	old_bailey	v2026.12a	184	851472	tei
+old-hungarian-corpus	no		v2026.12a	75	3046715	plain-text
+open-source-shakespeare	no		v2026.12a	14	297146	other
+openedges	no		v2026.12a	14	9692948	plain-text
+openiti	no		v2026.12a	799	193859865	markdown
+osta	no		v2026.12a	374	21506541	plain-text
+otomi-mission	no		v2026.12a	27	4365	other
+paesi-novamente-retrovati-hab	yes	paesi_novamente	v2026.12a	2	159407	tei
+passiusalmar-icelandic	no		v2026.12a	50	23536	html
+patin-correspondance-complete	no		v2026.12a	1611	1315763	html
+pceec2	yes	pceec2	v2026.12a	81	2429178	other
+pensees-de-pascal-edition	no		v2026.12a	535	46890	html
+pepys-diary	no		v2026.12a	1	1277817	html
+perseus-digital-library	no		v2026.12a	81	6762346	tei
+philipp-hainhofer-reiseberichte-sammlungsbeschreibungen-1594-1636-annotated-digital-edition	yes	hainhofer_reisen	v2026.12a	16	579168	tei
+philological-museum-library-of-humanistic-texts	no		v2026.12a	149	2887398	html
+phrygius-early-latin-poetry	no		v2026.12a	3	6043	other
+plymouth-colony-archive	no		v2026.12a	166	150959	html
+poeti-d-italia-in-lingua-latina	no		v2026.12a	289	116505	html
+polemicagongorina-obvil	yes	polemicagongorina_obvil	v2026.12a	30	263434	tei
+poly-olbion-project	no		v2026.12a	1	3521	html
+porzio-congiurabaroni	no		v2026.12a	1	49439	tei
+postscriptum	yes	postscriptum	v2026.12a	1878	899841	tei
+power-of-petitioning	no		v2026.12a	2144	684159	html
+ppchy-yiddish	no		v2026.12a	25	46634	other
+progetto-pico	no		v2026.12a	1	7702	html
+project-gutenberg	no		v2026.12a	275	19388374	html
+projet-gordes-digital-edition-of-the-correspondence-received-by-bertrand-de-simiane-baron-de-gordes-1565-1576	no		v2026.12a	1741	529948	html
+protokoll-religionskolloquium-vilnius-1585	no		v2026.12a	1	7562	tei
+pulter-project	yes	pulter_project	v2026.12a	120	38463	tei
+qhod	yes	qhod_sema	v2026.12a	17	21296	tei
+queens-men-editions	no		v2026.12a	5	104402	tei
+records-parliaments-scotland	no		v2026.12a	10811	6796007	html
+reed-english	yes	reed	v2026.12a	1533	353084	tei
+ref-enhg	no		v2026.12a	144	2440564	xml
+regensburger-wappen-portraetbuecher	yes	regensburger_wappen_portraetbuecher	v2026.12a	1	9917	tei
+regi-magyar-exemplumadatbazis	no		v2026.12a	449	127324	html
+rejestr-kontrybucji-poznan-1561	yes	rejestr_poznan	v2026.12a	2	9484	tei
+relationen-vom-russischen-hof	no		v2026.12a	37	44734	html
+religionsfrieden-quellenedition	yes	religionsfrieden_quellenedition	v2026.12a	39	262293	tei
+renascence-editions	no		v2026.12a	237	2869330	html
+renlowgerman	no		v2026.12a	137	1475279	tei
+renumar	no					html
+representative-poetry-online	no		v2026.12a	767	232362	html
+rhythmiccorpus-sga	no		v2026.12a	117	1454447	plain-text
+rialc-catalan	no		v2026.12a	20	220010	html
+richard-brome-online	no		v2026.12a	4	96579	html
+rimay-janos-ifjukori-versgyujtemenye	no		v2026.12a	30	7468	html
+rin-conde	no		v2026.12a	4	2539837	tei
+roboredo-kikongo-sermon	no		v2026.12a	1	408	html
+ropsalt-romanian	no		v2026.12a	903	188849	xml
+rostocker-urgichten	no		v2026.12a	50	69730	tei
+royal-society-transactions	no		v2026.12a	1413	2754725	tei
+rubens-online	yes	rubens_online	v2026.12a	328	685441	tei
+rup-folger	yes	rup	v2026.12a	20	3428	tei
+russian-national-corpus	no		v2026.12a	13	96174	other
+russian-ulozhenie1649	no		v2026.12a	1	89869	wikitext
+salamanca	no		v2026.12a	18	4271105	tei
+sandrart-teutsche-academie	yes	sandrart	v2026.12a	2	554977	tei
+scudery-artamene-grand-cyrus	no		v2026.12a	10	1985666	tei
+sefaria	no		v2026.12a	132	18955529	json
+selbstzeugnisse-hab	yes	selbstzeugnisse_hab_diarium	v2026.12a	492	42739	tei
+senie-latvian	no		v2026.12a	156	2476220	tei
+sermo	no		v2026.12a	62	521919	tei
+serranus-dictionarium-latinogermanicum	no		v2026.12a	1	106476	tei
+shakespeare-mit	no		v2026.12a	122	271079	html
+smi-italianmusic	no		v2026.12a	3	62023	html
+sonetossiglodeoro	no		v2026.12a	5052	463611	tei
+sozinianische-briefwechsel	yes	sozinianische_briefwechsel	v2026.12a	1913	1017149	tei
+spxvi-polish16c	no		v2026.12a	186	6923155	html
+ssrq-swisslaw	yes	ssrq_swisslaw	v2026.12a	7	1058858	tei
+st-galler-missiven	yes	st_galler_missiven	v2026.12a	542	176091	tei
+stationers-register-online	no		v2026.12a	9571	379464	tei
+statutes-realm	no		v2026.12a	290	1112290	html
+statuto-di-paganico	no		v2026.12a	1	23143	html
+suriano-correspondence	yes	suriano	v2026.12a	11	1132668	tei
+svea-pommern	no		v2026.12a	255	288551	tei
+tagalog-doctrina1593	no		v2026.12a	12	2018	html
+tagebuecher-christian-ii-anhalt	yes	tagebuecher_christian_ii_anhalt	v2026.12a	338	2643525	tei
+tbso-gh	no		v2026.12a	39	46256	tei
+tei-xml-transcriptions-of-318-early-modern-play-editions-hugh-craig-set-apex-de-montfort-university	no		v2026.12a	276	5664355	tei
+testaments-of-culhuacan	no		v2026.12a	78	25121	other
+textgrid-repository	no		v2026.12a	12532	6619283	tei
+the-holinshed-project-parallel-old-spelling-digital-edition-of-the-1577-and-1587-chronicles	no					html
+the-latin-library	no		v2026.12a	121	673616	html
+theatreclassique	no		v2026.12a	2	29912	xml
+ticha-zapotec	no		v2026.12a	229	73928	tei
+tinctoris-theoretical-works	no		v2026.12a	11	46508	html
+titus	no		v2026.12a	26	1746475	xml
+tmi-smi-italian	no		v2026.12a	41	2029235	tei
+tmk	no		v2026.12a	1177	341587	html
+tml	no		v2026.12a	206	1691240	html
+translatoscope-neolat	no		v2026.12a	8	46329	tei
+travel-journal-martin-lister	no					html
+tychobrahe-portuguese	no		v2026.12a	16	616264	xml
+ula-corpus-documentos-coloniales-merida	no		v2026.12a	37	58764	other
+unav-documentos-privados-antiguos	no		v2026.12a	8	4192	other
+urfehdebuecher-basel-x	yes	urfehdebuecher_basel_x	v2026.12a	452	52789	tei
+vakk-estonian	no		v2026.12a	83	646452	html
+vallerius-music-theory	no		v2026.12a	3	28736	other
+van-der-goes-ystroom	no		v2026.12a	1	46965	json
+vasto-varchi-storia-fiorentina	no		v2026.12a	1	3045	tei
+venetian-inscriptions-cyprus	no		v2026.12a	6	244	html
+verse-miscellanies-online	no		v2026.12a	296	63558	html
+vespasianoletters	no		v2026.12a	1	33623	xml
+vietnamese-derhodes	no		v2026.12a	8	53364	wikitext
+virtual-jamestown	no		v2026.12a	875	1570552	html
+vks-oldliteraryfinnish	no		v2026.12a	56	2745991	tei
+vokabular	no		v2026.12a	295	4848608	tei
+wandering-jews-chronicle	no		v2026.12a	2	1639	tei
+wathay-ferenc-osszes-muve	no		v2026.12a	30	21618	html
+weinsberg-gedenkbuecher	no		v2026.12a	3	1829120	html
+welshhcwl	no		v2026.12a	17	258200	tei
+wikisource	no		v2026.12a	4232	9733395	wikitext
+win-lowgermanincunabula	no		v2026.12a	6	27584	xml
+winthrop-papers-digital-edition	no		v2026.12a	1425	672288	html
+wolfenbuettelpostil-lithuanian	no		v2026.12a	1	131626	tei
+wolnelektury	no		v2026.12a	8	583360	xml
+wsrb-mittelniederdeutsche-spruchsammlungen	no		v2026.12a	7	159935	tei
+zlatyfond-slovak	no		v2026.12a	14	61219	xml
+zrinyi-adriai-tengernek-syrenaja	no		v2026.12a	2	91568	html
+zwingli-briefe	no		v2026.12a	800	351291	html

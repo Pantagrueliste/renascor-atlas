@@ -2650,7 +2650,8 @@
     "source": "none"
    },
    "reason_fr": "Tyringham, à côté de Great Linford ; le candidat est le bon. Lieu sans point jusqu'ici (Tyringham) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "origin": "owner",
+   "label": "Tyringham"
   },
   {
    "coll_slug": "ssrq_swisslaw",
@@ -2776,7 +2777,8 @@
     "source": "none"
    },
    "reason_fr": "« Blūhā / Blomham » est Blunham, dans le Bedfordshire. Lieu sans point jusqu'ici (Blunham) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "origin": "owner",
+   "label": "Blunham"
   },
   {
    "coll_slug": "ckcc_epistolarium",
@@ -2839,14 +2841,15 @@
    "entity_key": "surf:galliis",
    "name": "Galliis",
    "action": "move",
-   "lat": 46.0,
+   "lat": 47.0,
    "lon": 2.0,
    "kind": "a",
    "was": {
     "source": "none"
    },
-   "reason_fr": "« in Galliis » veut dire en France. Lieu sans point jusqu'ici (France) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "reason_fr": "« in Galliis » veut dire en France. Lieu sans point jusqu'ici (France) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026. Rattaché au point existant « France » (décision du 2 déc. 2026 : noms courants).",
+   "origin": "owner",
+   "qid": "Q142"
   },
   {
    "coll_slug": "ckcc_epistolarium",
@@ -2874,7 +2877,8 @@
     "source": "none"
    },
    "reason_fr": "Fribourg en Suisse, cité avec Payerne, Berne et Lausanne. Lieu sans point jusqu'ici (Fribourg (Suisse)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "origin": "owner",
+   "label": "Fribourg"
   },
   {
    "coll_slug": "ssrq_swisslaw",
@@ -2958,21 +2962,23 @@
     "source": "none"
    },
    "reason_fr": "« Gravenest / Gravenhurste », dans le Bedfordshire. Lieu sans point jusqu'ici (Gravenhurst) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "origin": "owner",
+   "label": "Gravenhurst"
   },
   {
    "coll_slug": "ckcc_epistolarium",
    "entity_key": "surf:mosellam",
    "name": "Mosellam",
    "action": "move",
-   "lat": 50.3638,
-   "lon": 7.6,
+   "lat": 47.889,
+   "lon": 6.893,
    "kind": "n",
    "was": {
     "source": "none"
    },
-   "reason_fr": "Les lettres parlent de la Moselle avec le Rhin, la Sarre et Saint-Avold ; le point proposé est bien sur la rivière. Lieu sans point jusqu'ici (Moselle (rivière)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "reason_fr": "Les lettres parlent de la Moselle avec le Rhin, la Sarre et Saint-Avold ; le point proposé est bien sur la rivière. Lieu sans point jusqu'ici (Moselle (rivière)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026. Rattaché au point existant « Moselle » (décision du 2 déc. 2026 : noms courants).",
+   "origin": "owner",
+   "qid": "Q1667"
   },
   {
    "coll_slug": "map_of_early_modern_london",
@@ -3084,7 +3090,8 @@
     "source": "none"
    },
    "reason_fr": "Village fribourgeois (Noreya, Noreyaz) proche de Montagny ; le point proposé est juste. Lieu sans point jusqu'ici (Noréaz) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "origin": "owner",
+   "label": "Noréaz"
   },
   {
    "coll_slug": "tagebuecher_christian_ii_anhalt",
@@ -3126,7 +3133,8 @@
     "source": "none"
    },
    "reason_fr": "« Bydnam » est Biddenham près de Bedford, où vivait la famille Butler ; le point proposé est juste. Lieu sans point jusqu'ici (Biddenham) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "origin": "owner",
+   "label": "Biddenham"
   },
   {
    "coll_slug": "ckcc_epistolarium",
@@ -3266,7 +3274,8 @@
     "source": "none"
    },
    "reason_fr": "Lienz dans la vallée du Rhin saint-galloise, liée à la seigneurie de Sax ; le point proposé est juste. Lieu sans point jusqu'ici (Lienz (Rheintal)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "origin": "owner",
+   "label": "Lienz"
   },
   {
    "coll_slug": "paesi_novamente",
@@ -3315,14 +3324,15 @@
    "entity_key": "surf:saxen",
    "name": "Saxen",
    "action": "move",
-   "lat": 51.0,
-   "lon": 13.25,
+   "lat": 51.027,
+   "lon": 13.359,
    "kind": "a",
    "was": {
     "source": "none"
    },
-   "reason_fr": "« Saxen » est la Saxe (électorat) dans les nouvelles de guerre ; le point proposé convient. Lieu sans point jusqu'ici (Saxe) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "reason_fr": "« Saxen » est la Saxe (électorat) dans les nouvelles de guerre ; le point proposé convient. Lieu sans point jusqu'ici (Saxe) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026. Rattaché au point existant « Saxony » (décision du 2 déc. 2026 : noms courants).",
+   "origin": "owner",
+   "qid": "Q1202"
   },
   {
    "coll_slug": "old_bailey",
@@ -3350,7 +3360,8 @@
     "source": "none"
    },
    "reason_fr": "Avenches (Wiflisburg en allemand), tout près de la médiane des documents fribourgeois. Lieu sans point jusqu'ici (Avenches) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "origin": "owner",
+   "label": "Avenches"
   },
   {
    "coll_slug": "ssrq_swisslaw",
@@ -3392,7 +3403,8 @@
     "source": "none"
    },
    "reason_fr": "Village fribourgeois de Ménières, voisin de Surpierre, Granges et Payerne cités dans les mêmes documents. Lieu sans point jusqu'ici (Ménières) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "origin": "owner",
+   "label": "Ménières"
   },
   {
    "coll_slug": "ckcc_epistolarium",
@@ -3428,13 +3440,14 @@
    "name": "Hungarn",
    "action": "move",
    "lat": 47.0,
-   "lon": 20.0,
+   "lon": 19.0,
    "kind": "a",
    "was": {
     "source": "none"
    },
-   "reason_fr": "Royaume de Hongrie, dans le titre de l’empereur et sur la route de Vienne à Constantinople. Lieu sans point jusqu'ici (Hongrie) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "reason_fr": "Royaume de Hongrie, dans le titre de l’empereur et sur la route de Vienne à Constantinople. Lieu sans point jusqu'ici (Hongrie) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026. Rattaché au point existant « Hungary » (décision du 2 déc. 2026 : noms courants).",
+   "origin": "owner",
+   "qid": "Q28"
   },
   {
    "coll_slug": "elan_crenum",
@@ -3966,7 +3979,8 @@
     "source": "none"
    },
    "reason_fr": "Hameau de St. Wolfgang près de Guin (Düdingen), cité avec ce lieu. Lieu sans point jusqu'ici (St. Wolfgang) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "origin": "owner",
+   "label": "St. Wolfgang"
   },
   {
    "coll_slug": "map_of_early_modern_london",
@@ -4001,14 +4015,15 @@
    "entity_key": "surf:coloniam",
    "name": "Coloniam",
    "action": "move",
-   "lat": 50.9333,
-   "lon": 6.95,
+   "lat": 50.942,
+   "lon": 6.958,
    "kind": "c",
    "was": {
     "source": "none"
    },
-   "reason_fr": "Nom latin de Cologne (ville des Ubiens, lettres à Cassander). Lieu sans point jusqu'ici (Cologne) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "reason_fr": "Nom latin de Cologne (ville des Ubiens, lettres à Cassander). Lieu sans point jusqu'ici (Cologne) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026. Rattaché au point existant « Cologne » (décision du 2 déc. 2026 : noms courants).",
+   "origin": "owner",
+   "qid": "Q365"
   },
   {
    "coll_slug": "elan_crenum",
@@ -4085,42 +4100,45 @@
    "entity_key": "surf:bourgongne",
    "name": "Bourgongne",
    "action": "move",
-   "lat": 47.25,
-   "lon": 4.1667,
+   "lat": 47.0,
+   "lon": 4.5,
    "kind": "a",
    "was": {
     "source": "none"
    },
-   "reason_fr": "Forme ancienne de Bourgogne. Lieu sans point jusqu'ici (Bourgogne) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "reason_fr": "Forme ancienne de Bourgogne. Lieu sans point jusqu'ici (Bourgogne) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026. Rattaché au point existant « Burgundy » (décision du 2 déc. 2026 : noms courants).",
+   "origin": "owner",
+   "qid": "Q1173"
   },
   {
    "coll_slug": "ckcc_epistolarium",
    "entity_key": "surf:maes",
    "name": "Maes",
    "action": "move",
-   "lat": 51.7128,
-   "lon": 4.8345,
+   "lat": 47.974,
+   "lon": 5.633,
    "kind": "n",
    "was": {
     "source": "none"
    },
-   "reason_fr": "Fleuve Meuse dans sa partie néerlandaise. Lieu sans point jusqu'ici (Meuse) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "reason_fr": "Fleuve Meuse dans sa partie néerlandaise. Lieu sans point jusqu'ici (Meuse) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026. Rattaché au point existant « Meuse » (décision du 2 déc. 2026 : noms courants).",
+   "origin": "owner",
+   "qid": "Q41986"
   },
   {
    "coll_slug": "ckcc_epistolarium",
    "entity_key": "ckcc_epistolarium:slees001",
    "name": "Sleswik",
    "action": "move",
-   "lat": 54.5142,
-   "lon": 9.5524,
+   "lat": 54.515,
+   "lon": 9.57,
    "kind": "c",
    "was": {
     "source": "none"
    },
-   "reason_fr": "Lettres écrites entre Hambourg, Flensbourg et Copenhague : c'est la ville de Schleswig. Lieu sans point jusqu'ici (Schleswig) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "reason_fr": "Lettres écrites entre Hambourg, Flensbourg et Copenhague : c'est la ville de Schleswig. Lieu sans point jusqu'ici (Schleswig) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026. Rattaché au point existant « Schleswig » (décision du 2 déc. 2026 : noms courants).",
+   "origin": "owner",
+   "qid": "Q501661"
   },
   {
    "coll_slug": "old_bailey",
@@ -4169,14 +4187,15 @@
    "entity_key": "dipko_schwarzenhorn_1649:darda",
    "name": "Dardanelli",
    "action": "move",
-   "lat": 40.1555,
-   "lon": 26.4127,
+   "lat": 40.214,
+   "lon": 26.458,
    "kind": "n",
    "was": {
     "source": "none"
    },
-   "reason_fr": "Détroit de l'Hellespont bloqué par les Vénitiens ; le candidat est au bon endroit. Lieu sans point jusqu'ici (Dardanelles (Çanakkale)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "reason_fr": "Détroit de l'Hellespont bloqué par les Vénitiens ; le candidat est au bon endroit. Lieu sans point jusqu'ici (Dardanelles (Çanakkale)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026. Rattaché au point existant « Dardanelles » (décision du 2 déc. 2026 : noms courants).",
+   "origin": "owner",
+   "qid": "Q6514"
   },
   {
    "coll_slug": "ckcc_epistolarium",
@@ -4232,7 +4251,8 @@
     "source": "none"
    },
    "reason_fr": "Graphie « Ryaz » et voisinage de Marsens en Gruyère. Lieu sans point jusqu'ici (Riaz) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "origin": "owner",
+   "label": "Riaz"
   },
   {
    "coll_slug": "ssrq_swisslaw",
@@ -4246,7 +4266,8 @@
     "source": "none"
    },
    "reason_fr": "Les contextes disent « Chastel St Denys », près de Blonay. Lieu sans point jusqu'ici (Châtel-Saint-Denis) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "origin": "owner",
+   "label": "Châtel-Saint-Denis"
   },
   {
    "coll_slug": "map_of_early_modern_london",
@@ -4351,14 +4372,15 @@
    "entity_key": "surf:oostzee",
    "name": "Oostzee",
    "action": "move",
-   "lat": 56.0,
-   "lon": 18.0,
+   "lat": 58.0,
+   "lon": 20.0,
    "kind": "n",
    "was": {
     "source": "none"
    },
-   "reason_fr": "Nom néerlandais de la Baltique. Lieu sans point jusqu'ici (Mer Baltique) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "reason_fr": "Nom néerlandais de la Baltique. Lieu sans point jusqu'ici (Mer Baltique) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026. Rattaché au point existant « Baltic Sea » (décision du 2 déc. 2026 : noms courants).",
+   "origin": "owner",
+   "qid": "Q545"
   },
   {
    "coll_slug": "ckcc_epistolarium",
@@ -4379,14 +4401,15 @@
    "entity_key": "elan_crenum:bourgogne",
    "name": "Bourgongne",
    "action": "move",
-   "lat": 47.25,
-   "lon": 4.1667,
+   "lat": 47.0,
+   "lon": 4.5,
    "kind": "a",
    "was": {
     "source": "none"
    },
-   "reason_fr": "Chalon-sur-Saône « en Bourgongne ». Lieu sans point jusqu'ici (Bourgogne) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "reason_fr": "Chalon-sur-Saône « en Bourgongne ». Lieu sans point jusqu'ici (Bourgogne) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026. Rattaché au point existant « Burgundy » (décision du 2 déc. 2026 : noms courants).",
+   "origin": "owner",
+   "qid": "Q1173"
   },
   {
    "coll_slug": "ssrq_swisslaw",
@@ -4400,7 +4423,8 @@
     "source": "none"
    },
    "reason_fr": "Graphie « Mutruz », près de Blonay et Brent. Lieu sans point jusqu'ici (Montreux) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "origin": "owner",
+   "label": "Montreux"
   },
   {
    "coll_slug": "map_of_early_modern_london",
@@ -4428,7 +4452,8 @@
     "source": "none"
    },
    "reason_fr": "Ville de Sicile assiégée par Denys de Syracuse. Lieu sans point jusqu'ici (Mozia (Motyé)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "origin": "owner",
+   "label": "Motya"
   },
   {
    "coll_slug": "ssrq_swisslaw",
@@ -4484,7 +4509,8 @@
     "source": "none"
    },
    "reason_fr": "Village fribourgeois voisin de Corserey. Lieu sans point jusqu'ici (Lentigny) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "origin": "owner",
+   "label": "Lentigny"
   },
   {
    "coll_slug": "cidtc",
@@ -4512,7 +4538,8 @@
     "source": "none"
    },
    "reason_fr": "« Tursone … by Brackly », au bord du Buckinghamshire. Lieu sans point jusqu'ici (Turweston) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "origin": "owner",
+   "label": "Turweston"
   },
   {
    "coll_slug": "epistemon_bvh",
@@ -4540,7 +4567,8 @@
     "source": "none"
    },
    "reason_fr": "Nom allemand de Corbières en Gruyère. Lieu sans point jusqu'ici (Corbières (Fribourg)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "origin": "owner",
+   "label": "Corbières"
   },
   {
    "coll_slug": "old_bailey",
@@ -4582,7 +4610,8 @@
     "source": "none"
    },
    "reason_fr": "Île frisonne, objet d'un différend aux Provinces-Unies. Lieu sans point jusqu'ici (Ameland) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
-   "origin": "owner"
+   "origin": "owner",
+   "label": "Ameland"
   },
   {
    "coll_slug": "ckcc_epistolarium",
@@ -4591,11 +4620,11 @@
    "action": "move",
    "lat": 51.836,
    "lon": 6.111,
-   "kind": "b",
+   "kind": "c",
    "was": {
     "source": "none"
    },
-   "reason_fr": "Forteresse du Rhin près de Clèves, prise en 1635. Lieu sans point jusqu'ici (Schenkenschanz) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "reason_fr": "Forteresse du Rhin près de Clèves, prise en 1635. Lieu sans point jusqu'ici (Schenkenschanz) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026. Rattaché au point existant « Schenkenschanz » (décision du 2 déc. 2026 : noms courants).",
    "origin": "owner"
   }
  ]

@@ -21,6 +21,9 @@ the identifier most of them give and that Wikidata knows as a place with coordin
 lies more than ``SAME_PLACE_KM`` from it, is replaced. Every replacement is listed in the report.
 A letter of the page that the table does not list (five; their identifiers differ) keeps its text, takes its place from its
 code and its addressee from the address line. The place of receipt is never given.
+Decisions taken by hand are in ``data/curation/medicis_letters.tsv`` (letter, action, qid, name, lat, lon, note) and are applied last:
+``place`` gives the letter another place of writing, ``uncertain`` keeps the edition's place and marks the letter (its title says so),
+``keep`` records that a place the checks pointed at was read and is right.
 Dating: the year of the ``date`` attribute of the letter, else of its identifier (date_source ``letter``).
 """
 from __future__ import annotations
@@ -30,6 +33,7 @@ import io
 import json
 import re
 from collections import Counter, defaultdict
+from pathlib import Path
 from typing import Optional
 
 from .. import common as C
@@ -47,6 +51,8 @@ TABLE = 'renascor_2026-12a/lettres-catherine-de-medicis-1564-1566_table/files'
 SITE = 'https://beatricemundo.com/lettresmedicis6466/lettres.html#{}'
 SENDER, SENDER_QID = 'Catherine de Médicis', 'Q131552'
 NEAR_DAYS = 15
+CURATION = Path(__file__).resolve().parents[3] / 'data' / 'curation' / 'medicis_letters.tsv'
+UNCERTAIN = ' (place of writing uncertain)'
 NO_PLACE_CODE = 'SL'                                   # "sans lieu"
 SAME_PLACE_KM = 50.0
 HUMAN = 'Q5'
@@ -162,7 +168,15 @@ def place_ids(rows: list, wd: dict) -> tuple:
     return out, fixes
 
 
-def read_letters(html: Optional[str] = None, table: Optional[str] = None, wd: Optional[dict] = None) -> tuple:
+def load_curation(path: Optional[Path] = None) -> dict:
+    p = Path(path) if path else CURATION
+    if not p.exists():
+        return {}
+    with p.open(encoding='utf-8', newline='') as fh:
+        return {r['letter'].strip(): r for r in csv.DictReader(fh, delimiter='\t') if (r.get('letter') or '').strip()}
+
+
+def read_letters(html: Optional[str] = None, table: Optional[str] = None, wd: Optional[dict] = None, curation: Optional[dict] = None) -> tuple:
     """(docs, report). One doc per letter of the page: id (its rank), uid, anchor, type 'letter', title, date, year, from (place number, name) or None,
     place_qid, place_written, place_source (table | code | None), persons [(key or None, name, role, raw)], rs. ``report``: what was joined, repaired, left."""
     if html is None:
@@ -172,6 +186,8 @@ def read_letters(html: Optional[str] = None, table: Optional[str] = None, wd: Op
     if wd is None:
         wd = json.loads(C.read_raw(f'{TABLE}/wikidata.json').decode('utf-8'))
     rows = [r for r in csv.DictReader(io.StringIO(table)) if (r.get('id lettre') or '').strip()]
+    cur = load_curation() if curation is None else curation
+    by_hand = []
     by_id = {r['id lettre'].strip(): r for r in rows}
     qid_of, fixes = place_ids(rows, wd)
     letters = read_page(html)
@@ -209,6 +225,16 @@ def read_letters(html: Optional[str] = None, table: Optional[str] = None, wd: Op
         if len(d['persons']) == 1 and addr:                                       # no addressee identified: the address line stands for the addressee
             d['persons'].append((None, re.sub(r'^(à|au|aux|a)\s+', '', addr, flags=re.I) or addr, 'addressee', None))
         d['title'] = f'{SENDER} {addr[:1].lower() + addr[1:]}' if addr else f'{SENDER}, letter {L["anchor"]}'
+        c = cur.get(L['uid'])
+        d['curation'] = c['action'].strip() if c else None
+        if c and d['curation'] == 'place':                                     # a place of writing given by hand
+            q = c['qid'].strip()
+            wd.setdefault(q, {'name': c['name'].strip(), 'coord': [float(c['lat']), float(c['lon'])], 'instance_of': []})
+            by_hand.append([L['uid'], d['place_qid'], q, c['name'].strip()])
+            d['place_qid'], d['place_source'] = q, 'curation'
+        elif c and d['curation'] == 'uncertain':
+            d['title'] += UNCERTAIN
+            by_hand.append([L['uid'], d['place_qid'], d['place_qid'], 'uncertain'])
         if d['place_qid']:
             d['from'] = (int(d['place_qid'][1:]), (wd.get(d['place_qid']) or {}).get('name') or d['place_written'])
         st['with_place' if d['from'] else 'without_place'] += 1
@@ -216,7 +242,7 @@ def read_letters(html: Optional[str] = None, table: Optional[str] = None, wd: Op
         docs.append(d)
     on_page = {L['uid'] for L in letters}
     rep = {'letters_on_page': len(letters), 'table_rows': len(rows), **dict(st), 'identifiers_repeated_on_the_page': sorted(k for k, v in Counter(L['anchor'] for L in letters).items() if v > 1),
-           'letters_not_in_table': not_in_table, 'table_rows_without_letter': sorted(set(by_id) - on_page), 'place_identifiers_replaced': fixes,
+           'letters_not_in_table': not_in_table, 'table_rows_without_letter': sorted(set(by_id) - on_page), 'place_identifiers_replaced': fixes, 'decided_by_hand': by_hand,
            'places': len({d['place_qid'] for d in docs if d['place_qid']}), 'addressees_identified': sum(1 for d in docs if any(p[0] and p[2] == 'addressee' for p in d['persons'])),
            'persons_tagged_in_text': sum(len(d['rs']) for d in docs)}
     return docs, rep
@@ -227,6 +253,7 @@ def itinerary_flags(docs: list, wd: dict, limit_km: float = 250.0) -> list:
     lies more than ``limit_km`` from both the stay before and the stay after ('far'), or when the stays before and after are one same other place
     ('between'). [[first letter, date, place, letters, why, place before, place after, km]]."""
     seq = sorted((d for d in docs if d['from'] and d['date'] and len(d['date']) == 10), key=lambda d: d['date'])
+    read = {d['uid'] for d in docs if d.get('curation')}                   # decided by hand: not flagged again
     stays = []
     for d in seq:
         if stays and stays[-1][0] == d['place_qid']:
@@ -237,7 +264,7 @@ def itinerary_flags(docs: list, wd: dict, limit_km: float = 250.0) -> list:
     for (qa, _), (qb, ds), (qc, _) in zip(stays, stays[1:], stays[2:]):
         ka, kc = _km(wd[qa]['coord'], wd[qb]['coord']), _km(wd[qb]['coord'], wd[qc]['coord'])
         why = 'far' if ka > limit_km and kc > limit_km else ('between' if qa == qc else None)
-        if why:
+        if why and not all(x['uid'] in read for x in ds):
             out.append([ds[0]['uid'], ds[0]['date'], ds[0]['from'][1], len(ds), why, wd[qa]['name'], wd[qc]['name'], round(min(ka, kc))])
     return out
 

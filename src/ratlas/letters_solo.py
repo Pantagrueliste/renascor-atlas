@@ -74,12 +74,15 @@ def align_documents(docs, ends):
     return d.set_index('doc_key')
 
 
-def page_rows(row_of_ent: dict, rows: list, curation: dict | None = None) -> dict:
-    """{(slug, entity_key): shown row of the page} from the rows of the atlas tables: audit corrections first, merged rows next."""
+def page_rows(row_of_ent: dict, rows: list, curation: dict | None = None, fresh: bool = True) -> dict:
+    """{(slug, entity_key): shown row of the page} from the rows of the atlas tables: audit corrections first, merged rows next.
+    ``fresh=False`` leaves out the places that had no point before the audit gave them one (``from_rows`` empty): the page built its arcs without them."""
     out = dict(row_of_ent)
     cur = curation or {}
     moved = {}
     for nr in cur.get('new_rows', []):
+        if not fresh and not nr.get('from_rows'):
+            continue
         for slug, key in nr.get('keys', []):
             moved[(slug, key)] = nr['into'] if nr.get('into') is not None else nr['row']
     for p in cur.get('plan', []):
@@ -91,6 +94,8 @@ def page_rows(row_of_ent: dict, rows: list, curation: dict | None = None) -> dic
                 out[k] = moved[k]
             else:
                 out.pop(k, None)
+    for k, r in moved.items():                                 # a place that had no point: it is in no row of the atlas tables
+        out.setdefault(k, r)
     lead = leaders(rows)
     return {k: lead[r] for k, r in out.items() if r in lead}
 
@@ -157,6 +162,45 @@ def check_edges(recs: list, D: dict, skip_slugs=()) -> dict:
     diff = {k for k in set(mine) | set(page) if mine.get(k, 0) != page.get(k, 0)}
     return {'page_letters': sum(page.values()), 'rebuilt_letters': sum(mine.values()), 'pairs_differing': len(diff),
             'letters_differing': sum(abs(mine.get(k, 0) - page.get(k, 0)) for k in diff)}
+
+
+def apply_arcs(D: dict, recs: list, shown: set, docs=None) -> tuple:
+    """Add to D['letters'] the letters with both places that the page does not draw yet (``shown``: doc keys already drawn): the letters one of
+    whose places had no point until the audit gave it one. Returns (lists, report) as ``apply``; keys ``n<i>``."""
+    sidx = {s: i for i, s in enumerate(D['slugs'])}
+    by = {}
+    for r in recs:
+        if r['status'] not in ('arc', 'same_place') or r['doc_key'] in shown or r['slug'] not in sidx or quarter(r['year']) is None:
+            continue
+        e = by.setdefault((r['from_row'], r['to_row'], sidx[r['slug']]), {'n': 0, 'q': [0] * 10, 'docs': []})
+        e['n'] += 1
+        e['q'][quarter(r['year'])] += 1
+        e['docs'].append(r['doc_key'])
+    old = {(e[0], e[1]): e for e in D['letters']}
+    lists, n = {}, 0
+
+    def s(v):
+        return v if isinstance(v, str) and v.strip() else None
+    for i, ((f, t, j), e) in enumerate(sorted(by.items())):
+        key = f'n{i}'
+        rws = []
+        for k in e['docs']:
+            d = docs.loc[k] if docs is not None and k in docs.index else None
+            y = d['year_from'] if d is not None else None
+            rws.append([(s(d['title']) if d is not None else None) or k, s(d['date']) if d is not None else None, int(y) if y is not None and y == y else None,
+                        (s(d['sender']) or s(d['author'])) if d is not None else None, s(d['addressee']) if d is not None else None, j, s(d['url']) if d is not None else None])
+        lists[key] = sorted(rws, key=lambda x: (x[2] if x[2] is not None else 9999, x[1] or '', x[0]))
+        ed = old.get((f, t))
+        if ed is None:
+            ed = old[(f, t)] = [f, t, [], []]
+            D['letters'].append(ed)
+        ed[2].append([j, e['q'], e['n']])
+        ed[2].sort(key=lambda c: -c[2])
+        ed[3].append(key)
+        n += e['n']
+    D['letters'].sort(key=lambda e: -sum(c[2] for c in e[2]))
+    D['lstats']['in_edges'] += n
+    return lists, {'letters': n, 'pairs': len(by)}
 
 
 def apply(D: dict, recs: list, docs=None) -> tuple:

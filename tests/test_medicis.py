@@ -20,7 +20,7 @@ WD = {'Q212420': {'name': 'Sens', 'coord': [48.197, 3.283], 'instance_of': ['Q48
 
 
 def test_letters_places_and_addressees():
-    docs, rep = M.read_letters(HTML, TABLE, WD)
+    docs, rep = M.read_letters(HTML, TABLE, dict(WD), {})
     by = {d['uid']: d for d in docs}
     assert [d['year'] for d in docs] == [1564, 1565, 1565, 1565, 1565] and by['640315.LCM10.SENS']['date'] == '1564-03-15' and by['650200.LCM02.SL']['date'] == '1565-02'
     assert by['640315.LCM10.SENS']['from'] == (212420, 'Sens') and by['640315.LCM10.SENS']['rs'] == [('personne-pouvoir', 'Monsieur de Rennes')]
@@ -58,3 +58,11 @@ def test_update_check_finds_new_and_changed_editions():
     now = {'a': line('a', '10', '100'), 'b': line('b', '6', '70'), 'c': line('c', '3', '30'), 'd': line('d', '', '')}      # d: an entry without texts in the corpus
     rep = U.compare(now, old)
     assert [r['renascor_id'] for r in rep['new']] == ['c'] and [r['renascor_id'] for r in rep['changed']] == ['b'] and rep['gone'] == ['gone']
+
+
+def test_decisions_by_hand_place_and_uncertain():
+    cur = {'650109.LCM02.NARB': {'action': 'place', 'qid': 'Q9', 'name': 'Elsewhere', 'lat': '44.0', 'lon': '1.0'}, '640315.LCM10.SENS': {'action': 'uncertain'}}
+    docs, rep = M.read_letters(HTML, TABLE, dict(WD), cur)
+    by = {d['uid']: d for d in docs}
+    assert by['650109.LCM02.NARB']['from'] == (9, 'Elsewhere') and by['650109.LCM02.NARB']['place_source'] == 'curation'
+    assert by['640315.LCM10.SENS']['from'] == (212420, 'Sens') and by['640315.LCM10.SENS']['title'].endswith(M.UNCERTAIN) and len(rep['decided_by_hand']) == 2

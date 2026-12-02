@@ -1,13 +1,13 @@
 {
  "note": "Audit des homonymes (23 oct. 2026). Lieux d'édition placés sur un homonyme : Sodom (Virginie-Occidentale) pour Sodome, Emmaus (Pennsylvanie), Troja (Prague) pour Troie, un QID de l'édition qui vise le mauvais lieu (Vésuve au Svalbard), ou notre géocodage par nom (Ladon dans le Loiret). Chaque entrée a été lue dans son contexte (origin : verdict = signalée par les détecteurs, rule_checked = touchée par une règle de garde, check = trouvée par le contrôle des valeurs aberrantes). Lu par ratlas.curation (reconcile build2, puis la page du globe). Les points du calque modèle sont corrigés dans data/model_layer_overrides.json.",
  "actions": {
-  "move": "le lieu prend le point donné (lat, lon, kind ; qid = l'élément du bon lieu, pour rejoindre son point). Lecture stricte : seulement si un identifiant de l'édition elle-même confirme ce point (même QID, ou point d'autorité à 30 km, 150 km pour une aire) ; sinon le lieu passe en lecture augmentée (source 'curated').",
+  "move": "le lieu prend le point donné (lat, lon, kind ; qid = l'élément du bon lieu, pour rejoindre son point). Lecture stricte : seulement si un identifiant de l'édition elle-même confirme ce point (même QID, ou point d'autorité à 30 km, 150 km pour une aire) ; sinon le lieu passe en lecture augmentée (source 'curated'). Un lieu balisé qui n'avait aucun point en reçoit un de la même façon (relecture des lieux non placés, 2 déc. 2026).",
   "unplace": "lieu réel mais incertain : plus de point, plus d'identifiant (les ids donnés menaient au mauvais lieu).",
   "not_a_place": "pas un lieu (nom commun, personne, adjectif) : plus de point ni d'identifiant.",
   "keep": "lu et juste : les règles de garde ne le retirent pas."
  },
  "counts": {
-  "move": 77,
+  "move": 223,
   "unplace": 39,
   "keep": 35,
   "not_a_place": 11
@@ -2552,6 +2552,2050 @@
     "lon": 2.6
    },
    "reason_fr": "Lettre de Grotius, 1643 : « les Lorrains sur la Meuzelle », entre la Franconie et le Luxembourg. C'est la Moselle, pas le ruisseau de l'Allier trouvé par le nom.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "corpus_corporum",
+   "entity_key": "surf:vianam",
+   "name": "Vianam",
+   "action": "move",
+   "lat": 51.986,
+   "lon": 5.095,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Lettres adressées à Nicolas Heinsius, qui vivait à Vianen près d'Utrecht. Lieu sans point jusqu'ici (Vianen) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc000440",
+   "name": "Werdenberg",
+   "action": "move",
+   "lat": 47.1774,
+   "lon": 9.463,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Bourg et comté de Werdenberg, cité avec Grabs, Sevelen et Wartau. Lieu sans point jusqu'ici (Werdenberg) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "map_of_early_modern_london",
+   "entity_key": "map_of_early_modern_london:SMIT1",
+   "name": "Smithfield",
+   "action": "move",
+   "lat": 51.5183,
+   "lon": -0.1012,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Le Smithfield de Londres, sans ambiguïté dans cette édition. Lieu sans point jusqu'ici (Smithfield, Londres) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "hearth_tax",
+   "entity_key": "surf:norwich @norfolk",
+   "name": "Norwich",
+   "action": "move",
+   "lat": 52.6278,
+   "lon": 1.2983,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Ville de Norwich, citée avec ses quartiers et paroisses. Lieu sans point jusqu'ici (Norwich) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc009859",
+   "name": "Schwamendingen",
+   "action": "move",
+   "lat": 47.4063,
+   "lon": 8.5724,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Village de Schwamendingen près de Zurich, cité avec Dübendorf. Lieu sans point jusqu'ici (Schwamendingen) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc009863",
+   "name": "Wiedikon",
+   "action": "move",
+   "lat": 47.362,
+   "lon": 8.515,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Wiedikon près de Zurich, cité avec Altstetten et Albisrieden. Lieu sans point jusqu'ici (Wiedikon) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "casebooks",
+   "entity_key": "casebooks:PLACE840",
+   "name": "Tyringhā",
+   "action": "move",
+   "lat": 52.1139,
+   "lon": -0.7456,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Tyringham, à côté de Great Linford ; le candidat est le bon. Lieu sans point jusqu'ici (Tyringham) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc000066",
+   "name": "Zürcher",
+   "action": "move",
+   "lat": 47.3667,
+   "lon": 8.55,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "« Zürcher » renvoie ici à la ville de Zurich, comme le montrent les contextes. Lieu sans point jusqu'ici (Zurich) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "casebooks",
+   "entity_key": "casebooks:PLACE796",
+   "name": "Saldon",
+   "action": "move",
+   "lat": 51.95,
+   "lon": -0.8,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "« Saldon Moursley », demeure des Fortescue à Salden près de Mursley. Lieu sans point jusqu'ici (Salden (Mursley)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc010875",
+   "name": "Wipkingen",
+   "action": "move",
+   "lat": 47.395,
+   "lon": 8.5253,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Wipkingen près de Zurich, cité avec Höngg. Lieu sans point jusqu'ici (Wipkingen) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "old_bailey",
+   "entity_key": "surf:tyburn",
+   "name": "Tyburn",
+   "action": "move",
+   "lat": 51.5133,
+   "lon": -0.1603,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Lieu des exécutions de Londres. Lieu sans point jusqu'ici (Tyburn, Londres) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc007931",
+   "name": "Cugie",
+   "action": "move",
+   "lat": 46.8148,
+   "lon": 6.8889,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Cugy dans la Broye fribourgeoise, cité avec Payerne, Surpierre et Vesin. Lieu sans point jusqu'ici (Cugy (Fribourg)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "old_bailey",
+   "entity_key": "surf:st giles s in the fields",
+   "name": "St. Giles's in the Fields",
+   "action": "move",
+   "lat": 51.5163,
+   "lon": -0.1241,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Paroisse londonienne de St Giles in the Fields. Lieu sans point jusqu'ici (St Giles in the Fields, Londres) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "epistemon_bvh",
+   "entity_key": "surf:romme",
+   "name": "Romme",
+   "action": "move",
+   "lat": 41.8931,
+   "lon": 12.4828,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "« Romme » est Rome (Colisée, palais, épitaphes). Lieu sans point jusqu'ici (Rome) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc009865",
+   "name": "Wollishofen",
+   "action": "move",
+   "lat": 47.3401,
+   "lon": 8.5313,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Wollishofen près de Zurich, cité avec Enge et Leimbach. Lieu sans point jusqu'ici (Wollishofen) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "casebooks",
+   "entity_key": "casebooks:PLACE340",
+   "name": "Blūnā",
+   "action": "move",
+   "lat": 52.1469,
+   "lon": -0.3218,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "« Blūhā / Blomham » est Blunham, dans le Bedfordshire. Lieu sans point jusqu'ici (Blunham) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "ckcc_epistolarium:lux",
+   "name": "Luxembourg",
+   "action": "move",
+   "lat": 49.75,
+   "lon": 6.1667,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Le duché de Luxembourg, traversé par les armées et les voyageurs. Lieu sans point jusqu'ici (Luxembourg (duché)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:casale",
+   "name": "Casale",
+   "action": "move",
+   "lat": 45.1334,
+   "lon": 8.4525,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Place forte de Casale, sur le Pô, assiégée pendant la guerre de Mantoue. Lieu sans point jusqu'ici (Casale Monferrato) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "old_bailey",
+   "entity_key": "surf:st giles in the fields",
+   "name": "St. Giles in the Fields",
+   "action": "move",
+   "lat": 51.5163,
+   "lon": -0.1241,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Paroisse londonienne de St Giles in the Fields. Lieu sans point jusqu'ici (St Giles in the Fields, Londres) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc010356",
+   "name": "Rieden",
+   "action": "move",
+   "lat": 47.374,
+   "lon": 8.4901,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "« Rieden » cité avec Altstetten et Wiedikon : c'est Albisrieden près de Zurich. Lieu sans point jusqu'ici (Albisrieden) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:galliis",
+   "name": "Galliis",
+   "action": "move",
+   "lat": 46.0,
+   "lon": 2.0,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "« in Galliis » veut dire en France. Lieu sans point jusqu'ici (France) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:la motte",
+   "name": "La Motte",
+   "action": "move",
+   "lat": 48.2114,
+   "lon": 5.6856,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Forteresse lorraine de La Mothe, assiégée par les Français, comme le disent les notes. Lieu sans point jusqu'ici (La Mothe-en-Bassigny) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc001060",
+   "name": "Frybourg",
+   "action": "move",
+   "lat": 46.8024,
+   "lon": 7.1513,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Fribourg en Suisse, cité avec Payerne, Berne et Lausanne. Lieu sans point jusqu'ici (Fribourg (Suisse)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc010816",
+   "name": "Unterstrass",
+   "action": "move",
+   "lat": 47.3953,
+   "lon": 8.5372,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "« an der Underen Straß », commune aux portes de Zurich. Lieu sans point jusqu'ici (Unterstrass (Zurich)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "ckcc_epistolarium:white901",
+   "name": "Whitehall",
+   "action": "move",
+   "lat": 51.505,
+   "lon": -0.125,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Lettres datées « A Whitehall », le palais royal de Londres ; le candidat du Sussex est faux. Lieu sans point jusqu'ici (Whitehall, Londres) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc007935",
+   "name": "Favernach",
+   "action": "move",
+   "lat": 46.7277,
+   "lon": 7.0663,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "« Favernach » est le nom allemand de Farvagny, écrit aussi « Farvagnye » dans les contextes. Lieu sans point jusqu'ici (Farvagny) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc007562",
+   "name": "Grossmünster",
+   "action": "move",
+   "lat": 47.3702,
+   "lon": 8.544,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "L'église et le chapitre du Grossmünster à Zurich. Lieu sans point jusqu'ici (Grossmünster, Zurich) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "sozinianische_briefwechsel",
+   "entity_key": "sozinianische_briefwechsel:ucx_lgx_12b",
+   "name": "Neuburg",
+   "action": "move",
+   "lat": 48.733,
+   "lon": 11.183,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "« Neoburgo Ratisbonam », envoyé du Palatinat-Neubourg : Neuburg sur le Danube. Lieu sans point jusqu'ici (Neuburg an der Donau) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "casebooks",
+   "entity_key": "casebooks:PLACE397",
+   "name": "Gravenest",
+   "action": "move",
+   "lat": 52.0078,
+   "lon": -0.381,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "« Gravenest / Gravenhurste », dans le Bedfordshire. Lieu sans point jusqu'ici (Gravenhurst) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:mosellam",
+   "name": "Mosellam",
+   "action": "move",
+   "lat": 50.3638,
+   "lon": 7.6,
+   "kind": "n",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Les lettres parlent de la Moselle avec le Rhin, la Sarre et Saint-Avold ; le point proposé est bien sur la rivière. Lieu sans point jusqu'ici (Moselle (rivière)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "map_of_early_modern_london",
+   "entity_key": "map_of_early_modern_london:STMA47",
+   "name": "St. Mary Le Bow",
+   "action": "move",
+   "lat": 51.5135,
+   "lon": -0.0932,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Église et paroisse de Bow sur Cheapside, citée avec Bow Lane et Cheapside. Lieu sans point jusqu'ici (St Mary-le-Bow, Londres) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "paesi_novamente",
+   "entity_key": "paesi_novamente:hispaniola",
+   "name": "Hispaniola",
+   "action": "move",
+   "lat": 19.0,
+   "lon": -71.0,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Île d'Hispaniola des récits de Colomb ; le point proposé est correct, loin des autres lieux car c'est un récit de voyage. Lieu sans point jusqu'ici (Hispaniola) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc008707",
+   "name": "Fluntern",
+   "action": "move",
+   "lat": 47.3801,
+   "lon": 8.5613,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Commune voisine de Zurich citée avec Hottingen et Oberstrass ; le point proposé est juste. Lieu sans point jusqu'ici (Fluntern (Zurich)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc010892",
+   "name": "Zürichberg",
+   "action": "move",
+   "lat": 47.3857,
+   "lon": 8.5669,
+   "kind": "n",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Colline boisée au-dessus de Zurich, citée avec l'Adlisberg ; le point proposé est juste. Lieu sans point jusqu'ici (Zürichberg) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "map_of_early_modern_london",
+   "entity_key": "map_of_early_modern_london:KNIG1",
+   "name": "Knightrider Street",
+   "action": "move",
+   "lat": 51.5124,
+   "lon": -0.0997,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Rue de la Cité de Londres ; le point proposé (Doctors' Commons) est sur cette rue. Lieu sans point jusqu'ici (Knightrider Street, Londres) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "map_of_early_modern_london",
+   "entity_key": "map_of_early_modern_london:GRAC1",
+   "name": "Gracechurch Street",
+   "action": "move",
+   "lat": 51.5122,
+   "lon": -0.0852,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "« Gracious Street » est Gracechurch Street ; le point proposé est sur cette rue. Lieu sans point jusqu'ici (Gracechurch Street, Londres) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc008073",
+   "name": "Mattran",
+   "action": "move",
+   "lat": 46.7839,
+   "lon": 7.091,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Village fribourgeois cité avec Avry-sur-Matran et Moncor ; le point proposé est juste. Lieu sans point jusqu'ici (Matran) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc007983",
+   "name": "Norea",
+   "action": "move",
+   "lat": 46.8015,
+   "lon": 7.0278,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Village fribourgeois (Noreya, Noreyaz) proche de Montagny ; le point proposé est juste. Lieu sans point jusqu'ici (Noréaz) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "tagebuecher_christian_ii_anhalt",
+   "entity_key": "tagebuecher_christian_ii_anhalt:grossalsleben_amt",
+   "name": "Großalsleben, Amt",
+   "action": "move",
+   "lat": 51.9806,
+   "lon": 11.2256,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Bailliage anhaltin de Großalsleben, cité avec Gernrode ; le point proposé est juste. Lieu sans point jusqu'ici (Großalsleben) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "epistemon_bvh",
+   "entity_key": "surf:thrace",
+   "name": "Thrace",
+   "action": "move",
+   "lat": 42.0,
+   "lon": 26.0,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Région antique de Thrace dans des traductions d'historiens grecs ; le point proposé convient. Lieu sans point jusqu'ici (Thrace) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "casebooks",
+   "entity_key": "casebooks:PLACE332",
+   "name": "Bydnā",
+   "action": "move",
+   "lat": 52.1385,
+   "lon": -0.5069,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "« Bydnam » est Biddenham près de Bedford, où vivait la famille Butler ; le point proposé est juste. Lieu sans point jusqu'ici (Biddenham) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:costance",
+   "name": "Costance",
+   "action": "move",
+   "lat": 47.663,
+   "lon": 9.175,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Ville et lac de Constance, cités avec Zurich et les Grisons ; le point proposé est juste. Lieu sans point jusqu'ici (Constance (Konstanz)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "epistemon_bvh",
+   "entity_key": "surf:sparte",
+   "name": "Sparte",
+   "action": "move",
+   "lat": 37.0733,
+   "lon": 22.4297,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Sparte antique ; le point proposé est juste. Lieu sans point jusqu'ici (Sparte) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc000362",
+   "name": "Grüningen",
+   "action": "move",
+   "lat": 47.2814,
+   "lon": 8.7592,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Bailliage zurichois de Grüningen, cité avec Kyburg et Greifensee ; le point proposé est juste. Lieu sans point jusqu'ici (Grüningen (Zurich)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc005824",
+   "name": "Morat",
+   "action": "move",
+   "lat": 46.9283,
+   "lon": 7.1171,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Morat, ville voisine de Fribourg ; le point proposé est juste. Lieu sans point jusqu'ici (Morat (Murten)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc000198",
+   "name": "Buchs",
+   "action": "move",
+   "lat": 47.1674,
+   "lon": 9.4779,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Buchs dans le Werdenberg, cité avec Sevelen, Grabs et Vaduz ; le point proposé est juste. Lieu sans point jusqu'ici (Buchs (Saint-Gall)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "paesi_novamente",
+   "entity_key": "paesi_novamente:kodungallur",
+   "name": "Kodungallur",
+   "action": "move",
+   "lat": 10.2326,
+   "lon": 76.1951,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Cranganore sur la côte de Malabar ; le point proposé est juste. Lieu sans point jusqu'ici (Kodungallur (Cranganore)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "map_of_early_modern_london",
+   "entity_key": "map_of_early_modern_london:mol:BRIT1",
+   "name": "Britaine",
+   "action": "move",
+   "lat": 54.7584,
+   "lon": -2.6953,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "« Great Brittaine / Britannia » désigne la Grande-Bretagne. Lieu sans point jusqu'ici (Grande-Bretagne) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc000016",
+   "name": "Werdenberg",
+   "action": "move",
+   "lat": 47.1774,
+   "lon": 9.463,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Ville et comté de Werdenberg, cités avec Grabs et Sevelen ; le point proposé est juste. Lieu sans point jusqu'ici (Werdenberg) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc007893",
+   "name": "Mides",
+   "action": "move",
+   "lat": 46.7692,
+   "lon": 6.9502,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Village fribourgeois cité avec Torny ; le point proposé est juste. Lieu sans point jusqu'ici (Middes) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc000951",
+   "name": "Lientz",
+   "action": "move",
+   "lat": 47.2773,
+   "lon": 9.5163,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Lienz dans la vallée du Rhin saint-galloise, liée à la seigneurie de Sax ; le point proposé est juste. Lieu sans point jusqu'ici (Lienz (Rheintal)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "paesi_novamente",
+   "entity_key": "paesi_novamente:khambhat",
+   "name": "Khambhat",
+   "action": "move",
+   "lat": 22.3174,
+   "lon": 72.6192,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Cambay au Gujarat, port des récits portugais ; le point proposé est juste. Lieu sans point jusqu'ici (Khambhat (Cambay)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:meti",
+   "name": "Meti",
+   "action": "move",
+   "lat": 49.116,
+   "lon": 6.173,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "« Meti et Nanciaci » : Metz, citée avec Nancy ; le point proposé est juste. Lieu sans point jusqu'ici (Metz) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc000389",
+   "name": "Haag",
+   "action": "move",
+   "lat": 47.2099,
+   "lon": 9.4893,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Haag dans la seigneurie de Sax, cité avec Salez et Sennwald ; le point proposé est juste. Lieu sans point jusqu'ici (Haag (Rheintal)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:saxen",
+   "name": "Saxen",
+   "action": "move",
+   "lat": 51.0,
+   "lon": 13.25,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "« Saxen » est la Saxe (électorat) dans les nouvelles de guerre ; le point proposé convient. Lieu sans point jusqu'ici (Saxe) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "old_bailey",
+   "entity_key": "surf:white chappel",
+   "name": "White-Chappel",
+   "action": "move",
+   "lat": 51.5138,
+   "lon": -0.0658,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Paroisse de Whitechapel à l’est de Londres, cohérente avec Stepney et les autres lieux des procès. Lieu sans point jusqu'ici (Whitechapel) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc007603",
+   "name": "Avenche",
+   "action": "move",
+   "lat": 46.88,
+   "lon": 7.0407,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Avenches (Wiflisburg en allemand), tout près de la médiane des documents fribourgeois. Lieu sans point jusqu'ici (Avenches) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc000085",
+   "name": "Einsidlen",
+   "action": "move",
+   "lat": 47.1285,
+   "lon": 8.7474,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Abbaye et lieu de pèlerinage d’Einsiedeln (Notre-Dame des Ermites), nommés dans les contextes. Lieu sans point jusqu'ici (Einsiedeln) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "epistemon_bvh",
+   "entity_key": "surf:arcadie",
+   "name": "Arcadie",
+   "action": "move",
+   "lat": 37.5833,
+   "lon": 22.25,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Région grecque de l’Arcadie (Orchomène dans le contexte), cohérente avec la médiane en Grèce. Lieu sans point jusqu'ici (Arcadie) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc007934",
+   "name": "Mignieres",
+   "action": "move",
+   "lat": 46.7853,
+   "lon": 6.8861,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Village fribourgeois de Ménières, voisin de Surpierre, Granges et Payerne cités dans les mêmes documents. Lieu sans point jusqu'ici (Ménières) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:arragon",
+   "name": "Arragon",
+   "action": "move",
+   "lat": 41.5,
+   "lon": -0.6667,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Royaume d’Aragon, cité avec la Catalogne et Valence. Lieu sans point jusqu'ici (Aragon) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "corpus_corporum",
+   "entity_key": "surf:paderbornensis",
+   "name": "PADERBORNENSIS",
+   "action": "move",
+   "lat": 51.7167,
+   "lon": 8.7667,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "« Dioecesis Paderbornensis » : diocèse de Paderborn ; la médiane à Rome vient des autres lieux du recueil, pas du sens du nom. Lieu sans point jusqu'ici (Paderborn) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "dipko_schwarzenhorn_1649",
+   "entity_key": "dipko_schwarzenhorn_1649:ungarn",
+   "name": "Hungarn",
+   "action": "move",
+   "lat": 47.0,
+   "lon": 20.0,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Royaume de Hongrie, dans le titre de l’empereur et sur la route de Vienne à Constantinople. Lieu sans point jusqu'ici (Hongrie) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "elan_crenum",
+   "entity_key": "elan_crenum:rome",
+   "name": "Romme",
+   "action": "move",
+   "lat": 41.8931,
+   "lon": 12.4828,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Graphie ancienne de Rome (l’Église de Rome, Romulus fondateur de Rome). Lieu sans point jusqu'ici (Rome) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc005950",
+   "name": "Vallangin",
+   "action": "move",
+   "lat": 47.0167,
+   "lon": 6.9,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Comté de Valangin, toujours associé à Neuchâtel dans les contextes. Lieu sans point jusqu'ici (Valangin) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "old_bailey",
+   "entity_key": "surf:st clement danes",
+   "name": "St. Clement Danes",
+   "action": "move",
+   "lat": 51.513,
+   "lon": -0.1163,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Paroisse londonienne de St Clement Danes, sur le Strand. Lieu sans point jusqu'ici (St Clement Danes) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc007626",
+   "name": "Gyffers",
+   "action": "move",
+   "lat": 46.7623,
+   "lon": 7.2085,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Giffers (Chevrilles) près de Tentlingen, en Singine fribourgeoise. Lieu sans point jusqu'ici (Giffers) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:genuam",
+   "name": "Genuam",
+   "action": "move",
+   "lat": 44.4048,
+   "lon": 8.9444,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Gênes, sur la route maritime depuis Marseille citée dans le contexte. Lieu sans point jusqu'ici (Gênes) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "map_of_early_modern_london",
+   "entity_key": "map_of_early_modern_london:OLDF1",
+   "name": "Old Fish Street",
+   "action": "move",
+   "lat": 51.5122,
+   "lon": -0.0978,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Rue de la Cité de Londres ; le point de la paroisse St Mary Magdalen Old Fish Street tombe dans cette rue. Lieu sans point jusqu'ici (Old Fish Street) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc007647",
+   "name": "Romond",
+   "action": "move",
+   "lat": 46.6965,
+   "lon": 6.919,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Romont (canton de Fribourg), proche de Lucens et de la médiane. Lieu sans point jusqu'ici (Romont) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc007660",
+   "name": "La Roche",
+   "action": "move",
+   "lat": 46.6962,
+   "lon": 7.1372,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "La Roche en Gruyère (« von der Flü » en allemand), proche de la médiane fribourgeoise. Lieu sans point jusqu'ici (La Roche (Fribourg)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:grol",
+   "name": "Grol",
+   "action": "move",
+   "lat": 52.05,
+   "lon": 6.6167,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Grol est l’ancien nom de Groenlo, assiégée et prise en 1627. Lieu sans point jusqu'ici (Groenlo) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:pomeren",
+   "name": "Pomeren",
+   "action": "move",
+   "lat": 53.6667,
+   "lon": 15.0,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Poméranie, citée avec le Mecklembourg comme quartier d’hiver des armées. Lieu sans point jusqu'ici (Poméranie) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc005781",
+   "name": "Lausannensi",
+   "action": "move",
+   "lat": 46.516,
+   "lon": 6.6328,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "« In diocesi Lausannensi » : le diocèse de Lausanne. Lieu sans point jusqu'ici (Lausanne) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "hearth_tax",
+   "entity_key": "surf:king s lynn @norfolk",
+   "name": "King's Lynn",
+   "action": "move",
+   "lat": 52.7522,
+   "lon": 0.3948,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "King’s Lynn dans le Norfolk, avec ses quartiers (Chequer, Paradise). Lieu sans point jusqu'ici (King's Lynn) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc008099",
+   "name": "Viviaco",
+   "action": "move",
+   "lat": 46.463,
+   "lon": 6.8434,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Viviacum est le nom latin de Vevey (« Vivey »), proche de Blonay et Corsier. Lieu sans point jusqu'ici (Vevey) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "paesi_novamente",
+   "entity_key": "paesi_novamente:malindi",
+   "name": "Malindi",
+   "action": "move",
+   "lat": -3.218,
+   "lon": 40.1169,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Escale des Portugais sur la côte d’Afrique orientale vers l’Inde ; le point est loin de la médiane, ce qui est normal pour un récit de voyage. Lieu sans point jusqu'ici (Malindi) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc010574",
+   "name": "Oberstrass",
+   "action": "move",
+   "lat": 47.3892,
+   "lon": 8.5504,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Ancienne commune d’Oberstrass aux portes de Zurich, citée avec Unterstrass, Fluntern et Hottingen. Lieu sans point jusqu'ici (Oberstrass (Zurich)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:parisios",
+   "name": "Parisios",
+   "action": "move",
+   "lat": 48.86,
+   "lon": 2.3444,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "« Parisios » : Paris en latin. Lieu sans point jusqu'ici (Paris) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "map_of_early_modern_london",
+   "entity_key": "map_of_early_modern_london:STPA6",
+   "name": "St. Paul’s Cross",
+   "action": "move",
+   "lat": 51.514,
+   "lon": -0.0978,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Chaire en plein air du cimetière de Saint-Paul à Londres. Lieu sans point jusqu'ici (St Paul's Cross) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "map_of_early_modern_london",
+   "entity_key": "map_of_early_modern_london:OLDC1",
+   "name": "Old Change",
+   "action": "move",
+   "lat": 51.5133,
+   "lon": -0.0965,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Rue de la Cité de Londres à l’est de Saint-Paul ; le point de la paroisse St Augustine Old Change s’y trouve. Lieu sans point jusqu'ici (Old Change) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc011172",
+   "name": "Nefftenbach",
+   "action": "move",
+   "lat": 47.5276,
+   "lon": 8.6649,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Neftenbach près de Winterthur, cité avec Hettlingen et Andelfingen. Lieu sans point jusqu'ici (Neftenbach) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "casebooks",
+   "entity_key": "casebooks:PLACE808",
+   "name": "Slapton",
+   "action": "move",
+   "lat": 51.8778,
+   "lon": -0.6441,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Le contexte dit « deux milles après Leighton » : c’est le Slapton du Buckinghamshire. Lieu sans point jusqu'ici (Slapton (Buckinghamshire)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc008882",
+   "name": "Oberwinterthur",
+   "action": "move",
+   "lat": 47.5079,
+   "lon": 8.7604,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Les documents parlent de Winterthur, Kyburg et Hettlingen ; le candidat est le bon. Lieu sans point jusqu'ici (Oberwinterthur) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc006124",
+   "name": "Forstegg",
+   "action": "move",
+   "lat": 47.2498,
+   "lon": 9.4977,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Château de Forstegg près de Salez et Sennwald, au milieu des lieux cités. Lieu sans point jusqu'ici (Schloss Forstegg) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:mosel",
+   "name": "Mosel",
+   "action": "move",
+   "lat": 47.8894,
+   "lon": 6.8928,
+   "kind": "n",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Rivière Moselle sans équivoque ; le point du candidat est à la source, loin du théâtre des opérations. Lieu sans point jusqu'ici (Moselle) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "betamasaheft_geez",
+   "entity_key": "betamasaheft_geez:LOC6569",
+   "name": "Tǝgrāy",
+   "action": "move",
+   "lat": 14.1667,
+   "lon": 38.8333,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Région du Tigré en Éthiopie, citée avec le Godjam et le Choa. Lieu sans point jusqu'ici (Tigré) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "dipko_schwarzenhorn_1649",
+   "entity_key": "dipko_schwarzenhorn_1649:siebenb",
+   "name": "Sibenbürgen",
+   "action": "move",
+   "lat": 46.7667,
+   "lon": 23.5833,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Principauté de Transylvanie, sans équivoque dans ce rapport d'ambassade. Lieu sans point jusqu'ici (Transylvanie) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "casebooks",
+   "entity_key": "casebooks:PLACE42",
+   "name": "bishops gat stret",
+   "action": "move",
+   "lat": 51.5174,
+   "lon": -0.0811,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Rue de Londres où vivent des patients de Forman. Lieu sans point jusqu'ici (Bishopsgate Street) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:mase",
+   "name": "Mase",
+   "action": "move",
+   "lat": 47.9744,
+   "lon": 5.6335,
+   "kind": "n",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Fleuve Meuse sans équivoque ; le point du candidat est à la source, loin des lieux néerlandais cités. Lieu sans point jusqu'ici (Meuse) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "dipko_schwarzenhorn_1649",
+   "entity_key": "dipko_schwarzenhorn_1649:donau",
+   "name": "Thonaw",
+   "action": "move",
+   "lat": 45.2219,
+   "lon": 29.7433,
+   "kind": "n",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Fleuve Danube sans équivoque ; le point du candidat est à l'embouchure, loin de Bude et Belgrade. Lieu sans point jusqu'ici (Danube) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc000980",
+   "name": "Toͤß",
+   "action": "move",
+   "lat": 47.4789,
+   "lon": 8.7021,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Couvent et village de Töss près de Winterthur. Lieu sans point jusqu'ici (Töss) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "map_of_early_modern_london",
+   "entity_key": "map_of_early_modern_london:LOTH1",
+   "name": "Lothbury",
+   "action": "move",
+   "lat": 51.5147,
+   "lon": -0.0891,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Rue de Londres décrite par Stow ; le point de la paroisse St Margaret Lothbury est sur cette rue. Lieu sans point jusqu'ici (Lothbury) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "celt",
+   "entity_key": "surf:ard macha",
+   "name": "Ard Macha",
+   "action": "move",
+   "lat": 54.35,
+   "lon": -6.6667,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Nom irlandais d'Armagh. Lieu sans point jusqu'ici (Armagh) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:fontem bellaqueum",
+   "name": "Fontem Bellaqueum",
+   "action": "move",
+   "lat": 48.4089,
+   "lon": 2.7017,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Nom latin de Fontainebleau, résidence du roi. Lieu sans point jusqu'ici (Fontainebleau) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "map_of_early_modern_london",
+   "entity_key": "map_of_early_modern_london:BUCK1",
+   "name": "Bucklersbury",
+   "action": "move",
+   "lat": 51.513,
+   "lon": -0.0904,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Rue de Londres dans le quartier de Cheap. Lieu sans point jusqu'ici (Bucklersbury) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "map_of_early_modern_london",
+   "entity_key": "map_of_early_modern_london:CHAN1",
+   "name": "Chancery Lane",
+   "action": "move",
+   "lat": 51.5161,
+   "lon": -0.112,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Rue de Londres entre Holborn et Fleet Street. Lieu sans point jusqu'ici (Chancery Lane) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "map_of_early_modern_london",
+   "entity_key": "map_of_early_modern_london:ALDE4",
+   "name": "Aldersgate Street",
+   "action": "move",
+   "lat": 51.5187,
+   "lon": -0.0971,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Rue de Londres au nord d'Aldersgate. Lieu sans point jusqu'ici (Aldersgate Street) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "reed",
+   "entity_key": "reed:226221",
+   "name": "St Saviour",
+   "action": "move",
+   "lat": 51.5047,
+   "lon": -0.0938,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Paroisse Saint-Sauveur de Southwark, dite explicitement dans les extraits. Lieu sans point jusqu'ici (St Saviour, Southwark) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc005708",
+   "name": "Gruyere",
+   "action": "move",
+   "lat": 46.5834,
+   "lon": 7.0821,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Gruyères (Greyerz) dans le canton de Fribourg, au milieu des lieux cités. Lieu sans point jusqu'ici (Gruyères) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc007982",
+   "name": "S. Wolffgang",
+   "action": "move",
+   "lat": 46.831,
+   "lon": 7.1869,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Hameau de St. Wolfgang près de Guin (Düdingen), cité avec ce lieu. Lieu sans point jusqu'ici (St. Wolfgang) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "map_of_early_modern_london",
+   "entity_key": "map_of_early_modern_london:FRID1",
+   "name": "Friday Street",
+   "action": "move",
+   "lat": 51.5138,
+   "lon": -0.0955,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Rue de Londres ; le point de la paroisse St Matthew Friday Street est sur cette rue. Lieu sans point jusqu'ici (Friday Street) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:ruelle",
+   "name": "Ruelle",
+   "action": "move",
+   "lat": 48.8778,
+   "lon": 2.1883,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Rueil, résidence de Richelieu puis de la duchesse d'Aiguillon. Lieu sans point jusqu'ici (Rueil-Malmaison) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "corpus_corporum",
+   "entity_key": "surf:coloniam",
+   "name": "Coloniam",
+   "action": "move",
+   "lat": 50.9333,
+   "lon": 6.95,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Nom latin de Cologne (ville des Ubiens, lettres à Cassander). Lieu sans point jusqu'ici (Cologne) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "elan_crenum",
+   "entity_key": "elan_crenum:espagne",
+   "name": "Espaigne",
+   "action": "move",
+   "lat": 40.2,
+   "lon": -3.5,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Forme ancienne d'Espagne. Lieu sans point jusqu'ici (Espagne) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "old_bailey",
+   "entity_key": "surf:whitechappel",
+   "name": "Whitechappel",
+   "action": "move",
+   "lat": 51.5138,
+   "lon": -0.0658,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Paroisse de Whitechapel à l'est de Londres. Lieu sans point jusqu'ici (Whitechapel) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "elan_crenum",
+   "entity_key": "elan_crenum:germanie",
+   "name": "Germanye",
+   "action": "move",
+   "lat": 51.5,
+   "lon": 10.5,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Germanie, citée avec la France et l'Italie. Lieu sans point jusqu'ici (Allemagne) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "map_of_early_modern_london",
+   "entity_key": "map_of_early_modern_london:LOND2",
+   "name": "London Stone",
+   "action": "move",
+   "lat": 51.5117,
+   "lon": -0.0892,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Pierre de Londres dans Cannon Street, à côté de l'église St Swithin du candidat. Lieu sans point jusqu'ici (London Stone) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "cidtc",
+   "entity_key": "cidtc:pl564",
+   "name": "Aphrica",
+   "action": "move",
+   "lat": 5.0,
+   "lon": 20.0,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Graphie latine d'Afrique. Lieu sans point jusqu'ici (Afrique) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "elan_crenum",
+   "entity_key": "surf:bourgongne",
+   "name": "Bourgongne",
+   "action": "move",
+   "lat": 47.25,
+   "lon": 4.1667,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Forme ancienne de Bourgogne. Lieu sans point jusqu'ici (Bourgogne) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:maes",
+   "name": "Maes",
+   "action": "move",
+   "lat": 51.7128,
+   "lon": 4.8345,
+   "kind": "n",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Fleuve Meuse dans sa partie néerlandaise. Lieu sans point jusqu'ici (Meuse) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "ckcc_epistolarium:slees001",
+   "name": "Sleswik",
+   "action": "move",
+   "lat": 54.5142,
+   "lon": 9.5524,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Lettres écrites entre Hambourg, Flensbourg et Copenhague : c'est la ville de Schleswig. Lieu sans point jusqu'ici (Schleswig) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "old_bailey",
+   "entity_key": "surf:st giles cripplegate",
+   "name": "St. Giles Cripplegate",
+   "action": "move",
+   "lat": 51.5187,
+   "lon": -0.0938,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Paroisse londonienne nommée telle quelle dans les procès. Lieu sans point jusqu'ici (St Giles Cripplegate (Londres)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:jorck",
+   "name": "Jorck",
+   "action": "move",
+   "lat": 53.9576,
+   "lon": -1.0827,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Siège de York par les Écossais et le Parlement en 1644. Lieu sans point jusqu'ici (York) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:mindae",
+   "name": "Mindae",
+   "action": "move",
+   "lat": 52.29,
+   "lon": 8.922,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Lettres datées « Mindae ad Visurgim » (sur la Weser) en 1643. Lieu sans point jusqu'ici (Minden) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "dipko_schwarzenhorn_1649",
+   "entity_key": "dipko_schwarzenhorn_1649:darda",
+   "name": "Dardanelli",
+   "action": "move",
+   "lat": 40.1555,
+   "lon": 26.4127,
+   "kind": "n",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Détroit de l'Hellespont bloqué par les Vénitiens ; le candidat est au bon endroit. Lieu sans point jusqu'ici (Dardanelles (Çanakkale)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:staden",
+   "name": "Staden",
+   "action": "move",
+   "lat": 53.599,
+   "lon": 9.474,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Citée avec Hambourg, Lübeck, Brême et l'archevêque de Brême : c'est Stade sur l'Elbe, pas Staden en Flandre. Lieu sans point jusqu'ici (Stade) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "casebooks",
+   "entity_key": "casebooks:PLACE978",
+   "name": "Avelin",
+   "action": "move",
+   "lat": 51.4999,
+   "lon": 0.2517,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Le texte dit « Avelyn in Essex ». Lieu sans point jusqu'ici (Aveley) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "map_of_early_modern_london",
+   "entity_key": "map_of_early_modern_london:MARK1",
+   "name": "Mark Lane",
+   "action": "move",
+   "lat": 51.5107,
+   "lon": -0.0803,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Rue de Londres (Marte Lane) près de Fenchurch Street. Lieu sans point jusqu'ici (Mark Lane (Londres)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc007846",
+   "name": "Ria",
+   "action": "move",
+   "lat": 46.6422,
+   "lon": 7.0618,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Graphie « Ryaz » et voisinage de Marsens en Gruyère. Lieu sans point jusqu'ici (Riaz) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc007851",
+   "name": "Chastel",
+   "action": "move",
+   "lat": 46.5269,
+   "lon": 6.9008,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Les contextes disent « Chastel St Denys », près de Blonay. Lieu sans point jusqu'ici (Châtel-Saint-Denis) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "map_of_early_modern_london",
+   "entity_key": "map_of_early_modern_london:STRA9",
+   "name": "The Strand",
+   "action": "move",
+   "lat": 51.5113,
+   "lon": -0.1192,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Rue de Londres près du Savoy et de St Clement. Lieu sans point jusqu'ici (The Strand (Londres)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc000972",
+   "name": "Lutzern",
+   "action": "move",
+   "lat": 47.0505,
+   "lon": 8.3064,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Lucerne, citée avec Zurich, Schwyz et Glaris. Lieu sans point jusqu'ici (Luzern) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "epistemon_bvh",
+   "entity_key": "surf:espaigne",
+   "name": "Espaigne",
+   "action": "move",
+   "lat": 40.2,
+   "lon": -3.5,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Graphie ancienne d'Espagne. Lieu sans point jusqu'ici (Espagne) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "epistemon_bvh",
+   "entity_key": "surf:loir",
+   "name": "Loir",
+   "action": "move",
+   "lat": 47.5576,
+   "lon": -0.5265,
+   "kind": "n",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Rivière chantée par Ronsard avec la Sarthe et la Maine ; loin du point médian mais sans ambiguïté. Lieu sans point jusqu'ici (Loir (rivière)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc006197",
+   "name": "Vadutz",
+   "action": "move",
+   "lat": 47.1415,
+   "lon": 9.5215,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Seigneurie voisine de Werdenberg, sur le Rhin. Lieu sans point jusqu'ici (Vaduz) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:castille",
+   "name": "Castille",
+   "action": "move",
+   "lat": 42.35,
+   "lon": -3.8167,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Région d'Espagne, citée avec le Portugal et la Catalogne. Lieu sans point jusqu'ici (Castille) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc007625",
+   "name": "Nossikon",
+   "action": "move",
+   "lat": 47.3409,
+   "lon": 8.7256,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Tribunal libre de Nossikon, près d'Uster et de Greifensee. Lieu sans point jusqu'ici (Nossikon (Uster)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:oostzee",
+   "name": "Oostzee",
+   "action": "move",
+   "lat": 56.0,
+   "lon": 18.0,
+   "kind": "n",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Nom néerlandais de la Baltique. Lieu sans point jusqu'ici (Mer Baltique) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:sont",
+   "name": "Sont",
+   "action": "move",
+   "lat": 55.7998,
+   "lon": 12.7475,
+   "kind": "n",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Le détroit du Sund, entre Danemark et Suède. Lieu sans point jusqu'ici (Øresund) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "elan_crenum",
+   "entity_key": "elan_crenum:bourgogne",
+   "name": "Bourgongne",
+   "action": "move",
+   "lat": 47.25,
+   "lon": 4.1667,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Chalon-sur-Saône « en Bourgongne ». Lieu sans point jusqu'ici (Bourgogne) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc008180",
+   "name": "Mustruaci",
+   "action": "move",
+   "lat": 46.433,
+   "lon": 6.9114,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Graphie « Mutruz », près de Blonay et Brent. Lieu sans point jusqu'ici (Montreux) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "map_of_early_modern_london",
+   "entity_key": "map_of_early_modern_london:OLDB1",
+   "name": "Old Bailey",
+   "action": "move",
+   "lat": 51.5158,
+   "lon": -0.1019,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Rue de Londres près de Newgate et St Sepulchre. Lieu sans point jusqu'ici (Old Bailey (Londres)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "epistemon_bvh",
+   "entity_key": "surf:motye",
+   "name": "Motye",
+   "action": "move",
+   "lat": 37.866,
+   "lon": 12.45,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Ville de Sicile assiégée par Denys de Syracuse. Lieu sans point jusqu'ici (Mozia (Motyé)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc008815",
+   "name": "Hegnau",
+   "action": "move",
+   "lat": 47.3923,
+   "lon": 8.6699,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Village de la seigneurie de Greifensee. Lieu sans point jusqu'ici (Hegnau) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc010598",
+   "name": "Oerlikon",
+   "action": "move",
+   "lat": 47.4082,
+   "lon": 8.5426,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Village près de Schwamendingen et Seebach. Lieu sans point jusqu'ici (Oerlikon) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc008760",
+   "name": "Gruͦeningan",
+   "action": "move",
+   "lat": 47.2814,
+   "lon": 8.7592,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Siège du tribunal de la seigneurie zurichoise de Grüningen. Lieu sans point jusqu'ici (Grüningen) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc009823",
+   "name": "Lentignye",
+   "action": "move",
+   "lat": 46.7611,
+   "lon": 7.0029,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Village fribourgeois voisin de Corserey. Lieu sans point jusqu'ici (Lentigny) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "cidtc",
+   "entity_key": "cidtc:pl729",
+   "name": "Castiliae",
+   "action": "move",
+   "lat": 41.6667,
+   "lon": -4.25,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Castille, dans les lettres écrites d'Espagne (Valladolid). Lieu sans point jusqu'ici (Castille) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "casebooks",
+   "entity_key": "casebooks:PLACE838",
+   "name": "Turson",
+   "action": "move",
+   "lat": 52.0348,
+   "lon": -1.1246,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "« Tursone … by Brackly », au bord du Buckinghamshire. Lieu sans point jusqu'ici (Turweston) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "epistemon_bvh",
+   "entity_key": "surf:laconie",
+   "name": "Laconie",
+   "action": "move",
+   "lat": 37.0,
+   "lon": 22.5833,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Région du Péloponnèse autour de Sparte. Lieu sans point jusqu'ici (Laconie) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ssrq_swisslaw",
+   "entity_key": "ssrq_swisslaw:loc008048",
+   "name": "Corbers",
+   "action": "move",
+   "lat": 46.6595,
+   "lon": 7.101,
+   "kind": "c",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Nom allemand de Corbières en Gruyère. Lieu sans point jusqu'ici (Corbières (Fribourg)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "old_bailey",
+   "entity_key": "surf:st giles s cripplegate",
+   "name": "St. Giles's Cripplegate",
+   "action": "move",
+   "lat": 51.5187,
+   "lon": -0.0938,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Paroisse londonienne nommée telle quelle dans les procès. Lieu sans point jusqu'ici (St Giles Cripplegate (Londres)) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "epistemon_bvh",
+   "entity_key": "surf:carie",
+   "name": "Carie",
+   "action": "move",
+   "lat": 37.5,
+   "lon": 28.0,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Région d'Asie Mineure (Mausole). Lieu sans point jusqu'ici (Carie) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:amelant",
+   "name": "Amelant",
+   "action": "move",
+   "lat": 53.4502,
+   "lon": 5.7828,
+   "kind": "a",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Île frisonne, objet d'un différend aux Provinces-Unies. Lieu sans point jusqu'ici (Ameland) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
+   "origin": "owner"
+  },
+  {
+   "coll_slug": "ckcc_epistolarium",
+   "entity_key": "surf:schenckenschans",
+   "name": "Schenckenschans",
+   "action": "move",
+   "lat": 51.836,
+   "lon": 6.111,
+   "kind": "b",
+   "was": {
+    "source": "none"
+   },
+   "reason_fr": "Forteresse du Rhin près de Clèves, prise en 1635. Lieu sans point jusqu'ici (Schenkenschanz) ; relecture des lieux non placés, groupe sûr, décision du propriétaire du 2 déc. 2026.",
    "origin": "owner"
   }
  ]

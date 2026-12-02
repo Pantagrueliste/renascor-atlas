@@ -32,7 +32,8 @@ import math
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Optional
+from dataclasses import dataclass
+from typing import Callable, Optional
 
 from .name_variants import fold_key
 
@@ -255,13 +256,29 @@ PAGE_PATCHES = [
 ]
 
 
-def letters(docs: list, row_of: dict) -> tuple:
+@dataclass
+class Source:
+    """What the page step needs to know of one source (``apply``). The defaults are ArtEmpire's; another source of the same shape (documents linked to
+    places by an identifier, letters with a place of writing) gives its own: see ``collections.lettres_catherine_de_medicis`` and its page build."""
+    slug: str = SLUG
+    entry: tuple = tuple(ENTRY)
+    shard: int = DOC_SHARD
+    letter_type: str = 'Carta'
+    key_prefix: str = 'ae'                                   # of the keys of letters/docs.json
+    code: str = 'r'                                          # source code of a new row (r: the edition's own point; w: the edition's Wikidata identifier)
+    tier: int = 2
+    doc_key: Callable = lambda d: doc_key(d['id'])
+    doc_url: Callable = lambda d: DOC_URL.format(d['id'])
+
+
+def letters(docs: list, row_of: dict, letter_type: Optional[str] = None) -> tuple:
     """(edges, stats, rows). ``docs``: facts of ``collections.artempire.read_document``; ``row_of``: {id_lugar: shown row}.
     edges: {(from_row, to_row): {'n', 'q', 'docs'}}; stats: counts over the letters dated 1450-1700; rows: one line per letter (for letters.tsv)."""
-    from .collections.artempire import LETTER_TYPE
+    if letter_type is None:
+        from .collections.artempire import LETTER_TYPE as letter_type
     edges, st, lines = {}, Counter(), []
     for d in docs:
-        if d.get('type') != LETTER_TYPE:
+        if d.get('type') != letter_type:
             continue
         st['letters_all'] += 1
         qi = quarter(d.get('year'))
@@ -328,7 +345,8 @@ def _set_const(html: str, name: str, value) -> str:
     return html[:a] + _dump(value) + html[b:]
 
 
-def apply(html: str, decisions: list, place_mentions: list, docs: list, all_place_mentions: Optional[int] = None, model_points: Optional[dict] = None) -> tuple:
+def apply(html: str, decisions: list, place_mentions: list, docs: list, all_place_mentions: Optional[int] = None, model_points: Optional[dict] = None,
+          src: Optional[Source] = None) -> tuple:
     """Add ArtEmpire to a built page. ``place_mentions``: (doc id, id_lugar) per counted place mention (in period, not excluded);
     ``docs``: facts per document; ``all_place_mentions``: the counted place mentions, placed or not (for the share of placed mentions).
     Returns (html, doc shard {row: [...]}, letter lists {key: [...]}, report, row_of {id_lugar: shown row})."""
@@ -336,11 +354,13 @@ def apply(html: str, decisions: list, place_mentions: list, docs: list, all_plac
     STR = _const(html, 'STR')[0]
     ND = _const(html, 'ND')[0]
     rows = D['rows']
-    if SLUG in D['slugs']:
-        raise ValueError('ArtEmpire is already in this page')
+    src = src or Source()
+    SHARD = src.shard
+    if src.slug in D['slugs']:
+        raise ValueError(f'{src.slug} is already in this page')
     J = len(D['slugs'])
-    D['slugs'].append(SLUG)
-    D['entries'].append([list(ENTRY)])
+    D['slugs'].append(src.slug)
+    D['entries'].append([list(src.entry)])
     by_doc = {d['id']: d for d in docs}
     dec = {int(d['id']): d for d in decisions}
     per_place = defaultdict(Counter)                          # id_lugar -> {doc id: mentions}
@@ -365,8 +385,8 @@ def apply(html: str, decisions: list, place_mentions: list, docs: list, all_plac
             d = by_doc[did]
             snd = '; '.join(x[1] for x in d['persons'] if x[2] == 'sender') or None
             adr = '; '.join(x[1] for x in d['persons'] if x[2] == 'addressee') or None
-            out.append([doc_key(did), d.get('title') or f'Document {did}', d.get('date'), d.get('year'), snd, adr,
-                        'letter' if d.get('type') == 'Carta' else 'record', J, k, DOC_URL.format(did), None])
+            out.append([src.doc_key(d), d.get('title') or f'Document {did}', d.get('date'), d.get('year'), snd, adr,
+                        'letter' if d.get('type') == src.letter_type else 'record', J, k, src.doc_url(d), None])
         out.sort(key=lambda r: (r[3] if r[3] is not None else 9999, r[2] or '', r[1]))
         return out
 
@@ -376,7 +396,7 @@ def apply(html: str, decisions: list, place_mentions: list, docs: list, all_plac
         if n == 0:
             continue
         name = d['name']
-        new = [name, round(float(d['lat']), 3), round(float(d['lon']), 3), q, 1, [J], None, 'r', 2, n, name, d['kind'], [[J, q]], DOC_SHARD]
+        new = [name, round(float(d['lat']), 3), round(float(d['lon']), 3), q, 1, [J], d.get('qid'), src.code, src.tier, n, name, d['kind'], [[J, q]], SHARD]
         idx = len(rows)
         ndocs = len(per_place[pid])
         if d['action'] == 'attach':
@@ -389,7 +409,7 @@ def apply(html: str, decisions: list, place_mentions: list, docs: list, all_plac
                 while len(r) < 15:
                     r.append(None)
                 r[14] = [[i, r[13]]]
-            r[14].append([idx, DOC_SHARD])
+            r[14].append([idx, SHARD])
             r[3] = [a + b for a, b in zip(r[3], q)]
             r[9] += n
             cq = r[12] or []
@@ -436,16 +456,16 @@ def apply(html: str, decisions: list, place_mentions: list, docs: list, all_plac
         D['share'] = round(D['mentions'] / (tagged + all_place_mentions), 4)
 
     # letters
-    edges, lst, lines = letters(docs, row_of)
+    edges, lst, lines = letters(docs, row_of, src.letter_type)
     old = {(e[0], e[1]): e for e in D['letters']}
     lists = {}
     for n_e, ((f, t), e) in enumerate(sorted(edges.items(), key=lambda kv: (-kv[1]['n'], kv[0]))):
-        key = f'ae{n_e}'
+        key = f'{src.key_prefix}{n_e}'
         rws = []
         for did in e['docs']:
             d = by_doc[did]
             rws.append([d.get('title') or f'Document {did}', d.get('date'), d.get('year'), '; '.join(x[1] for x in d['persons'] if x[2] == 'sender') or None,
-                        '; '.join(x[1] for x in d['persons'] if x[2] == 'addressee') or None, J, DOC_URL.format(did)])
+                        '; '.join(x[1] for x in d['persons'] if x[2] == 'addressee') or None, J, src.doc_url(d)])
         rws.sort(key=lambda x: (x[2] if x[2] is not None else 9999, x[1] or '', x[0]))
         lists[key] = rws
         if (f, t) in old:
@@ -460,6 +480,8 @@ def apply(html: str, decisions: list, place_mentions: list, docs: list, all_plac
     D['lstats']['in_edges'] += lst.get('arcs', 0)
     D['lstats']['writing_only'] = D['lstats'].get('writing_only', 0) + lst.get('points_place_of_issue_only', 0)
     for a, b in PAGE_PATCHES:
+        if b in html:                                           # a page that already draws the letters with only their place of writing
+            continue
         if html.count(a) != 1:
             raise ValueError(f'page code not found once: {a[:60]}')
         html = html.replace(a, b)
